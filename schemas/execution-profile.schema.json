@@ -1,0 +1,266 @@
+{
+  "$defs": {
+    "BatchType": {
+      "enum": [
+        "Slurm",
+        "PBS",
+        "LSF",
+        "JHUniScheduler",
+        "Shell",
+        "DpCloudServer"
+      ],
+      "title": "BatchType",
+      "type": "string"
+    },
+    "BindMount": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "minLength": 1,
+          "title": "Target",
+          "type": "string"
+        },
+        "read_only": {
+          "default": false,
+          "title": "Read Only",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "title": "BindMount",
+      "type": "object"
+    },
+    "ContainerLauncher": {
+      "additionalProperties": false,
+      "description": "Site-owned container launch settings, without a hard-coded image path.",
+      "properties": {
+        "environment_script": {
+          "minLength": 1,
+          "title": "Environment Script",
+          "type": "string"
+        },
+        "image_env_var": {
+          "minLength": 1,
+          "title": "Image Env Var",
+          "type": "string"
+        },
+        "mpi_type": {
+          "minLength": 1,
+          "title": "Mpi Type",
+          "type": "string"
+        },
+        "runtime": {
+          "enum": [
+            "singularity",
+            "apptainer"
+          ],
+          "title": "Runtime",
+          "type": "string"
+        },
+        "binds": {
+          "items": {
+            "$ref": "#/$defs/BindMount"
+          },
+          "title": "Binds",
+          "type": "array"
+        },
+        "container_environment_script": {
+          "minLength": 1,
+          "title": "Container Environment Script",
+          "type": "string"
+        }
+      },
+      "required": [
+        "environment_script",
+        "image_env_var",
+        "mpi_type",
+        "runtime",
+        "binds",
+        "container_environment_script"
+      ],
+      "title": "ContainerLauncher",
+      "type": "object"
+    },
+    "ContextType": {
+      "enum": [
+        "LocalContext",
+        "SSHContext"
+      ],
+      "title": "ContextType",
+      "type": "string"
+    },
+    "JsonValue": {},
+    "SiteAllocationEstimate": {
+      "additionalProperties": false,
+      "description": "Known per-node allocation; does not alter scheduler requests.",
+      "properties": {
+        "cpu_per_node": {
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Cpu Per Node",
+          "type": "integer"
+        },
+        "gpu_per_node": {
+          "maximum": 128,
+          "minimum": 0,
+          "title": "Gpu Per Node",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cpu_per_node",
+        "gpu_per_node"
+      ],
+      "title": "SiteAllocationEstimate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "profile_id": {
+      "minLength": 1,
+      "title": "Profile Id",
+      "type": "string"
+    },
+    "cluster_id": {
+      "minLength": 1,
+      "title": "Cluster Id",
+      "type": "string"
+    },
+    "batch_type": {
+      "$ref": "#/$defs/BatchType"
+    },
+    "context_type": {
+      "$ref": "#/$defs/ContextType"
+    },
+    "local_root": {
+      "minLength": 1,
+      "title": "Local Root",
+      "type": "string"
+    },
+    "remote_root": {
+      "minLength": 1,
+      "title": "Remote Root",
+      "type": "string"
+    },
+    "approved_remote_root": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approved Remote Root"
+    },
+    "queue_allowlist": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Queue Allowlist",
+      "type": "array"
+    },
+    "backend_options": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Backend Options",
+      "type": "object"
+    },
+    "credential_ref": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Credential Ref"
+    },
+    "container_launcher": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ContainerLauncher"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "container_subprocess_wrapper": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Container Subprocess Wrapper"
+    },
+    "lammps_executable": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lammps Executable"
+    },
+    "allocation_estimate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SiteAllocationEstimate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "config_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Config Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "profile_id",
+    "cluster_id",
+    "batch_type",
+    "context_type",
+    "local_root",
+    "remote_root",
+    "queue_allowlist",
+    "backend_options",
+    "credential_ref",
+    "config_hash"
+  ],
+  "title": "ExecutionProfile",
+  "type": "object"
+}

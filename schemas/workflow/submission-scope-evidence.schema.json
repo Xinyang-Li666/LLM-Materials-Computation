@@ -1,0 +1,109 @@
+{
+  "$defs": {
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "bindings": {
+      "additionalProperties": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Bindings",
+      "type": "object"
+    },
+    "check_ids": {
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Check Ids",
+      "type": "array"
+    },
+    "generation_rule_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Generation Rule Hash",
+      "type": "string"
+    },
+    "input_hashes": {
+      "additionalProperties": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Input Hashes",
+      "type": "object"
+    },
+    "manifest_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Manifest Hash",
+      "type": "string"
+    },
+    "manifest_version": {
+      "minimum": 1,
+      "title": "Manifest Version",
+      "type": "integer"
+    },
+    "parameters": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Parameters",
+      "type": "object"
+    },
+    "source_hashes": {
+      "additionalProperties": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Source Hashes",
+      "type": "object"
+    },
+    "stage_id": {
+      "minLength": 1,
+      "title": "Stage Id",
+      "type": "string"
+    },
+    "work_directories": {
+      "additionalProperties": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Work Directories",
+      "type": "object"
+    }
+  },
+  "required": [
+    "manifest_version",
+    "manifest_hash",
+    "stage_id",
+    "bindings",
+    "generation_rule_hash",
+    "parameters",
+    "input_hashes",
+    "work_directories",
+    "source_hashes",
+    "check_ids"
+  ],
+  "title": "SubmissionScopeEvidence",
+  "type": "object"
+}

@@ -1,0 +1,13 @@
+{
+  "INTEGRATION.md": "575491f8e4e4c610b8bd81fb77eb7bef73cb3998dba1f04ff913b2c45883a867",
+  "README.md": "0c7af43b41f5aae3e19418febf1f773c72792e98d397c232a2886c360fc2e76c",
+  "docs/superpowers/specs/2026-09-07-near-orthogonal-surface-cell-design.md": "7490e8a9a6e0b5e092b58212874cc0226537bfea4ff90b257910f04f9e768d53",
+  "llm_matgen/_integration_source.json": "58726e70e47a704da2e99762524d3f512bcd5f86d1a289cbfd725ae57c2e58a3",
+  "llm_matgen/generators/solid_solution.py": "f39b23dcf8daf48f5491714c4baff85510750840724fb46f57d76030f77d4364",
+  "llm_matgen/io/exporters.py": "9ec53ae95ae60c8f6d304e63d676f310fe29c30ce8b009b76d70b763286dcb46",
+  "llm_matgen/io/readers.py": "6afdfc1bdd5fadb3049b4f292fc7ba00f8087f56a8044dd28d5df60b4ed2de6f",
+  "pyproject.toml": "564e6d072876227e582816d00ae5dd88a3a5bdf3a22345981872087f0376e1fc",
+  "tests/test_exporters.py": "b88f11c1ee1252e4f2b44d84d484badd7d40f43ada03ac2e2af68a83aee748be",
+  "tests/test_generators/test_host_retaining_solution.py": "9c285067ea6e297c443e9228c720ccd26d860d09b1a3cc04e4d7eac8dc088453",
+  "tests/test_services/test_generation.py": "336be46fede5153c05a7e33c31eb3ff8a9e9d0dbe6e7e4ba002b1a3fa15349fc"
+}

@@ -1,0 +1,55 @@
+{
+  "$defs": {
+    "HistoryPolicy": {
+      "enum": [
+        "off",
+        "prefer",
+        "require"
+      ],
+      "title": "HistoryPolicy",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "match_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Match Ids",
+      "type": "array"
+    },
+    "policy": {
+      "$ref": "#/$defs/HistoryPolicy"
+    },
+    "source": {
+      "enum": [
+        "algorithmic",
+        "history"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "warning": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Warning"
+    }
+  },
+  "required": [
+    "policy",
+    "source",
+    "match_ids",
+    "warning"
+  ],
+  "title": "HistoryDecision",
+  "type": "object"
+}

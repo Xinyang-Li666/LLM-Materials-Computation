@@ -1,0 +1,144 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "confidence_calibration_status": {
+      "enum": [
+        "not_assessed",
+        "insufficient"
+      ],
+      "title": "Confidence Calibration Status",
+      "type": "string"
+    },
+    "confidence_interval_A2_per_ps": {
+      "anyOf": [
+        {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Confidence Interval A2 Per Ps"
+    },
+    "direction": {
+      "enum": [
+        "xyz",
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "estimate_kind": {
+      "enum": [
+        "full_segment",
+        "block_mean",
+        "replica_mean"
+      ],
+      "title": "Estimate Kind",
+      "type": "string"
+    },
+    "failure_codes": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Failure Codes",
+      "type": "array"
+    },
+    "max_pairwise_z": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Max Pairwise Z"
+    },
+    "mean_A2_per_ps": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Mean A2 Per Ps"
+    },
+    "mean_m2_per_s": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Mean M2 Per S"
+    },
+    "replica_count": {
+      "minimum": 0,
+      "title": "Replica Count",
+      "type": "integer"
+    },
+    "species": {
+      "minLength": 1,
+      "title": "Species",
+      "type": "string"
+    },
+    "standard_error_A2_per_ps": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Standard Error A2 Per Ps"
+    },
+    "status": {
+      "enum": [
+        "adequate_but_uncalibrated",
+        "low_replica_count",
+        "insufficient_replica_count",
+        "independence_limited",
+        "replica_disagreement"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "species",
+    "direction",
+    "estimate_kind",
+    "mean_A2_per_ps",
+    "mean_m2_per_s",
+    "standard_error_A2_per_ps",
+    "replica_count",
+    "max_pairwise_z",
+    "status",
+    "confidence_interval_A2_per_ps",
+    "confidence_calibration_status",
+    "failure_codes"
+  ],
+  "title": "DiffusionReplicaSummary",
+  "type": "object"
+}

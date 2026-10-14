@@ -1,0 +1,32 @@
+{
+  "$defs": {
+    "JsonValue": {},
+    "ResearchArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_type": {"$ref": "#/$defs/ResearchArtifactType"},
+        "content": {"additionalProperties": {"$ref": "#/$defs/JsonValue"}, "title": "Content", "type": "object"},
+        "content_hash": {"pattern": "^[0-9a-f]{64}$", "title": "Content Hash", "type": "string"},
+        "path": {"format": "path", "title": "Path", "type": "string"},
+        "project_id": {"minLength": 1, "title": "Project Id", "type": "string"},
+        "version": {"minimum": 1, "title": "Version", "type": "integer"}
+      },
+      "required": ["project_id", "artifact_type", "version", "content", "content_hash", "path"],
+      "title": "ResearchArtifact",
+      "type": "object"
+    },
+    "ResearchArtifactType": {
+      "enum": ["design", "plan", "submission", "model_route_override", "remote_function_registry", "campaign_state", "diffusion_preparation", "diffusion_state", "structure_operation", "structure_result", "structure_action_approval", "research_authorization", "research_authorization_decision", "submission_scope", "research_authorization_usage", "stage_completion", "execution_collection", "research_context"],
+      "title": "ResearchArtifactType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "artifact": {"$ref": "#/$defs/ResearchArtifact"},
+    "mirror_status": {"enum": ["updated", "preserved_user_file", "failed"], "title": "Mirror Status", "type": "string"}
+  },
+  "required": ["artifact", "mirror_status"],
+  "title": "ResearchContextUpdate",
+  "type": "object"
+}

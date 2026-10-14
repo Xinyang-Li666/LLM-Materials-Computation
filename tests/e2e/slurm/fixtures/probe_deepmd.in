@@ -1,0 +1,4 @@
+clear
+units metal
+atom_style atomic
+pair_style deepmd /definitely/missing/llm-materials-probe.pb

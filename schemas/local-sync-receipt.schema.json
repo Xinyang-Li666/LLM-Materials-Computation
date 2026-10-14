@@ -1,0 +1,45 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "local_root": {
+      "minLength": 1,
+      "title": "Local Root",
+      "type": "string"
+    },
+    "manifest_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Manifest Id",
+      "type": "string"
+    },
+    "server_only_files": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Server Only Files",
+      "type": "array"
+    },
+    "synced_files": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Synced Files",
+      "type": "array"
+    }
+  },
+  "required": [
+    "manifest_id",
+    "local_root",
+    "synced_files",
+    "server_only_files",
+    "created_at"
+  ],
+  "title": "LocalSyncReceipt",
+  "type": "object"
+}

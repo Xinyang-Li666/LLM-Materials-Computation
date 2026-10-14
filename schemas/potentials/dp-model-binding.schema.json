@@ -1,0 +1,137 @@
+{
+  "$defs": {
+    "ModelFormat": {
+      "enum": [
+        "deepmd"
+      ],
+      "title": "ModelFormat",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Verified DeepMD model metadata needed to render LAMMPS input.",
+  "properties": {
+    "atomic_masses": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Atomic Masses",
+      "type": "object"
+    },
+    "lammps_type_ids": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Lammps Type Ids",
+      "type": "object"
+    },
+    "model_contract_id": {
+      "minLength": 1,
+      "title": "Model Contract Id",
+      "type": "string"
+    },
+    "model_format": {
+      "$ref": "#/$defs/ModelFormat"
+    },
+    "model_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Model Hash",
+      "type": "string"
+    },
+    "model_ref": {
+      "minLength": 1,
+      "title": "Model Ref",
+      "type": "string"
+    },
+    "pair_coeff": {
+      "minLength": 1,
+      "title": "Pair Coeff",
+      "type": "string"
+    },
+    "pair_style": {
+      "minLength": 1,
+      "title": "Pair Style",
+      "type": "string"
+    },
+    "pressure_range_GPa": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Pressure Range Gpa",
+      "type": "array"
+    },
+    "software_constraints": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Software Constraints",
+      "type": "array"
+    },
+    "supported_computes": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Supported Computes",
+      "type": "array"
+    },
+    "temperature_range_K": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Temperature Range K",
+      "type": "array"
+    },
+    "type_map": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Type Map",
+      "type": "object"
+    }
+  },
+  "required": [
+    "model_contract_id",
+    "model_ref",
+    "model_hash",
+    "model_format",
+    "type_map",
+    "lammps_type_ids",
+    "atomic_masses",
+    "pair_style",
+    "pair_coeff",
+    "supported_computes",
+    "software_constraints",
+    "temperature_range_K",
+    "pressure_range_GPa"
+  ],
+  "title": "DPModelBinding",
+  "type": "object"
+}

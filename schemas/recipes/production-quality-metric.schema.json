@@ -1,0 +1,31 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "metric": {
+      "minLength": 1,
+      "title": "Metric",
+      "type": "string"
+    },
+    "observed": {
+      "title": "Observed",
+      "type": "number"
+    },
+    "passed": {
+      "title": "Passed",
+      "type": "boolean"
+    },
+    "tolerance": {
+      "exclusiveMinimum": 0,
+      "title": "Tolerance",
+      "type": "number"
+    }
+  },
+  "required": [
+    "metric",
+    "observed",
+    "tolerance",
+    "passed"
+  ],
+  "title": "ProductionQualityMetric",
+  "type": "object"
+}

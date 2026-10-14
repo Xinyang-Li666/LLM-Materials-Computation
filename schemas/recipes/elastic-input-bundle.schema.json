@@ -1,0 +1,277 @@
+{
+  "$defs": {
+    "ElasticAnalysisContract": {
+      "additionalProperties": false,
+      "properties": {
+        "bar_to_GPa": {
+          "title": "Bar To Gpa",
+          "type": "number"
+        },
+        "fit_equation": {
+          "minLength": 1,
+          "title": "Fit Equation",
+          "type": "string"
+        },
+        "output_tensors": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Output Tensors",
+          "type": "array"
+        },
+        "pressure_to_stress_sign": {
+          "title": "Pressure To Stress Sign",
+          "type": "integer"
+        },
+        "shear_convention": {
+          "minLength": 1,
+          "title": "Shear Convention",
+          "type": "string"
+        },
+        "stability_assessment_allowed": {
+          "title": "Stability Assessment Allowed",
+          "type": "boolean"
+        },
+        "stability_block_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stability Block Reason"
+        },
+        "stability_correction": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stability Correction"
+        },
+        "subtract_reference_stress": {
+          "title": "Subtract Reference Stress",
+          "type": "boolean"
+        },
+        "voigt_order": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Voigt Order",
+          "type": "array"
+        }
+      },
+      "required": [
+        "voigt_order",
+        "shear_convention",
+        "pressure_to_stress_sign",
+        "bar_to_GPa",
+        "subtract_reference_stress",
+        "fit_equation",
+        "output_tensors",
+        "stability_assessment_allowed",
+        "stability_correction",
+        "stability_block_reason"
+      ],
+      "title": "ElasticAnalysisContract",
+      "type": "object"
+    },
+    "ElasticReferenceInput": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_outputs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Expected Outputs",
+          "type": "array"
+        },
+        "input_text": {
+          "minLength": 1,
+          "title": "Input Text",
+          "type": "string"
+        },
+        "potential_mod": {
+          "minLength": 1,
+          "title": "Potential Mod",
+          "type": "string"
+        }
+      },
+      "required": [
+        "input_text",
+        "potential_mod",
+        "expected_outputs"
+      ],
+      "title": "ElasticReferenceInput",
+      "type": "object"
+    },
+    "ElasticTaskInput": {
+      "additionalProperties": false,
+      "properties": {
+        "engineering_strain": {
+          "title": "Engineering Strain",
+          "type": "number"
+        },
+        "expected_outputs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Expected Outputs",
+          "type": "array"
+        },
+        "input_text": {
+          "minLength": 1,
+          "title": "Input Text",
+          "type": "string"
+        },
+        "internal_relaxation": {
+          "$ref": "#/$defs/InternalRelaxation"
+        },
+        "mode": {
+          "$ref": "#/$defs/VoigtMode"
+        },
+        "potential_mod": {
+          "minLength": 1,
+          "title": "Potential Mod",
+          "type": "string"
+        },
+        "strain_tensor": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            }
+          ],
+          "title": "Strain Tensor",
+          "type": "array"
+        },
+        "task_id": {
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "mode",
+        "engineering_strain",
+        "strain_tensor",
+        "internal_relaxation",
+        "input_text",
+        "potential_mod",
+        "expected_outputs"
+      ],
+      "title": "ElasticTaskInput",
+      "type": "object"
+    },
+    "InternalRelaxation": {
+      "enum": [
+        "relaxed_ion",
+        "clamped_ion"
+      ],
+      "title": "InternalRelaxation",
+      "type": "string"
+    },
+    "VoigtMode": {
+      "enum": [
+        "xx",
+        "yy",
+        "zz",
+        "yz",
+        "xz",
+        "xy"
+      ],
+      "title": "VoigtMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "analysis_contract": {
+      "$ref": "#/$defs/ElasticAnalysisContract"
+    },
+    "reference_input": {
+      "$ref": "#/$defs/ElasticReferenceInput"
+    },
+    "required_capabilities": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Required Capabilities",
+      "type": "array"
+    },
+    "tasks": {
+      "items": {
+        "$ref": "#/$defs/ElasticTaskInput"
+      },
+      "title": "Tasks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "reference_input",
+    "tasks",
+    "analysis_contract",
+    "required_capabilities"
+  ],
+  "title": "ElasticInputBundle",
+  "type": "object"
+}

@@ -1,0 +1,78 @@
+{
+  "$defs": {
+    "ApprovalStage": {
+      "enum": [
+        "design",
+        "plan",
+        "start",
+        "submission",
+        "action"
+      ],
+      "title": "ApprovalStage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "accepted_defaults": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Accepted Defaults",
+      "type": "array"
+    },
+    "actor": {
+      "minLength": 1,
+      "title": "Actor",
+      "type": "string"
+    },
+    "approval_id": {
+      "minLength": 1,
+      "title": "Approval Id",
+      "type": "string"
+    },
+    "approved_at": {
+      "format": "date-time",
+      "title": "Approved At",
+      "type": "string"
+    },
+    "artifact_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Artifact Hash",
+      "type": "string"
+    },
+    "artifact_version": {
+      "minimum": 1,
+      "title": "Artifact Version",
+      "type": "integer"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "stage": {
+      "$ref": "#/$defs/ApprovalStage"
+    },
+    "warnings": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "approval_id",
+    "project_id",
+    "stage",
+    "artifact_version",
+    "artifact_hash",
+    "actor",
+    "approved_at"
+  ],
+  "title": "ApprovalRecord",
+  "type": "object"
+}

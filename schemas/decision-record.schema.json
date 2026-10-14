@@ -1,0 +1,193 @@
+{
+  "$defs": {
+    "ApprovalState": {
+      "enum": [
+        "proposed",
+        "not_required",
+        "approved",
+        "rejected"
+      ],
+      "title": "ApprovalState",
+      "type": "string"
+    },
+    "AutonomyLevel": {
+      "enum": [
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "title": "AutonomyLevel",
+      "type": "string"
+    },
+    "ParameterChange": {
+      "additionalProperties": false,
+      "properties": {
+        "previous": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Previous"
+        },
+        "proposed": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Proposed"
+        }
+      },
+      "required": [
+        "previous",
+        "proposed"
+      ],
+      "title": "ParameterChange",
+      "type": "object"
+    },
+    "ResourceCost": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu_hours": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Cpu Hours",
+          "type": "number"
+        },
+        "gpu_hours": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Gpu Hours",
+          "type": "number"
+        },
+        "money": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Money",
+          "type": "number"
+        },
+        "storage_gb": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Storage Gb",
+          "type": "number"
+        },
+        "walltime_hours": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Walltime Hours",
+          "type": "number"
+        }
+      },
+      "title": "ResourceCost",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "approval_state": {
+      "$ref": "#/$defs/ApprovalState"
+    },
+    "candidates": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 2,
+      "title": "Candidates",
+      "type": "array"
+    },
+    "decision_id": {
+      "minLength": 1,
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "estimated_cost": {
+      "$ref": "#/$defs/ResourceCost"
+    },
+    "evidence_refs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "parameter_diff": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ParameterChange"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Parameter Diff",
+      "type": "object"
+    },
+    "permission_level": {
+      "$ref": "#/$defs/AutonomyLevel"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "selected_action": {
+      "minLength": 1,
+      "title": "Selected Action",
+      "type": "string"
+    },
+    "stop_conditions": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Stop Conditions",
+      "type": "array"
+    },
+    "trigger": {
+      "minLength": 1,
+      "title": "Trigger",
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision_id",
+    "project_id",
+    "trigger",
+    "evidence_refs",
+    "candidates",
+    "selected_action",
+    "parameter_diff",
+    "estimated_cost",
+    "permission_level",
+    "approval_state",
+    "stop_conditions"
+  ],
+  "title": "DecisionRecord",
+  "type": "object"
+}

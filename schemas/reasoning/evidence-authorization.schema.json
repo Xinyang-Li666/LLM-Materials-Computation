@@ -1,0 +1,44 @@
+{
+  "$defs": {
+    "EvidenceUse": {
+      "enum": [
+        "local_reasoning",
+        "external_llm",
+        "publication"
+      ],
+      "title": "EvidenceUse",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "allowed": {
+      "title": "Allowed",
+      "type": "boolean"
+    },
+    "evidence_id": {
+      "minLength": 1,
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "failure_codes": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Failure Codes",
+      "type": "array"
+    },
+    "use": {
+      "$ref": "#/$defs/EvidenceUse"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "use",
+    "allowed",
+    "failure_codes"
+  ],
+  "title": "EvidenceAuthorization",
+  "type": "object"
+}

@@ -1,0 +1,143 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "absolute_tolerance_SI": {
+      "minimum": 0,
+      "title": "Absolute Tolerance Si",
+      "type": "number"
+    },
+    "adjacent_start": {
+      "exclusiveMinimum": 0,
+      "title": "Adjacent Start",
+      "type": "integer"
+    },
+    "adjacent_stop": {
+      "exclusiveMinimum": 0,
+      "title": "Adjacent Stop",
+      "type": "integer"
+    },
+    "block_length": {
+      "exclusiveMinimum": 0,
+      "title": "Block Length",
+      "type": "integer"
+    },
+    "max_energy_drift_eV_per_atom_ps": {
+      "exclusiveMinimum": 0,
+      "title": "Max Energy Drift Ev Per Atom Ps",
+      "type": "number"
+    },
+    "max_lag": {
+      "exclusiveMinimum": 0,
+      "title": "Max Lag",
+      "type": "integer"
+    },
+    "max_pressure_deviation_bar": {
+      "exclusiveMinimum": 0,
+      "title": "Max Pressure Deviation Bar",
+      "type": "number"
+    },
+    "max_replica_temperature_spread_K": {
+      "exclusiveMinimum": 0,
+      "title": "Max Replica Temperature Spread K",
+      "type": "number"
+    },
+    "max_temperature_deviation_K": {
+      "exclusiveMinimum": 0,
+      "title": "Max Temperature Deviation K",
+      "type": "number"
+    },
+    "max_volume_relative_deviation": {
+      "exclusiveMinimum": 0,
+      "title": "Max Volume Relative Deviation",
+      "type": "number"
+    },
+    "memory_budget_bytes": {
+      "exclusiveMinimum": 0,
+      "title": "Memory Budget Bytes",
+      "type": "integer"
+    },
+    "minimum_blocks": {
+      "minimum": 2,
+      "title": "Minimum Blocks",
+      "type": "integer"
+    },
+    "minimum_pairs": {
+      "exclusiveMinimum": 0,
+      "title": "Minimum Pairs",
+      "type": "integer"
+    },
+    "property_kind": {
+      "enum": [
+        "thermal_conductivity",
+        "shear_viscosity"
+      ],
+      "title": "Property Kind",
+      "type": "string"
+    },
+    "relative_tolerance": {
+      "minimum": 0,
+      "title": "Relative Tolerance",
+      "type": "number"
+    },
+    "replica_absolute_tolerance_SI": {
+      "minimum": 0,
+      "title": "Replica Absolute Tolerance Si",
+      "type": "number"
+    },
+    "replica_relative_tolerance": {
+      "minimum": 0,
+      "title": "Replica Relative Tolerance",
+      "type": "number"
+    },
+    "replicas": {
+      "default": 5,
+      "exclusiveMinimum": 0,
+      "title": "Replicas",
+      "type": "integer"
+    },
+    "target_pressure_bar": {
+      "title": "Target Pressure Bar",
+      "type": "number"
+    },
+    "target_temperature_K": {
+      "exclusiveMinimum": 0,
+      "title": "Target Temperature K",
+      "type": "number"
+    },
+    "window_start": {
+      "exclusiveMinimum": 0,
+      "title": "Window Start",
+      "type": "integer"
+    },
+    "window_stop": {
+      "exclusiveMinimum": 0,
+      "title": "Window Stop",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "property_kind",
+    "max_lag",
+    "window_start",
+    "window_stop",
+    "adjacent_start",
+    "adjacent_stop",
+    "absolute_tolerance_SI",
+    "relative_tolerance",
+    "minimum_pairs",
+    "block_length",
+    "minimum_blocks",
+    "replica_absolute_tolerance_SI",
+    "replica_relative_tolerance",
+    "max_replica_temperature_spread_K",
+    "target_temperature_K",
+    "target_pressure_bar",
+    "max_temperature_deviation_K",
+    "max_pressure_deviation_bar",
+    "max_energy_drift_eV_per_atom_ps",
+    "max_volume_relative_deviation",
+    "memory_budget_bytes"
+  ],
+  "title": "TransportAnalysisParameters",
+  "type": "object"
+}

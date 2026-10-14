@@ -1,0 +1,45 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "minLength": 1,
+      "title": "Actor",
+      "type": "string"
+    },
+    "candidate_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "selected_at": {
+      "format": "date-time",
+      "title": "Selected At",
+      "type": "string"
+    },
+    "selection_id": {
+      "minLength": 1,
+      "title": "Selection Id",
+      "type": "string"
+    },
+    "structure_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Structure Hash",
+      "type": "string"
+    },
+    "structure_ref": {
+      "minLength": 1,
+      "title": "Structure Ref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "selection_id",
+    "candidate_id",
+    "structure_hash",
+    "structure_ref",
+    "actor",
+    "selected_at"
+  ],
+  "title": "SurfaceSelection",
+  "type": "object"
+}

@@ -1,0 +1,64 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "depends_on": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Depends On",
+      "type": "array"
+    },
+    "expected_outputs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Expected Outputs",
+      "type": "array"
+    },
+    "input_files": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Input Files",
+      "type": "array"
+    },
+    "input_text": {
+      "minLength": 1,
+      "title": "Input Text",
+      "type": "string"
+    },
+    "potential_mod": {
+      "minLength": 1,
+      "title": "Potential Mod",
+      "type": "string"
+    },
+    "stage": {
+      "enum": [
+        "npt_equilibration",
+        "fixed_cell_equilibration",
+        "production"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "task_id": {
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "stage",
+    "input_text",
+    "potential_mod",
+    "expected_outputs",
+    "input_files"
+  ],
+  "title": "DiffusionTaskInput",
+  "type": "object"
+}

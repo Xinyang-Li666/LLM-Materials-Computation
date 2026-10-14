@@ -1,0 +1,80 @@
+{
+  "$defs": {
+    "DiffusionEvidenceLevel": {
+      "enum": [
+        "user_attested",
+        "independently_validated"
+      ],
+      "title": "DiffusionEvidenceLevel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "allowed_case_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Allowed Case Ids",
+      "type": "array"
+    },
+    "contract_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Contract Hash",
+      "type": "string"
+    },
+    "contract_ref": {
+      "minLength": 1,
+      "title": "Contract Ref",
+      "type": "string"
+    },
+    "evidence_hashes": {
+      "additionalProperties": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Evidence Hashes",
+      "type": "object"
+    },
+    "evidence_refs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "level": {
+      "$ref": "#/$defs/DiffusionEvidenceLevel"
+    },
+    "model_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Model Sha256",
+      "type": "string"
+    },
+    "potential_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Potential Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_ref",
+    "contract_hash",
+    "model_sha256",
+    "potential_sha256",
+    "evidence_refs",
+    "evidence_hashes",
+    "level",
+    "allowed_case_ids"
+  ],
+  "title": "DiffusionModelEvidence",
+  "type": "object"
+}

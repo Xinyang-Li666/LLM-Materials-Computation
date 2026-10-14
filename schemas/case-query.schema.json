@@ -1,0 +1,64 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "anchor_element": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Anchor Element"
+    },
+    "index_revision": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Index Revision"
+    },
+    "min_completeness": {
+      "default": 0,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Min Completeness",
+      "type": "number"
+    },
+    "surface_side": {
+      "anyOf": [
+        {
+          "enum": [
+            "top",
+            "bottom",
+            "both"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Surface Side"
+    },
+    "top_k": {
+      "default": 10,
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Top K",
+      "type": "integer"
+    }
+  },
+  "title": "CaseQuery",
+  "type": "object"
+}

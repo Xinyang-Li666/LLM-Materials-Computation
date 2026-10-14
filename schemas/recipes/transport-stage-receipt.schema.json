@@ -1,0 +1,166 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "cell_relative_deviation": {
+      "minimum": 0,
+      "title": "Cell Relative Deviation",
+      "type": "number"
+    },
+    "end_step": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "End Step"
+    },
+    "end_time_ps": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "End Time Ps"
+    },
+    "energy_drift_eV_per_atom_ps": {
+      "title": "Energy Drift Ev Per Atom Ps",
+      "type": "number"
+    },
+    "mean_temperature_K": {
+      "exclusiveMinimum": 0,
+      "title": "Mean Temperature K",
+      "type": "number"
+    },
+    "model_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Model Hash",
+      "type": "string"
+    },
+    "parameters_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Parameters Hash",
+      "type": "string"
+    },
+    "parent_task_id": {
+      "minLength": 1,
+      "title": "Parent Task Id",
+      "type": "string"
+    },
+    "replica_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Replica Id"
+    },
+    "restart_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Restart Hash",
+      "type": "string"
+    },
+    "restart_path": {
+      "minLength": 1,
+      "title": "Restart Path",
+      "type": "string"
+    },
+    "segment_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Segment Id"
+    },
+    "source_attempt_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Attempt Id"
+    },
+    "source_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Hash",
+      "type": "string"
+    },
+    "source_scheduler_job_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Scheduler Job Id"
+    },
+    "start_step": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Start Step"
+    },
+    "start_time_ps": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Start Time Ps"
+    }
+  },
+  "required": [
+    "parent_task_id",
+    "model_hash",
+    "parameters_hash",
+    "source_hash",
+    "restart_hash",
+    "restart_path",
+    "mean_temperature_K",
+    "cell_relative_deviation",
+    "energy_drift_eV_per_atom_ps"
+  ],
+  "title": "TransportStageReceipt",
+  "type": "object"
+}

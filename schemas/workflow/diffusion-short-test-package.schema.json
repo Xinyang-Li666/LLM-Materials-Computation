@@ -1,0 +1,145 @@
+{
+  "$defs": {
+    "ResourceRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu_per_node": {
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Cpu Per Node",
+          "type": "integer"
+        },
+        "environment_modules": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Environment Modules",
+          "type": "array"
+        },
+        "environment_values": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Environment Values",
+          "type": "object"
+        },
+        "gpu_per_node": {
+          "maximum": 128,
+          "minimum": 0,
+          "title": "Gpu Per Node",
+          "type": "integer"
+        },
+        "group_size": {
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Group Size",
+          "type": "integer"
+        },
+        "memory_gb": {
+          "exclusiveMinimum": 0,
+          "maximum": 1048576,
+          "title": "Memory Gb",
+          "type": "number"
+        },
+        "nodes": {
+          "maximum": 1024,
+          "minimum": 1,
+          "title": "Nodes",
+          "type": "integer"
+        },
+        "parallel_degree": {
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Parallel Degree",
+          "type": "integer"
+        },
+        "queue": {
+          "minLength": 1,
+          "title": "Queue",
+          "type": "string"
+        },
+        "source_files": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Source Files",
+          "type": "array"
+        },
+        "walltime_minutes": {
+          "maximum": 525600,
+          "minimum": 1,
+          "title": "Walltime Minutes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "nodes",
+        "cpu_per_node",
+        "gpu_per_node",
+        "memory_gb",
+        "walltime_minutes",
+        "queue",
+        "group_size",
+        "parallel_degree",
+        "environment_modules",
+        "source_files",
+        "environment_values"
+      ],
+      "title": "ResourceRequest",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "checker_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Checker Hash",
+      "type": "string"
+    },
+    "checker_ref": {
+      "minLength": 1,
+      "title": "Checker Ref",
+      "type": "string"
+    },
+    "resources": {
+      "$ref": "#/$defs/ResourceRequest"
+    },
+    "source_hashes": {
+      "additionalProperties": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Source Hashes",
+      "type": "object"
+    },
+    "task_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Task Hash",
+      "type": "string"
+    },
+    "task_ref": {
+      "minLength": 1,
+      "title": "Task Ref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_ref",
+    "task_hash",
+    "source_hashes",
+    "resources",
+    "checker_ref",
+    "checker_hash"
+  ],
+  "title": "DiffusionShortTestPackage",
+  "type": "object"
+}

@@ -1,0 +1,15 @@
+{
+  "models": [
+    {
+      "model_id": "your-low-cost-model",
+      "input_usd_per_million": 0.0,
+      "output_usd_per_million": 0.0,
+      "cached_input_usd_per_million": 0.0
+    },
+    {
+      "model_id": "your-strong-model",
+      "input_usd_per_million": 0.0,
+      "output_usd_per_million": 0.0
+    }
+  ]
+}

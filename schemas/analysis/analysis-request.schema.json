@@ -1,0 +1,184 @@
+{
+  "$defs": {
+    "JsonValue": {},
+    "PropertyKind": {
+      "enum": [
+        "elastic",
+        "diffusion",
+        "thermal_conductivity",
+        "shear_viscosity"
+      ],
+      "title": "PropertyKind",
+      "type": "string"
+    },
+    "UnitSystem": {
+      "additionalProperties": false,
+      "properties": {
+        "energy": {
+          "enum": [
+            "eV",
+            "J"
+          ],
+          "title": "Energy",
+          "type": "string"
+        },
+        "length": {
+          "enum": [
+            "angstrom",
+            "nm",
+            "m"
+          ],
+          "title": "Length",
+          "type": "string"
+        },
+        "pressure": {
+          "enum": [
+            "bar",
+            "GPa",
+            "Pa"
+          ],
+          "title": "Pressure",
+          "type": "string"
+        },
+        "time": {
+          "enum": [
+            "fs",
+            "ps",
+            "ns"
+          ],
+          "title": "Time",
+          "type": "string"
+        },
+        "volume": {
+          "enum": [
+            "angstrom^3",
+            "nm^3",
+            "m^3"
+          ],
+          "title": "Volume",
+          "type": "string"
+        }
+      },
+      "required": [
+        "time",
+        "length",
+        "energy",
+        "pressure",
+        "volume"
+      ],
+      "title": "UnitSystem",
+      "type": "object"
+    },
+    "VolumeDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "enum": [
+            "cell_determinant",
+            "thermo_volume",
+            "constant"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "source_ref": {
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "source_ref"
+      ],
+      "title": "VolumeDefinition",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "analysis_id": {
+      "minLength": 1,
+      "title": "Analysis Id",
+      "type": "string"
+    },
+    "artifact_hashes": {
+      "additionalProperties": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Artifact Hashes",
+      "type": "object"
+    },
+    "artifact_refs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Artifact Refs",
+      "type": "array"
+    },
+    "output_root": {
+      "minLength": 1,
+      "title": "Output Root",
+      "type": "string"
+    },
+    "parameters": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Parameters",
+      "type": "object"
+    },
+    "property_kind": {
+      "$ref": "#/$defs/PropertyKind"
+    },
+    "recipe_ref": {
+      "minLength": 1,
+      "title": "Recipe Ref",
+      "type": "string"
+    },
+    "run_refs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Run Refs",
+      "type": "array"
+    },
+    "study_id": {
+      "minLength": 1,
+      "title": "Study Id",
+      "type": "string"
+    },
+    "unit_system": {
+      "$ref": "#/$defs/UnitSystem"
+    },
+    "volume_definition": {
+      "$ref": "#/$defs/VolumeDefinition"
+    }
+  },
+  "required": [
+    "analysis_id",
+    "study_id",
+    "property_kind",
+    "run_refs",
+    "artifact_refs",
+    "artifact_hashes",
+    "recipe_ref",
+    "parameters",
+    "unit_system",
+    "volume_definition",
+    "output_root"
+  ],
+  "title": "AnalysisRequest",
+  "type": "object"
+}

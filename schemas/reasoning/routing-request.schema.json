@@ -1,0 +1,113 @@
+{
+  "$defs": {
+    "JsonValue": {},
+    "PermissionLevel": {
+      "enum": [
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "title": "PermissionLevel",
+      "type": "string"
+    },
+    "ScientificTask": {
+      "enum": [
+        "extraction",
+        "formatting",
+        "status_explanation",
+        "template_fill",
+        "planning",
+        "script_authoring",
+        "anomaly_explanation",
+        "scientific_interpretation",
+        "publication_conclusion"
+      ],
+      "title": "ScientificTask",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_ref": {
+      "minLength": 1,
+      "title": "Contract Ref",
+      "type": "string"
+    },
+    "escalation_signals": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Escalation Signals",
+      "type": "array"
+    },
+    "evidence_refs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "output_schema": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Output Schema"
+    },
+    "permission_level": {
+      "$ref": "#/$defs/PermissionLevel"
+    },
+    "prompt": {
+      "minLength": 1,
+      "title": "Prompt",
+      "type": "string"
+    },
+    "request_id": {
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "require_independent_review": {
+      "default": false,
+      "title": "Require Independent Review",
+      "type": "boolean"
+    },
+    "require_review": {
+      "default": false,
+      "title": "Require Review",
+      "type": "boolean"
+    },
+    "role": {
+      "minLength": 1,
+      "title": "Role",
+      "type": "string"
+    },
+    "task": {
+      "$ref": "#/$defs/ScientificTask"
+    }
+  },
+  "required": [
+    "request_id",
+    "task",
+    "role",
+    "prompt",
+    "contract_ref",
+    "evidence_refs",
+    "permission_level"
+  ],
+  "title": "RoutingRequest",
+  "type": "object"
+}

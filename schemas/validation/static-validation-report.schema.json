@@ -1,0 +1,102 @@
+{
+  "$defs": {
+    "IssueSeverity": {
+      "enum": [
+        "error",
+        "warning",
+        "info"
+      ],
+      "title": "IssueSeverity",
+      "type": "string"
+    },
+    "StaticIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "file": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/IssueSeverity"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "StaticIssue",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "can_generate_preflight": {
+      "title": "Can Generate Preflight",
+      "type": "boolean"
+    },
+    "command_count": {
+      "minimum": 0,
+      "title": "Command Count",
+      "type": "integer"
+    },
+    "entrypoint": {
+      "minLength": 1,
+      "title": "Entrypoint",
+      "type": "string"
+    },
+    "issues": {
+      "items": {
+        "$ref": "#/$defs/StaticIssue"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "validator_version": {
+      "minLength": 1,
+      "title": "Validator Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "validator_version",
+    "entrypoint",
+    "command_count",
+    "issues",
+    "can_generate_preflight"
+  ],
+  "title": "StaticValidationReport",
+  "type": "object"
+}

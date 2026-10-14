@@ -1,0 +1,52 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "binding_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Binding Hash",
+      "type": "string"
+    },
+    "model_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Model Hash",
+      "type": "string"
+    },
+    "preflight_input_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Preflight Input Hash",
+      "type": "string"
+    },
+    "software_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Software Hash"
+    },
+    "source_input_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Input Hash",
+      "type": "string"
+    },
+    "static_report_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Static Report Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_input_hash",
+    "preflight_input_hash",
+    "model_hash",
+    "static_report_hash",
+    "binding_hash"
+  ],
+  "title": "PreflightBinding",
+  "type": "object"
+}

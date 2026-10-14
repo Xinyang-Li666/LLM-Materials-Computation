@@ -1,0 +1,32 @@
+# DPDispatcher runs on the server. The site env script owns the image path.
+profile_id: slurm-deepmd-container
+cluster_id: research-cluster-a
+batch_type: Slurm
+context_type: LocalContext
+local_root: /work/home/USER/llm-materials/staging
+remote_root: /work/home/USER/llm-materials/jobs
+queue_allowlist:
+  - ty_normal
+backend_options:
+  retry_count: 0
+  # This DCU site requests the accelerator through a native Slurm flag.
+  # Use gpu_per_node: 0 in ResourceRequest to avoid an extra gres=gpu line.
+  custom_flags:
+    - "#SBATCH -c 8"
+    - "#SBATCH --gres=dcu:1"
+container_launcher:
+  # This script must export WHERE_IS_SIF; the image filename is not repeated here.
+  environment_script: /work/home/USER/deepmd_tensorflow/scripts/env.sh
+  image_env_var: WHERE_IS_SIF
+  mpi_type: pmix_v3
+  runtime: singularity
+  binds:
+    - source: /work/home/USER/deepmd_tensorflow/case/hyhal
+      target: /opt/hyhal
+      read_only: false
+    - source: /public/software/apprepo
+      target: /public/software/apprepo
+      read_only: false
+  container_environment_script: /opt/env.sh
+credential_ref: null
+config_hash: ce6c1648c9449f3a14307a530f63812cd3a3e12c600b44ab57520833d1fb1270

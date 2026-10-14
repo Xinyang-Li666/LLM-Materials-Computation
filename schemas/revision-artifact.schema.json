@@ -1,0 +1,52 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "child_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Child Hash",
+      "type": "string"
+    },
+    "manifest_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Manifest Hash",
+      "type": "string"
+    },
+    "manifest_ref": {
+      "minLength": 1,
+      "title": "Manifest Ref",
+      "type": "string"
+    },
+    "parent_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Parent Hash",
+      "type": "string"
+    },
+    "ref": {
+      "minLength": 1,
+      "title": "Ref",
+      "type": "string"
+    },
+    "revision_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Revision Id",
+      "type": "string"
+    },
+    "version": {
+      "maximum": 2,
+      "minimum": 2,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "revision_id",
+    "version",
+    "ref",
+    "parent_hash",
+    "child_hash",
+    "manifest_ref",
+    "manifest_hash"
+  ],
+  "title": "RevisionArtifact",
+  "type": "object"
+}

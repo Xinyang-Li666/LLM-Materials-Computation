@@ -1,0 +1,474 @@
+{
+  "$defs": {
+    "CodexConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "execution_mode": {
+          "const": "subagent_router",
+          "default": "subagent_router",
+          "title": "Execution Mode",
+          "type": "string"
+        },
+        "max_parallel_workers": {
+          "default": 3,
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Max Parallel Workers",
+          "type": "integer"
+        },
+        "model_policy": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ModelRoute"
+          },
+          "title": "Model Policy",
+          "type": "object"
+        },
+        "override_policy": {
+          "const": "require_user_approval",
+          "default": "require_user_approval",
+          "title": "Override Policy",
+          "type": "string"
+        },
+        "root": {
+          "$ref": "#/$defs/ModelRoute"
+        }
+      },
+      "title": "CodexConfig",
+      "type": "object"
+    },
+    "ComponentMode": {
+      "enum": [
+        "integrated",
+        "external"
+      ],
+      "title": "ComponentMode",
+      "type": "string"
+    },
+    "ComponentsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "llm_matgen": {
+          "$ref": "#/$defs/ExternalComponentConfig"
+        }
+      },
+      "title": "ComponentsConfig",
+      "type": "object"
+    },
+    "ExternalComponentConfig": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "external"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "root": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "root"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "integrated"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "root": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/ComponentMode",
+          "default": "integrated"
+        },
+        "root": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Root"
+        }
+      },
+      "title": "ExternalComponentConfig",
+      "type": "object"
+    },
+    "ExternalServicesConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "materials_project": {
+          "$ref": "#/$defs/MaterialsProjectConfig"
+        }
+      },
+      "title": "ExternalServicesConfig",
+      "type": "object"
+    },
+    "KnowledgeConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "delete_orphans": {
+          "const": false,
+          "default": false,
+          "title": "Delete Orphans",
+          "type": "boolean"
+        },
+        "index_path": {
+          "format": "path",
+          "title": "Index Path",
+          "type": "string"
+        },
+        "managed_root": {
+          "format": "path",
+          "title": "Managed Root",
+          "type": "string"
+        },
+        "manual_source_policy": {
+          "const": "local_primary_official_verify",
+          "default": "local_primary_official_verify",
+          "title": "Manual Source Policy",
+          "type": "string"
+        },
+        "preserve_history": {
+          "const": true,
+          "default": true,
+          "title": "Preserve History",
+          "type": "boolean"
+        },
+        "scicrucible_root": {
+          "format": "path",
+          "title": "Scicrucible Root",
+          "type": "string"
+        },
+        "scicrucible_source": {
+          "format": "path",
+          "title": "Scicrucible Source",
+          "type": "string"
+        },
+        "sources_root": {
+          "format": "path",
+          "title": "Sources Root",
+          "type": "string"
+        },
+        "sync_mode": {
+          "const": "explicit",
+          "default": "explicit",
+          "title": "Sync Mode",
+          "type": "string"
+        }
+      },
+      "title": "KnowledgeConfig",
+      "type": "object"
+    },
+    "LlmConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "codex": {
+          "$ref": "#/$defs/CodexConfig"
+        },
+        "mode": {
+          "$ref": "#/$defs/LlmMode",
+          "default": "codex"
+        },
+        "openai_compatible": {
+          "$ref": "#/$defs/OpenAICompatibleConfig"
+        }
+      },
+      "title": "LlmConfig",
+      "type": "object"
+    },
+    "LlmMode": {
+      "enum": [
+        "codex",
+        "openai_compatible"
+      ],
+      "title": "LlmMode",
+      "type": "string"
+    },
+    "MaterialsProjectConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "api_key": {
+          "anyOf": [
+            {
+              "format": "password",
+              "type": "string",
+              "writeOnly": true
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Api Key"
+        }
+      },
+      "title": "MaterialsProjectConfig",
+      "type": "object"
+    },
+    "ModelRoute": {
+      "additionalProperties": false,
+      "properties": {
+        "alternate_model": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alternate Model"
+        },
+        "avoid_same_model_as_primary": {
+          "default": false,
+          "title": "Avoid Same Model As Primary",
+          "type": "boolean"
+        },
+        "model": {
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "reasoning_effort": {
+          "$ref": "#/$defs/ReasoningEffort",
+          "default": "medium"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "title": "ModelRoute",
+      "type": "object"
+    },
+    "OpenAICompatibleConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "api_key": {
+          "anyOf": [
+            {
+              "format": "password",
+              "type": "string",
+              "writeOnly": true
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Api Key"
+        },
+        "base_url": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Url"
+        },
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "low_cost_model": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low Cost Model"
+        },
+        "reviewer_model": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer Model"
+        },
+        "strong_model": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Strong Model"
+        }
+      },
+      "title": "OpenAICompatibleConfig",
+      "type": "object"
+    },
+    "ReasoningEffort": {
+      "enum": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "title": "ReasoningEffort",
+      "type": "string"
+    },
+    "ResearchCollaborationMode": {
+      "enum": [
+        "autonomous",
+        "collaborative",
+        "co_research"
+      ],
+      "title": "ResearchCollaborationMode",
+      "type": "string"
+    },
+    "ResearchConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "collaboration_mode": {
+          "$ref": "#/$defs/ResearchCollaborationMode",
+          "default": "collaborative"
+        }
+      },
+      "title": "ResearchConfig",
+      "type": "object"
+    },
+    "SshConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Host"
+        },
+        "port": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Port"
+        },
+        "private_key_path": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Private Key Path"
+        },
+        "username": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Username"
+        }
+      },
+      "title": "SshConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "components": {
+      "$ref": "#/$defs/ComponentsConfig"
+    },
+    "external_services": {
+      "$ref": "#/$defs/ExternalServicesConfig"
+    },
+    "knowledge": {
+      "$ref": "#/$defs/KnowledgeConfig"
+    },
+    "llm": {
+      "$ref": "#/$defs/LlmConfig"
+    },
+    "research": {
+      "$ref": "#/$defs/ResearchConfig"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "ssh": {
+      "$ref": "#/$defs/SshConfig"
+    }
+  },
+  "title": "LocalConfig",
+  "type": "object"
+}

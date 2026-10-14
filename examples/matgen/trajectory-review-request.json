@@ -1,0 +1,15 @@
+{
+  "request_id": "example-dp-trajectory-review-001",
+  "input_ref": "inputs/dpmd-run/trajectory.lammpstrj",
+  "input_format": "lammps-dump-text",
+  "element_map": {
+    "1": "Al",
+    "2": "Mg"
+  },
+  "checks": ["overlap", "force", "cell", "continuity"],
+  "reference_ref": "inputs/reference/trajectory.extxyz",
+  "sampling_method": "rdf-fps",
+  "sample_count": 300,
+  "seed": 42,
+  "output_root": "artifacts/trajectory-review"
+}

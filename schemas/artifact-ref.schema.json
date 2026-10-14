@@ -1,0 +1,54 @@
+{
+  "$defs": {
+    "JsonValue": {},
+    "StructureFormat": {
+      "enum": [
+        "poscar",
+        "cif",
+        "lammps-data"
+      ],
+      "title": "StructureFormat",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "artifact_id": {
+      "minLength": 1,
+      "title": "Artifact Id",
+      "type": "string"
+    },
+    "format": {
+      "$ref": "#/$defs/StructureFormat"
+    },
+    "metadata": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Metadata",
+      "type": "object"
+    },
+    "ref": {
+      "minLength": 1,
+      "title": "Ref",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "artifact_id",
+    "ref",
+    "format",
+    "sha256",
+    "metadata"
+  ],
+  "title": "ArtifactRef",
+  "type": "object"
+}

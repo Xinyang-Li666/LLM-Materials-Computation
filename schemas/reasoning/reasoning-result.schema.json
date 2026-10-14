@@ -1,0 +1,342 @@
+{
+  "$defs": {
+    "AccessScope": {
+      "enum": [
+        "local_private",
+        "project_private",
+        "public"
+      ],
+      "title": "AccessScope",
+      "type": "string"
+    },
+    "AcquisitionMethod": {
+      "enum": [
+        "user_provided",
+        "auto_metadata",
+        "auto_open_access",
+        "local_indexed"
+      ],
+      "title": "AcquisitionMethod",
+      "type": "string"
+    },
+    "ContentKind": {
+      "enum": [
+        "metadata",
+        "excerpt",
+        "full_text",
+        "data"
+      ],
+      "title": "ContentKind",
+      "type": "string"
+    },
+    "EvidenceLicense": {
+      "additionalProperties": false,
+      "properties": {
+        "identifier": {
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "redistribution": {
+          "$ref": "#/$defs/RedistributionPolicy"
+        }
+      },
+      "required": [
+        "identifier",
+        "redistribution"
+      ],
+      "title": "EvidenceLicense",
+      "type": "object"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "access_scope": {
+          "$ref": "#/$defs/AccessScope"
+        },
+        "acquisition_method": {
+          "$ref": "#/$defs/AcquisitionMethod"
+        },
+        "allow_external_processing": {
+          "title": "Allow External Processing",
+          "type": "boolean"
+        },
+        "content_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "content_kind": {
+          "$ref": "#/$defs/ContentKind"
+        },
+        "evidence_id": {
+          "minLength": 1,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "excerpt_ref": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Excerpt Ref"
+        },
+        "license": {
+          "$ref": "#/$defs/EvidenceLicense"
+        },
+        "locator": {
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Project Id"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "source_type": {
+          "$ref": "#/$defs/SourceType"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "project_id",
+        "source_type",
+        "title",
+        "locator",
+        "content_hash",
+        "license",
+        "access_scope",
+        "content_kind",
+        "acquisition_method",
+        "allow_external_processing",
+        "excerpt_ref",
+        "retrieved_at"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "EvidenceStatement": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "statement",
+        "evidence_ids"
+      ],
+      "title": "EvidenceStatement",
+      "type": "object"
+    },
+    "KnowledgeGap": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "description"
+      ],
+      "title": "KnowledgeGap",
+      "type": "object"
+    },
+    "RedistributionPolicy": {
+      "enum": [
+        "prohibited",
+        "unknown",
+        "allowed_with_attribution",
+        "allowed"
+      ],
+      "title": "RedistributionPolicy",
+      "type": "string"
+    },
+    "SourceType": {
+      "enum": [
+        "user_document",
+        "official_manual",
+        "open_data",
+        "open_metadata",
+        "published_paper",
+        "book",
+        "local_knowledge",
+        "knowledge_concept",
+        "knowledge_method",
+        "knowledge_literature"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    },
+    "ToolError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "operation": {
+          "minLength": 1,
+          "title": "Operation",
+          "type": "string"
+        },
+        "retryable": {
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "operation",
+        "code",
+        "message",
+        "retryable"
+      ],
+      "title": "ToolError",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "conflicts": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EvidenceStatement"
+      },
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "evidence_refs": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "hypotheses": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EvidenceStatement"
+      },
+      "title": "Hypotheses",
+      "type": "array"
+    },
+    "knowledge_gaps": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/KnowledgeGap"
+      },
+      "title": "Knowledge Gaps",
+      "type": "array"
+    },
+    "model_records": {
+      "default": [],
+      "items": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "type": "object"
+      },
+      "title": "Model Records",
+      "type": "array"
+    },
+    "observations": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EvidenceStatement"
+      },
+      "title": "Observations",
+      "type": "array"
+    },
+    "result_id": {
+      "minLength": 1,
+      "title": "Result Id",
+      "type": "string"
+    },
+    "supported_interpretations": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EvidenceStatement"
+      },
+      "title": "Supported Interpretations",
+      "type": "array"
+    },
+    "tool_errors": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ToolError"
+      },
+      "title": "Tool Errors",
+      "type": "array"
+    }
+  },
+  "required": [
+    "result_id"
+  ],
+  "title": "ReasoningResult",
+  "type": "object"
+}

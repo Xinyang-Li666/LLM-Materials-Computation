@@ -1,0 +1,48 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "available_estimation_frames": {
+      "minimum": 0,
+      "title": "Available Estimation Frames",
+      "type": "integer"
+    },
+    "ci_feasible": {
+      "title": "Ci Feasible",
+      "type": "boolean"
+    },
+    "complete_blocks_per_replica": {
+      "minimum": 0,
+      "title": "Complete Blocks Per Replica",
+      "type": "integer"
+    },
+    "expected_frames": {
+      "minimum": 0,
+      "title": "Expected Frames",
+      "type": "integer"
+    },
+    "reason_codes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reason Codes",
+      "type": "array"
+    },
+    "suggestions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Suggestions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "expected_frames",
+    "available_estimation_frames",
+    "complete_blocks_per_replica",
+    "ci_feasible",
+    "reason_codes",
+    "suggestions"
+  ],
+  "title": "DiffusionPlanAssessment",
+  "type": "object"
+}

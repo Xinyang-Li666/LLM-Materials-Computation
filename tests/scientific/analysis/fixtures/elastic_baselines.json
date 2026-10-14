@@ -1,0 +1,119 @@
+{
+  "benchmark_version": "elastic-public-v1",
+  "cases": [
+    {
+      "case_id": "stable-isotropic-reference",
+      "description": "Analytical isotropic Hooke-law reference with K=800/3 GPa and G=175 GPa.",
+      "source": "analytical://isotropic-hooke-law",
+      "source_kind": "analytical",
+      "expected_trusted": true,
+      "stiffness_GPa": [
+        [500.0, 150.0, 150.0, 0.0, 0.0, 0.0],
+        [150.0, 500.0, 150.0, 0.0, 0.0, 0.0],
+        [150.0, 150.0, 500.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 175.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0, 175.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0, 0.0, 175.0]
+      ],
+      "residual_stress_GPa": [1.0, -2.0, 0.5, 0.1, -0.2, 0.3],
+      "strain_levels": [-0.01, -0.005, 0.005, 0.01],
+      "omit_modes": [],
+      "quadratic_response_GPa_per_strain2": 0.0,
+      "expected_metrics": {
+        "hill_bulk_modulus_GPa": 266.6666666666667,
+        "hill_shear_modulus_GPa": 175.0,
+        "young_modulus_GPa": 430.7692307692308,
+        "poisson_ratio": 0.23076923076923078,
+        "minimum_stiffness_eigenvalue_GPa": 175.0
+      },
+      "absolute_tolerance": 1e-8
+    },
+    {
+      "case_id": "near-born-boundary-stable",
+      "description": "Positive-definite cubic tensor close to the C11-C12 and shear stability boundaries.",
+      "source": "analytical://cubic-born-stability",
+      "source_kind": "analytical",
+      "expected_trusted": true,
+      "stiffness_GPa": [
+        [500.0, 499.99, 499.99, 0.0, 0.0, 0.0],
+        [499.99, 500.0, 499.99, 0.0, 0.0, 0.0],
+        [499.99, 499.99, 500.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.02, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0, 0.02, 0.0],
+        [0.0, 0.0, 0.0, 0.0, 0.0, 0.02]
+      ],
+      "residual_stress_GPa": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "strain_levels": [-0.01, -0.005, 0.005, 0.01],
+      "omit_modes": [],
+      "quadratic_response_GPa_per_strain2": 0.0,
+      "expected_metrics": {
+        "hill_bulk_modulus_GPa": 499.99333333333334,
+        "minimum_stiffness_eigenvalue_GPa": 0.01
+      },
+      "absolute_tolerance": 1e-6
+    },
+    {
+      "case_id": "negative-shear-unstable",
+      "description": "Cubic tensor with a negative shear eigenvalue that must never be accepted.",
+      "source": "analytical://positive-definite-strain-energy",
+      "source_kind": "analytical",
+      "expected_trusted": false,
+      "stiffness_GPa": [
+        [500.0, 150.0, 150.0, 0.0, 0.0, 0.0],
+        [150.0, 500.0, 150.0, 0.0, 0.0, 0.0],
+        [150.0, 150.0, 500.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, -1.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0, 175.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0, 0.0, 175.0]
+      ],
+      "residual_stress_GPa": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "strain_levels": [-0.01, -0.005, 0.005, 0.01],
+      "omit_modes": [],
+      "quadratic_response_GPa_per_strain2": 0.0,
+      "expected_metrics": {},
+      "absolute_tolerance": 1e-8
+    },
+    {
+      "case_id": "nonlinear-response",
+      "description": "Even quadratic stress response violates the registered linear strain window.",
+      "source": "analytical://quadratic-stress-injection",
+      "source_kind": "analytical",
+      "expected_trusted": false,
+      "stiffness_GPa": [
+        [500.0, 150.0, 150.0, 0.0, 0.0, 0.0],
+        [150.0, 500.0, 150.0, 0.0, 0.0, 0.0],
+        [150.0, 150.0, 500.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 175.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0, 175.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0, 0.0, 175.0]
+      ],
+      "residual_stress_GPa": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "strain_levels": [-0.01, -0.005, 0.005, 0.01],
+      "omit_modes": [],
+      "quadratic_response_GPa_per_strain2": 10000.0,
+      "expected_metrics": {},
+      "absolute_tolerance": 1e-8
+    },
+    {
+      "case_id": "missing-shear-mode",
+      "description": "A missing xy strain mode must remain inconclusive rather than receive filled values.",
+      "source": "analytical://rank-completeness",
+      "source_kind": "analytical",
+      "expected_trusted": false,
+      "stiffness_GPa": [
+        [500.0, 150.0, 150.0, 0.0, 0.0, 0.0],
+        [150.0, 500.0, 150.0, 0.0, 0.0, 0.0],
+        [150.0, 150.0, 500.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 175.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0, 175.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0, 0.0, 175.0]
+      ],
+      "residual_stress_GPa": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "strain_levels": [-0.01, -0.005, 0.005, 0.01],
+      "omit_modes": [5],
+      "quadratic_response_GPa_per_strain2": 0.0,
+      "expected_metrics": {},
+      "absolute_tolerance": 1e-8
+    }
+  ]
+}

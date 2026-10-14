@@ -1,0 +1,115 @@
+{
+  "$defs": {
+    "SamplingMethod": {
+      "enum": [
+        "all",
+        "uniform",
+        "random",
+        "rdf-fps",
+        "soap-fps"
+      ],
+      "title": "SamplingMethod",
+      "type": "string"
+    },
+    "TrajectoryCheck": {
+      "enum": [
+        "overlap",
+        "force",
+        "coordination",
+        "cell",
+        "continuity"
+      ],
+      "title": "TrajectoryCheck",
+      "type": "string"
+    },
+    "TrajectoryInputFormat": {
+      "enum": [
+        "deepmd",
+        "extxyz",
+        "lammps-dump-text",
+        "traj",
+        "vasp-xdatcar"
+      ],
+      "title": "TrajectoryInputFormat",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/TrajectoryCheck"
+      },
+      "minItems": 1,
+      "title": "Checks",
+      "type": "array",
+      "uniqueItems": true
+    },
+    "element_map": {
+      "additionalProperties": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Element Map",
+      "type": "object"
+    },
+    "input_format": {
+      "$ref": "#/$defs/TrajectoryInputFormat"
+    },
+    "input_ref": {
+      "minLength": 1,
+      "title": "Input Ref",
+      "type": "string"
+    },
+    "output_root": {
+      "minLength": 1,
+      "title": "Output Root",
+      "type": "string"
+    },
+    "reference_ref": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Reference Ref"
+    },
+    "request_id": {
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "sample_count": {
+      "minimum": 1,
+      "title": "Sample Count",
+      "type": "integer"
+    },
+    "sampling_method": {
+      "$ref": "#/$defs/SamplingMethod"
+    },
+    "seed": {
+      "maximum": 4294967295,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "request_id",
+    "input_ref",
+    "input_format",
+    "element_map",
+    "checks",
+    "reference_ref",
+    "sampling_method",
+    "sample_count",
+    "seed",
+    "output_root"
+  ],
+  "title": "TrajectoryReviewRequest",
+  "type": "object"
+}

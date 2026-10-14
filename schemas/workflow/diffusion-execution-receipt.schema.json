@@ -1,0 +1,171 @@
+{
+  "$defs": {
+    "DiffusionExecutionStage": {
+      "enum": [
+        "preflight",
+        "npt_equilibration",
+        "fixed_cell_equilibration",
+        "production",
+        "analysis"
+      ],
+      "title": "DiffusionExecutionStage",
+      "type": "string"
+    },
+    "DiffusionProtocol": {
+      "enum": [
+        "staged_nve",
+        "staged_nvt"
+      ],
+      "title": "DiffusionProtocol",
+      "type": "string"
+    },
+    "NormalizedExecutionState": {
+      "enum": [
+        "UNSUBMITTED",
+        "SUBMISSION_UNCERTAIN",
+        "WAITING",
+        "RUNNING",
+        "COMPLETING",
+        "FINISHED",
+        "FAILED",
+        "TERMINATED",
+        "NEEDS_ATTENTION"
+      ],
+      "title": "NormalizedExecutionState",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "attempt_id": {
+      "minLength": 1,
+      "title": "Attempt Id",
+      "type": "string"
+    },
+    "case_id": {
+      "minLength": 1,
+      "title": "Case Id",
+      "type": "string"
+    },
+    "failure_codes": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Failure Codes",
+      "type": "array"
+    },
+    "job_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Job Id"
+    },
+    "output_manifest_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Output Manifest Hash",
+      "type": "string"
+    },
+    "output_manifest_ref": {
+      "minLength": 1,
+      "title": "Output Manifest Ref",
+      "type": "string"
+    },
+    "output_status": {
+      "enum": [
+        "complete",
+        "incomplete",
+        "invalid"
+      ],
+      "title": "Output Status",
+      "type": "string"
+    },
+    "preparation_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Preparation Hash",
+      "type": "string"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "protocol": {
+      "$ref": "#/$defs/DiffusionProtocol"
+    },
+    "qualification_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Qualification Hash",
+      "type": "string"
+    },
+    "qualification_ref": {
+      "minLength": 1,
+      "title": "Qualification Ref",
+      "type": "string"
+    },
+    "replica_id": {
+      "minLength": 1,
+      "title": "Replica Id",
+      "type": "string"
+    },
+    "scheduler_status": {
+      "$ref": "#/$defs/NormalizedExecutionState"
+    },
+    "scientific_status": {
+      "enum": [
+        "qualified",
+        "unqualified",
+        "pending"
+      ],
+      "title": "Scientific Status",
+      "type": "string"
+    },
+    "stage": {
+      "$ref": "#/$defs/DiffusionExecutionStage"
+    },
+    "submission_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Submission Hash",
+      "type": "string"
+    },
+    "submission_version": {
+      "minimum": 1,
+      "title": "Submission Version",
+      "type": "integer"
+    },
+    "task_id": {
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_id",
+    "case_id",
+    "protocol",
+    "replica_id",
+    "stage",
+    "preparation_hash",
+    "submission_version",
+    "submission_hash",
+    "task_id",
+    "attempt_id",
+    "job_id",
+    "output_manifest_ref",
+    "output_manifest_hash",
+    "qualification_ref",
+    "qualification_hash",
+    "scheduler_status",
+    "output_status",
+    "scientific_status",
+    "failure_codes"
+  ],
+  "title": "DiffusionExecutionReceipt",
+  "type": "object"
+}

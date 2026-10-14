@@ -1,0 +1,120 @@
+{
+  "$defs": {
+    "GeneratorKind": {
+      "enum": [
+        "vacancy",
+        "interstitial",
+        "doping",
+        "solid_solution",
+        "surface",
+        "grain_boundary",
+        "stacking_fault",
+        "interface",
+        "dislocation",
+        "adsorption"
+      ],
+      "title": "GeneratorKind",
+      "type": "string"
+    },
+    "JsonValue": {},
+    "StructureFormat": {
+      "enum": [
+        "poscar",
+        "cif",
+        "lammps-data"
+      ],
+      "title": "StructureFormat",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "formats": {
+      "items": {
+        "$ref": "#/$defs/StructureFormat"
+      },
+      "minItems": 1,
+      "title": "Formats",
+      "type": "array",
+      "uniqueItems": true
+    },
+    "generator": {
+      "$ref": "#/$defs/GeneratorKind"
+    },
+    "input_refs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Input Refs",
+      "type": "array"
+    },
+    "lammps_type_map": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lammps Type Map"
+    },
+    "max_atoms": {
+      "maximum": 1000000,
+      "minimum": 1,
+      "title": "Max Atoms",
+      "type": "integer"
+    },
+    "max_structures": {
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Max Structures",
+      "type": "integer"
+    },
+    "parameters": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Parameters",
+      "type": "object"
+    },
+    "request_id": {
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "seed": {
+      "maximum": 4294967295,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "viewer": {
+      "title": "Viewer",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "request_id",
+    "generator",
+    "input_refs",
+    "parameters",
+    "formats",
+    "seed",
+    "max_structures",
+    "max_atoms",
+    "viewer"
+  ],
+  "title": "StructureRequest",
+  "type": "object"
+}

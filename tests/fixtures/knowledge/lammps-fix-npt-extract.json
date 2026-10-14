@@ -1,0 +1,58 @@
+{
+  "card_id": "lammps-fix-npt-10sep2025",
+  "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "method_name": "LAMMPS fix npt",
+  "software": "LAMMPS",
+  "software_version": "10Sep2025",
+  "purpose": "Equilibrate or produce trajectories at controlled temperature and pressure.",
+  "theory_basis": "Nosé-Hoover style thermostat and barostat dynamics sample an NPT ensemble under their assumptions.",
+  "key_assumptions": ["The chosen damping times separate control dynamics from atomic vibration."],
+  "applicable_systems": ["Periodic condensed-phase atomistic systems"],
+  "prerequisites": ["Validated structure", "Compatible interatomic potential", "Consistent units"],
+  "prohibited_scope": ["Non-periodic pressure control without a justified boundary treatment"],
+  "input_commands": ["fix ID group-ID npt temp Tstart Tstop Tdamp iso Pstart Pstop Pdamp"],
+  "parameters": [
+    {
+      "name": "Tdamp",
+      "semantics": "Temperature damping time",
+      "units": "time units",
+      "default": "none",
+      "recommended_range": "about 100 timesteps, subject to system validation",
+      "constraints": ["must be positive"]
+    },
+    {
+      "name": "Pdamp",
+      "semantics": "Pressure damping time",
+      "units": "time units",
+      "default": "none",
+      "recommended_range": "about 1000 timesteps, subject to system validation",
+      "constraints": ["must be positive"]
+    }
+  ],
+  "steps": [
+    {"phase": "modeling", "instruction": "Prepare a periodic structure and assign the approved potential.", "command_refs": ["read_data", "pair_style"], "evidence_ids": ["manual-fix-npt"]},
+    {"phase": "equilibration", "instruction": "Run NPT until thermodynamic and cell observables stabilize.", "command_refs": ["fix npt"], "evidence_ids": ["paper-usage"]},
+    {"phase": "production", "instruction": "Continue with the approved NPT or switch to the approved ensemble sequence.", "command_refs": ["run"], "evidence_ids": ["paper-usage"]},
+    {"phase": "postprocessing", "instruction": "Inspect temperature, pressure, volume and drift before analysis.", "command_refs": ["thermo"], "evidence_ids": ["book-theory"]}
+  ],
+  "outputs": [
+    {"file_pattern": "log.lammps", "physical_meaning": "Thermodynamic time series"},
+    {"file_pattern": "trajectory.*", "physical_meaning": "Atomic configurations and cell evolution"}
+  ],
+  "validation_criteria": [
+    {"name": "stable thermodynamics", "condition": "No sustained drift or unphysical oscillation after equilibration.", "evidence_ids": ["paper-usage", "book-theory"]}
+  ],
+  "common_errors": [
+    {"symptom": "Violent temperature oscillation", "diagnosis": "Tdamp may be too small or the initial structure may be unstable.", "allowed_fixes": ["Recheck structure and units", "Increase Tdamp within an evidence-supported range"], "evidence_ids": ["manual-fix-npt"]}
+  ],
+  "evidence": [
+    {"evidence_id": "manual-fix-npt", "source_id": "lammps-manual-10sep2025", "role": "command_semantics", "locator": "fix_nh.html#fix-npt", "grade": "A"},
+    {"evidence_id": "paper-usage", "source_id": "paper-hfcn-example", "role": "research_usage", "locator": "Methods, NPT protocol", "grade": "B"},
+    {"evidence_id": "book-theory", "source_id": "md-book-chapter", "role": "theory_basis", "locator": "Chapter 6, extended systems", "grade": "B"}
+  ],
+  "conflicts": [],
+  "knowledge_gaps": ["System-specific optimal damping values require validation."],
+  "orchestration_stages": ["input_authoring", "preflight", "analysis"],
+  "recipe_refs": ["recipe://lammps/npt"],
+  "analyzer_refs": ["analyzer://thermo/stability"]
+}

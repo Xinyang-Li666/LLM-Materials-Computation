@@ -1,0 +1,64 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "planned_tasks": {
+      "minimum": 0,
+      "title": "Planned Tasks",
+      "type": "integer"
+    },
+    "replicas": {
+      "minimum": 0,
+      "title": "Replicas",
+      "type": "integer"
+    },
+    "retry_attempts": {
+      "minimum": 0,
+      "title": "Retry Attempts",
+      "type": "integer"
+    },
+    "routes": {
+      "minimum": 0,
+      "title": "Routes",
+      "type": "integer"
+    },
+    "scheduler_jobs": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Scheduler Jobs"
+    },
+    "stage_instances": {
+      "minimum": 0,
+      "title": "Stage Instances",
+      "type": "integer"
+    },
+    "state_points": {
+      "minimum": 0,
+      "title": "State Points",
+      "type": "integer"
+    },
+    "submission_attempts": {
+      "minimum": 0,
+      "title": "Submission Attempts",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "state_points",
+    "routes",
+    "replicas",
+    "stage_instances",
+    "planned_tasks",
+    "scheduler_jobs",
+    "submission_attempts",
+    "retry_attempts"
+  ],
+  "title": "DiffusionWorkloadCounts",
+  "type": "object"
+}

@@ -1,0 +1,111 @@
+{
+  "$defs": {
+    "DiffusionTaskInput": {
+      "additionalProperties": false,
+      "properties": {
+        "depends_on": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        },
+        "expected_outputs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Expected Outputs",
+          "type": "array"
+        },
+        "input_files": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Input Files",
+          "type": "array"
+        },
+        "input_text": {
+          "minLength": 1,
+          "title": "Input Text",
+          "type": "string"
+        },
+        "potential_mod": {
+          "minLength": 1,
+          "title": "Potential Mod",
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "npt_equilibration",
+            "fixed_cell_equilibration",
+            "production"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "task_id": {
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "stage",
+        "input_text",
+        "potential_mod",
+        "expected_outputs",
+        "input_files"
+      ],
+      "title": "DiffusionTaskInput",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "cell_receipt_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Cell Receipt Hash"
+    },
+    "production_ready": {
+      "title": "Production Ready",
+      "type": "boolean"
+    },
+    "required_capabilities": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Required Capabilities",
+      "type": "array"
+    },
+    "tasks": {
+      "items": {
+        "$ref": "#/$defs/DiffusionTaskInput"
+      },
+      "minItems": 1,
+      "title": "Tasks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "tasks",
+    "required_capabilities",
+    "production_ready",
+    "cell_receipt_hash"
+  ],
+  "title": "DiffusionInputBundle",
+  "type": "object"
+}

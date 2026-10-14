@@ -1,0 +1,591 @@
+{
+  "$defs": {
+    "DPModelBinding": {
+      "additionalProperties": false,
+      "description": "Verified DeepMD model metadata needed to render LAMMPS input.",
+      "properties": {
+        "atomic_masses": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Atomic Masses",
+          "type": "object"
+        },
+        "lammps_type_ids": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Lammps Type Ids",
+          "type": "object"
+        },
+        "model_contract_id": {
+          "minLength": 1,
+          "title": "Model Contract Id",
+          "type": "string"
+        },
+        "model_format": {
+          "$ref": "#/$defs/ModelFormat"
+        },
+        "model_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Model Hash",
+          "type": "string"
+        },
+        "model_ref": {
+          "minLength": 1,
+          "title": "Model Ref",
+          "type": "string"
+        },
+        "pair_coeff": {
+          "minLength": 1,
+          "title": "Pair Coeff",
+          "type": "string"
+        },
+        "pair_style": {
+          "minLength": 1,
+          "title": "Pair Style",
+          "type": "string"
+        },
+        "pressure_range_GPa": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Pressure Range Gpa",
+          "type": "array"
+        },
+        "software_constraints": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Software Constraints",
+          "type": "array"
+        },
+        "supported_computes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Supported Computes",
+          "type": "array"
+        },
+        "temperature_range_K": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Temperature Range K",
+          "type": "array"
+        },
+        "type_map": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Type Map",
+          "type": "object"
+        }
+      },
+      "required": [
+        "model_contract_id",
+        "model_ref",
+        "model_hash",
+        "model_format",
+        "type_map",
+        "lammps_type_ids",
+        "atomic_masses",
+        "pair_style",
+        "pair_coeff",
+        "supported_computes",
+        "software_constraints",
+        "temperature_range_K",
+        "pressure_range_GPa"
+      ],
+      "title": "DPModelBinding",
+      "type": "object"
+    },
+    "IssueSeverity": {
+      "enum": [
+        "error",
+        "warning",
+        "info"
+      ],
+      "title": "IssueSeverity",
+      "type": "string"
+    },
+    "LammpsRuntimeProfile": {
+      "additionalProperties": false,
+      "description": "Audited executable identity owned by an execution profile.",
+      "properties": {
+        "accelerator_class": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accelerator Class"
+        },
+        "capabilities": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 0,
+          "title": "Capabilities",
+          "type": "array"
+        },
+        "command_argv": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Command Argv",
+          "type": "array"
+        },
+        "container_image_digest": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Container Image Digest"
+        },
+        "content_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "deepmd_version": {
+          "minLength": 1,
+          "title": "Deepmd Version",
+          "type": "string"
+        },
+        "executable_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Executable Hash",
+          "type": "string"
+        },
+        "execution_profile_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Execution Profile Hash",
+          "type": "string"
+        },
+        "execution_profile_id": {
+          "minLength": 1,
+          "title": "Execution Profile Id",
+          "type": "string"
+        },
+        "lammps_version": {
+          "minLength": 1,
+          "title": "Lammps Version",
+          "type": "string"
+        },
+        "launcher_environment_hash": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Launcher Environment Hash"
+        },
+        "node_class": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Node Class"
+        },
+        "runtime_libraries_hash": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Runtime Libraries Hash"
+        }
+      },
+      "required": [
+        "execution_profile_id",
+        "execution_profile_hash",
+        "command_argv",
+        "lammps_version",
+        "deepmd_version",
+        "executable_hash",
+        "capabilities",
+        "content_hash"
+      ],
+      "title": "LammpsRuntimeProfile",
+      "type": "object"
+    },
+    "ModelFormat": {
+      "enum": [
+        "deepmd"
+      ],
+      "title": "ModelFormat",
+      "type": "string"
+    },
+    "PreflightDiagnosticRule": {
+      "additionalProperties": false,
+      "description": "An exact, run/input-scoped exception for a reviewed launcher diagnostic.",
+      "properties": {
+        "attempt_ids": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Attempt Ids",
+          "type": "array"
+        },
+        "evidence_ref": {
+          "minLength": 1,
+          "title": "Evidence Ref",
+          "type": "string"
+        },
+        "input_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Id"
+        },
+        "input_ids": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Input Ids",
+          "type": "array"
+        },
+        "model_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Model Hash",
+          "type": "string"
+        },
+        "rule_id": {
+          "minLength": 1,
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "run_id": {
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "signature_mode": {
+          "default": "exact",
+          "enum": [
+            "exact",
+            "pmix_pid_v1"
+          ],
+          "title": "Signature Mode",
+          "type": "string"
+        },
+        "software_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Software Hash",
+          "type": "string"
+        },
+        "stderr_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Stderr Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "stderr_sha256",
+        "software_hash",
+        "model_hash",
+        "run_id",
+        "evidence_ref"
+      ],
+      "title": "PreflightDiagnosticRule",
+      "type": "object"
+    },
+    "PreflightKind": {
+      "enum": [
+        "run_zero",
+        "short_integration"
+      ],
+      "title": "PreflightKind",
+      "type": "string"
+    },
+    "StaticIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "file": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/IssueSeverity"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "StaticIssue",
+      "type": "object"
+    },
+    "StaticValidationReport": {
+      "additionalProperties": false,
+      "properties": {
+        "can_generate_preflight": {
+          "title": "Can Generate Preflight",
+          "type": "boolean"
+        },
+        "command_count": {
+          "minimum": 0,
+          "title": "Command Count",
+          "type": "integer"
+        },
+        "entrypoint": {
+          "minLength": 1,
+          "title": "Entrypoint",
+          "type": "string"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/StaticIssue"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "validator_version": {
+          "minLength": 1,
+          "title": "Validator Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "validator_version",
+        "entrypoint",
+        "command_count",
+        "issues",
+        "can_generate_preflight"
+      ],
+      "title": "StaticValidationReport",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "declared_command_argv": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Declared Command Argv",
+      "type": "array"
+    },
+    "diagnostic_rules": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PreflightDiagnosticRule"
+      },
+      "title": "Diagnostic Rules",
+      "type": "array"
+    },
+    "input_id": {
+      "minLength": 1,
+      "title": "Input Id",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/PreflightKind",
+      "default": "run_zero"
+    },
+    "model_binding": {
+      "$ref": "#/$defs/DPModelBinding"
+    },
+    "recipe_id": {
+      "minLength": 1,
+      "title": "Recipe Id",
+      "type": "string"
+    },
+    "required_capabilities": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Required Capabilities",
+      "type": "array"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "runtime_profile": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LammpsRuntimeProfile"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "short_steps": {
+      "default": 0,
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Short Steps",
+      "type": "integer"
+    },
+    "source_input_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Input Hash",
+      "type": "string"
+    },
+    "static_report": {
+      "$ref": "#/$defs/StaticValidationReport"
+    },
+    "temperature_K": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Temperature K"
+    },
+    "timestep_ps": {
+      "default": 0.001,
+      "exclusiveMinimum": 0,
+      "maximum": 0.005,
+      "title": "Timestep Ps",
+      "type": "number"
+    },
+    "velocity_seed": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "maximum": 2147483647,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Velocity Seed"
+    },
+    "work_path": {
+      "minLength": 1,
+      "title": "Work Path",
+      "type": "string"
+    }
+  },
+  "required": [
+    "input_id",
+    "recipe_id",
+    "run_id",
+    "work_path",
+    "source_input_hash",
+    "model_binding",
+    "static_report",
+    "required_capabilities"
+  ],
+  "title": "PreflightRequest",
+  "type": "object"
+}

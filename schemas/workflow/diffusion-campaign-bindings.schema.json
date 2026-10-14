@@ -1,0 +1,57 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "design_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Design Hash",
+      "type": "string"
+    },
+    "mapping_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Mapping Hash",
+      "type": "string"
+    },
+    "model_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Model Hash",
+      "type": "string"
+    },
+    "plan_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Plan Hash",
+      "type": "string"
+    },
+    "profile_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Profile Hash",
+      "type": "string"
+    },
+    "recipe_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Recipe Hash",
+      "type": "string"
+    },
+    "resource_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Resource Hash",
+      "type": "string"
+    },
+    "source_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "design_hash",
+    "plan_hash",
+    "recipe_hash",
+    "model_hash",
+    "mapping_hash",
+    "profile_hash",
+    "resource_hash",
+    "source_hash"
+  ],
+  "title": "DiffusionCampaignBindings",
+  "type": "object"
+}

@@ -1,0 +1,98 @@
+{
+  "$defs": {
+    "EventType": {
+      "enum": [
+        "project_created",
+        "design_drafted",
+        "design_approved",
+        "plan_drafted",
+        "plan_approved",
+        "start_authorized",
+        "preparation_started",
+        "submission_package_ready",
+        "submission_approved",
+        "submission_authorization_revoked",
+        "execution_started",
+        "execution_completed",
+        "next_stage_preparation_started",
+        "analysis_started",
+        "reasoning_started",
+        "next_action_proposed",
+        "reporting_started",
+        "project_completed",
+        "project_failed",
+        "project_cancelled"
+      ],
+      "title": "EventType",
+      "type": "string"
+    },
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "minLength": 1,
+      "title": "Actor",
+      "type": "string"
+    },
+    "event_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Event Hash",
+      "type": "string"
+    },
+    "event_id": {
+      "minLength": 1,
+      "title": "Event Id",
+      "type": "string"
+    },
+    "event_type": {
+      "$ref": "#/$defs/EventType"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "payload": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Payload",
+      "type": "object"
+    },
+    "previous_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Previous Hash"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "revision": {
+      "title": "Revision",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "event_id",
+    "project_id",
+    "revision",
+    "event_type",
+    "occurred_at",
+    "actor",
+    "payload",
+    "previous_hash",
+    "event_hash"
+  ],
+  "title": "WorkflowEvent",
+  "type": "object"
+}

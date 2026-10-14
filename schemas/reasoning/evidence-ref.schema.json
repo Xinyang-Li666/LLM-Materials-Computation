@@ -1,0 +1,166 @@
+{
+  "$defs": {
+    "AccessScope": {
+      "enum": [
+        "local_private",
+        "project_private",
+        "public"
+      ],
+      "title": "AccessScope",
+      "type": "string"
+    },
+    "AcquisitionMethod": {
+      "enum": [
+        "user_provided",
+        "auto_metadata",
+        "auto_open_access",
+        "local_indexed"
+      ],
+      "title": "AcquisitionMethod",
+      "type": "string"
+    },
+    "ContentKind": {
+      "enum": [
+        "metadata",
+        "excerpt",
+        "full_text",
+        "data"
+      ],
+      "title": "ContentKind",
+      "type": "string"
+    },
+    "EvidenceLicense": {
+      "additionalProperties": false,
+      "properties": {
+        "identifier": {
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "redistribution": {
+          "$ref": "#/$defs/RedistributionPolicy"
+        }
+      },
+      "required": [
+        "identifier",
+        "redistribution"
+      ],
+      "title": "EvidenceLicense",
+      "type": "object"
+    },
+    "RedistributionPolicy": {
+      "enum": [
+        "prohibited",
+        "unknown",
+        "allowed_with_attribution",
+        "allowed"
+      ],
+      "title": "RedistributionPolicy",
+      "type": "string"
+    },
+    "SourceType": {
+      "enum": [
+        "user_document",
+        "official_manual",
+        "open_data",
+        "open_metadata",
+        "published_paper",
+        "book",
+        "local_knowledge",
+        "knowledge_concept",
+        "knowledge_method",
+        "knowledge_literature"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "access_scope": {
+      "$ref": "#/$defs/AccessScope"
+    },
+    "acquisition_method": {
+      "$ref": "#/$defs/AcquisitionMethod"
+    },
+    "allow_external_processing": {
+      "title": "Allow External Processing",
+      "type": "boolean"
+    },
+    "content_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "content_kind": {
+      "$ref": "#/$defs/ContentKind"
+    },
+    "evidence_id": {
+      "minLength": 1,
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "excerpt_ref": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Excerpt Ref"
+    },
+    "license": {
+      "$ref": "#/$defs/EvidenceLicense"
+    },
+    "locator": {
+      "minLength": 1,
+      "title": "Locator",
+      "type": "string"
+    },
+    "project_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Project Id"
+    },
+    "retrieved_at": {
+      "format": "date-time",
+      "title": "Retrieved At",
+      "type": "string"
+    },
+    "source_type": {
+      "$ref": "#/$defs/SourceType"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "project_id",
+    "source_type",
+    "title",
+    "locator",
+    "content_hash",
+    "license",
+    "access_scope",
+    "content_kind",
+    "acquisition_method",
+    "allow_external_processing",
+    "excerpt_ref",
+    "retrieved_at"
+  ],
+  "title": "EvidenceRef",
+  "type": "object"
+}

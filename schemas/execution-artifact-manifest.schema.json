@@ -1,0 +1,98 @@
+{
+  "$defs": {
+    "ExecutionArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "output",
+            "diagnostic"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "relative_path": {
+          "minLength": 1,
+          "title": "Relative Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "relative_path",
+        "category",
+        "sha256",
+        "size_bytes"
+      ],
+      "title": "ExecutionArtifact",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "archive_completed": {
+      "title": "Archive Completed",
+      "type": "boolean"
+    },
+    "artifacts": {
+      "items": {
+        "$ref": "#/$defs/ExecutionArtifact"
+      },
+      "minItems": 1,
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "attempt_id": {
+      "minLength": 1,
+      "title": "Attempt Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "manifest_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Manifest Id",
+      "type": "string"
+    },
+    "server_root": {
+      "minLength": 1,
+      "title": "Server Root",
+      "type": "string"
+    },
+    "summary_file": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Summary File"
+    }
+  },
+  "required": [
+    "manifest_id",
+    "attempt_id",
+    "server_root",
+    "artifacts",
+    "archive_completed",
+    "created_at"
+  ],
+  "title": "ExecutionArtifactManifest",
+  "type": "object"
+}

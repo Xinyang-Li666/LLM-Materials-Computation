@@ -1,0 +1,189 @@
+{
+  "$defs": {
+    "DiffusionCampaignBindings": {
+      "additionalProperties": false,
+      "properties": {
+        "design_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Design Hash",
+          "type": "string"
+        },
+        "mapping_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Mapping Hash",
+          "type": "string"
+        },
+        "model_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Model Hash",
+          "type": "string"
+        },
+        "plan_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Plan Hash",
+          "type": "string"
+        },
+        "profile_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Profile Hash",
+          "type": "string"
+        },
+        "recipe_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Recipe Hash",
+          "type": "string"
+        },
+        "resource_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Resource Hash",
+          "type": "string"
+        },
+        "source_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "design_hash",
+        "plan_hash",
+        "recipe_hash",
+        "model_hash",
+        "mapping_hash",
+        "profile_hash",
+        "resource_hash",
+        "source_hash"
+      ],
+      "title": "DiffusionCampaignBindings",
+      "type": "object"
+    },
+    "DiffusionStage": {
+      "enum": [
+        "npt_equilibration",
+        "fixed_cell_equilibration",
+        "production"
+      ],
+      "title": "DiffusionStage",
+      "type": "string"
+    },
+    "DiffusionTaskInput": {
+      "additionalProperties": false,
+      "properties": {
+        "depends_on": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        },
+        "expected_outputs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Expected Outputs",
+          "type": "array"
+        },
+        "input_files": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Input Files",
+          "type": "array"
+        },
+        "input_text": {
+          "minLength": 1,
+          "title": "Input Text",
+          "type": "string"
+        },
+        "potential_mod": {
+          "minLength": 1,
+          "title": "Potential Mod",
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "npt_equilibration",
+            "fixed_cell_equilibration",
+            "production"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "task_id": {
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "stage",
+        "input_text",
+        "potential_mod",
+        "expected_outputs",
+        "input_files"
+      ],
+      "title": "DiffusionTaskInput",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "bindings": {
+      "$ref": "#/$defs/DiffusionCampaignBindings"
+    },
+    "campaign_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Campaign Id"
+    },
+    "parent_manifest_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Parent Manifest Hash"
+    },
+    "request_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Request Hash",
+      "type": "string"
+    },
+    "stage": {
+      "$ref": "#/$defs/DiffusionStage"
+    },
+    "tasks": {
+      "items": {
+        "$ref": "#/$defs/DiffusionTaskInput"
+      },
+      "title": "Tasks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "stage",
+    "request_hash",
+    "bindings",
+    "tasks",
+    "parent_manifest_hash"
+  ],
+  "title": "DiffusionStageManifest",
+  "type": "object"
+}

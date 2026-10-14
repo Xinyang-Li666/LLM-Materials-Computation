@@ -1,0 +1,314 @@
+{
+  "$defs": {
+    "AutonomyLevel": {
+      "enum": [
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "title": "AutonomyLevel",
+      "type": "string"
+    },
+    "AutonomyPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "default_level": {
+          "$ref": "#/$defs/AutonomyLevel"
+        },
+        "parameter_bounds": {
+          "additionalProperties": {
+            "$ref": "#/$defs/NumericRange"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Parameter Bounds",
+          "type": "object"
+        },
+        "permitted_actions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Permitted Actions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "default_level",
+        "permitted_actions",
+        "parameter_bounds"
+      ],
+      "title": "AutonomyPolicy",
+      "type": "object"
+    },
+    "DataPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_public_fulltext": {
+          "default": false,
+          "title": "Allow Public Fulltext",
+          "type": "boolean"
+        },
+        "allow_public_metadata": {
+          "title": "Allow Public Metadata",
+          "type": "boolean"
+        },
+        "allow_user_supplied_documents": {
+          "default": true,
+          "title": "Allow User Supplied Documents",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "allow_public_metadata"
+      ],
+      "title": "DataPolicy",
+      "type": "object"
+    },
+    "NumericRange": {
+      "additionalProperties": false,
+      "description": "Inclusive numeric range whose unit is carried by its parent field name.",
+      "properties": {
+        "maximum": {
+          "title": "Maximum",
+          "type": "number"
+        },
+        "minimum": {
+          "title": "Minimum",
+          "type": "number"
+        }
+      },
+      "required": [
+        "minimum",
+        "maximum"
+      ],
+      "title": "NumericRange",
+      "type": "object"
+    },
+    "ResourceBudget": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu_hours": {
+          "minimum": 0,
+          "title": "Cpu Hours",
+          "type": "number"
+        },
+        "currency_code": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Currency Code"
+        },
+        "gpu_hours": {
+          "minimum": 0,
+          "title": "Gpu Hours",
+          "type": "number"
+        },
+        "max_attempts": {
+          "minimum": 1,
+          "title": "Max Attempts",
+          "type": "integer"
+        },
+        "max_concurrent_jobs": {
+          "minimum": 1,
+          "title": "Max Concurrent Jobs",
+          "type": "integer"
+        },
+        "money_limit": {
+          "minimum": 0,
+          "title": "Money Limit",
+          "type": "number"
+        },
+        "storage_gb": {
+          "minimum": 0,
+          "title": "Storage Gb",
+          "type": "number"
+        },
+        "walltime_hours": {
+          "minimum": 0,
+          "title": "Walltime Hours",
+          "type": "number"
+        }
+      },
+      "required": [
+        "gpu_hours",
+        "cpu_hours",
+        "storage_gb",
+        "walltime_hours",
+        "max_concurrent_jobs",
+        "max_attempts",
+        "currency_code",
+        "money_limit"
+      ],
+      "title": "ResourceBudget",
+      "type": "object"
+    },
+    "SimulationProtocol": {
+      "enum": [
+        "npt",
+        "npt_nvt_nve"
+      ],
+      "title": "SimulationProtocol",
+      "type": "string"
+    },
+    "StudyDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/StudyKind"
+        },
+        "protocol": {
+          "$ref": "#/$defs/SimulationProtocol"
+        },
+        "study_id": {
+          "minLength": 1,
+          "title": "Study Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "study_id",
+        "kind",
+        "protocol"
+      ],
+      "title": "StudyDefinition",
+      "type": "object"
+    },
+    "StudyKind": {
+      "enum": [
+        "elastic",
+        "diffusion",
+        "thermal_conductivity"
+      ],
+      "title": "StudyKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Versioned agreement reached before any simulation work begins.",
+  "properties": {
+    "autonomy_policy": {
+      "$ref": "#/$defs/AutonomyPolicy"
+    },
+    "budget": {
+      "$ref": "#/$defs/ResourceBudget"
+    },
+    "content_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "data_policy": {
+      "$ref": "#/$defs/DataPolicy"
+    },
+    "deliverables": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Deliverables",
+      "type": "array"
+    },
+    "hypotheses": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Hypotheses",
+      "type": "array"
+    },
+    "material_systems": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Material Systems",
+      "type": "array"
+    },
+    "model_contract_id": {
+      "minLength": 1,
+      "title": "Model Contract Id",
+      "type": "string"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "revision": {
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "scientific_goal": {
+      "minLength": 1,
+      "title": "Scientific Goal",
+      "type": "string"
+    },
+    "structure_plan": {
+      "additionalProperties": true,
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Structure Plan",
+      "type": "object"
+    },
+    "studies": {
+      "items": {
+        "$ref": "#/$defs/StudyDefinition"
+      },
+      "minItems": 1,
+      "title": "Studies",
+      "type": "array"
+    },
+    "success_criteria": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Success Criteria",
+      "type": "array"
+    },
+    "unresolved_items": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Unresolved Items",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project_id",
+    "revision",
+    "scientific_goal",
+    "hypotheses",
+    "success_criteria",
+    "material_systems",
+    "structure_plan",
+    "model_contract_id",
+    "studies",
+    "budget",
+    "autonomy_policy",
+    "data_policy",
+    "deliverables",
+    "unresolved_items",
+    "content_hash"
+  ],
+  "title": "ResearchContract",
+  "type": "object"
+}

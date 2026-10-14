@@ -1,0 +1,196 @@
+{
+  "$defs": {
+    "NormalizedExecutionState": {
+      "enum": [
+        "UNSUBMITTED",
+        "SUBMISSION_UNCERTAIN",
+        "WAITING",
+        "RUNNING",
+        "COMPLETING",
+        "FINISHED",
+        "FAILED",
+        "TERMINATED",
+        "NEEDS_ATTENTION"
+      ],
+      "title": "NormalizedExecutionState",
+      "type": "string"
+    },
+    "ResourceAllocationSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "request",
+            "profile"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "estimated_allocated": {
+          "$ref": "#/$defs/SiteAllocationEstimate"
+        },
+        "nodes": {
+          "maximum": 1024,
+          "minimum": 1,
+          "title": "Nodes",
+          "type": "integer"
+        },
+        "requested": {
+          "$ref": "#/$defs/SiteAllocationEstimate"
+        }
+      },
+      "required": [
+        "nodes",
+        "requested",
+        "estimated_allocated",
+        "basis"
+      ],
+      "title": "ResourceAllocationSummary",
+      "type": "object"
+    },
+    "ResourceUsage": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu_hours": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Cpu Hours",
+          "type": "number"
+        },
+        "gpu_hours": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Gpu Hours",
+          "type": "number"
+        },
+        "memory_gb_hours": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Memory Gb Hours",
+          "type": "number"
+        }
+      },
+      "title": "ResourceUsage",
+      "type": "object"
+    },
+    "SiteAllocationEstimate": {
+      "additionalProperties": false,
+      "description": "Known per-node allocation; does not alter scheduler requests.",
+      "properties": {
+        "cpu_per_node": {
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Cpu Per Node",
+          "type": "integer"
+        },
+        "gpu_per_node": {
+          "maximum": 128,
+          "minimum": 0,
+          "title": "Gpu Per Node",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cpu_per_node",
+        "gpu_per_node"
+      ],
+      "title": "SiteAllocationEstimate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "attempt_id": {
+      "minLength": 1,
+      "title": "Attempt Id",
+      "type": "string"
+    },
+    "cluster_id": {
+      "minLength": 1,
+      "title": "Cluster Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "job_hash": {
+      "pattern": "^[0-9a-f]{40}$",
+      "title": "Job Hash",
+      "type": "string"
+    },
+    "normalized_state": {
+      "$ref": "#/$defs/NormalizedExecutionState"
+    },
+    "raw_state": {
+      "minLength": 1,
+      "title": "Raw State",
+      "type": "string"
+    },
+    "reserved_budget": {
+      "$ref": "#/$defs/ResourceUsage"
+    },
+    "resource_allocation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ResourceAllocationSummary"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "retry_index": {
+      "minimum": 0,
+      "title": "Retry Index",
+      "type": "integer"
+    },
+    "scheduler_job_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Scheduler Job Id"
+    },
+    "submission_hash": {
+      "pattern": "^[0-9a-f]{40}$",
+      "title": "Submission Hash",
+      "type": "string"
+    },
+    "task_id": {
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "used_budget": {
+      "$ref": "#/$defs/ResourceUsage"
+    }
+  },
+  "required": [
+    "attempt_id",
+    "task_id",
+    "submission_hash",
+    "job_hash",
+    "scheduler_job_id",
+    "cluster_id",
+    "raw_state",
+    "normalized_state",
+    "retry_index",
+    "reserved_budget",
+    "used_budget"
+  ],
+  "title": "ExecutionAttempt",
+  "type": "object"
+}

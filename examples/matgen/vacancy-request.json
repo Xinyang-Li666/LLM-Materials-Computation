@@ -1,0 +1,15 @@
+{
+  "request_id": "example-al-vacancy-001",
+  "generator": "vacancy",
+  "input_refs": ["inputs/Al-fcc.POSCAR"],
+  "parameters": {
+    "target_elements": ["Al"],
+    "counts": [1],
+    "variants_per_count": 1
+  },
+  "formats": ["poscar", "cif", "lammps-data"],
+  "seed": 42,
+  "max_structures": 8,
+  "max_atoms": 2000,
+  "viewer": true
+}

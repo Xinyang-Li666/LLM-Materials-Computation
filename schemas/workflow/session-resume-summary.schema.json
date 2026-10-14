@@ -1,0 +1,387 @@
+{
+  "$defs": {
+    "AnalysisResumeItem": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "minLength": 1,
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "artifact_ref": {
+          "minLength": 1,
+          "title": "Artifact Ref",
+          "type": "string"
+        },
+        "completed_at": {
+          "format": "date-time",
+          "title": "Completed At",
+          "type": "string"
+        },
+        "terminal_status": {
+          "$ref": "#/$defs/TerminalStatus"
+        }
+      },
+      "required": [
+        "analysis_id",
+        "terminal_status",
+        "completed_at",
+        "artifact_ref"
+      ],
+      "title": "AnalysisResumeItem",
+      "type": "object"
+    },
+    "ApprovalStage": {
+      "enum": [
+        "design",
+        "plan",
+        "start",
+        "submission",
+        "action"
+      ],
+      "title": "ApprovalStage",
+      "type": "string"
+    },
+    "ApprovalVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Artifact Hash",
+          "type": "string"
+        },
+        "artifact_version": {
+          "minimum": 1,
+          "title": "Artifact Version",
+          "type": "integer"
+        },
+        "stage": {
+          "$ref": "#/$defs/ApprovalStage"
+        }
+      },
+      "required": [
+        "stage",
+        "artifact_version",
+        "artifact_hash"
+      ],
+      "title": "ApprovalVersion",
+      "type": "object"
+    },
+    "CancellationSyncState": {
+      "enum": [
+        "none",
+        "requested",
+        "confirmed",
+        "failed",
+        "needs_user_decision"
+      ],
+      "title": "CancellationSyncState",
+      "type": "string"
+    },
+    "NextActionResumeItem": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "minLength": 1,
+          "title": "Action",
+          "type": "string"
+        },
+        "proposal_id": {
+          "minLength": 1,
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "status": {
+          "minLength": 1,
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "action",
+        "status"
+      ],
+      "title": "NextActionResumeItem",
+      "type": "object"
+    },
+    "NormalizedExecutionState": {
+      "enum": [
+        "UNSUBMITTED",
+        "SUBMISSION_UNCERTAIN",
+        "WAITING",
+        "RUNNING",
+        "COMPLETING",
+        "FINISHED",
+        "FAILED",
+        "TERMINATED",
+        "NEEDS_ATTENTION"
+      ],
+      "title": "NormalizedExecutionState",
+      "type": "string"
+    },
+    "PendingQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "decision_ref": {
+          "minLength": 1,
+          "title": "Decision Ref",
+          "type": "string"
+        },
+        "question_id": {
+          "minLength": 1,
+          "title": "Question Id",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question_id",
+        "text",
+        "decision_ref"
+      ],
+      "title": "PendingQuestion",
+      "type": "object"
+    },
+    "ReconciliationIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Task Id"
+        }
+      },
+      "required": [
+        "code",
+        "detail",
+        "task_id"
+      ],
+      "title": "ReconciliationIssue",
+      "type": "object"
+    },
+    "ReconciliationStatus": {
+      "enum": [
+        "current",
+        "required"
+      ],
+      "title": "ReconciliationStatus",
+      "type": "string"
+    },
+    "RecoveryAuthority": {
+      "enum": [
+        "persistent_state"
+      ],
+      "title": "RecoveryAuthority",
+      "type": "string"
+    },
+    "TaskResumeItem": {
+      "additionalProperties": false,
+      "properties": {
+        "cancellation_state": {
+          "$ref": "#/$defs/CancellationSyncState"
+        },
+        "failure_code": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Failure Code"
+        },
+        "last_local_sequence": {
+          "minimum": 0,
+          "title": "Last Local Sequence",
+          "type": "integer"
+        },
+        "normalized_state": {
+          "$ref": "#/$defs/NormalizedExecutionState"
+        },
+        "observed_remote_sequence": {
+          "minimum": 0,
+          "title": "Observed Remote Sequence",
+          "type": "integer"
+        },
+        "scheduler_job_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Scheduler Job Id"
+        },
+        "task_id": {
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "normalized_state",
+        "scheduler_job_id",
+        "failure_code",
+        "last_local_sequence",
+        "observed_remote_sequence",
+        "cancellation_state"
+      ],
+      "title": "TaskResumeItem",
+      "type": "object"
+    },
+    "TerminalStatus": {
+      "enum": [
+        "VERIFIED_RESULT",
+        "PROVISIONAL_RESULT",
+        "INCONCLUSIVE",
+        "OUT_OF_SCOPE",
+        "USER_DECISION_REQUIRED",
+        "FAILED_WITH_DIAGNOSIS"
+      ],
+      "title": "TerminalStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "active_tasks": {
+      "items": {
+        "$ref": "#/$defs/TaskResumeItem"
+      },
+      "title": "Active Tasks",
+      "type": "array"
+    },
+    "approved_versions": {
+      "items": {
+        "$ref": "#/$defs/ApprovalVersion"
+      },
+      "title": "Approved Versions",
+      "type": "array"
+    },
+    "authoritative_revision": {
+      "minimum": 1,
+      "title": "Authoritative Revision",
+      "type": "integer"
+    },
+    "authority": {
+      "$ref": "#/$defs/RecoveryAuthority"
+    },
+    "failed_tasks": {
+      "items": {
+        "$ref": "#/$defs/TaskResumeItem"
+      },
+      "title": "Failed Tasks",
+      "type": "array"
+    },
+    "last_event_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Last Event Hash",
+      "type": "string"
+    },
+    "model_sources": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Model Sources",
+      "type": "array"
+    },
+    "next_action": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NextActionResumeItem"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pending_questions": {
+      "items": {
+        "$ref": "#/$defs/PendingQuestion"
+      },
+      "title": "Pending Questions",
+      "type": "array"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "reasoning_phase": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Reasoning Phase"
+    },
+    "recent_analyses": {
+      "items": {
+        "$ref": "#/$defs/AnalysisResumeItem"
+      },
+      "title": "Recent Analyses",
+      "type": "array"
+    },
+    "reconciliation_issues": {
+      "items": {
+        "$ref": "#/$defs/ReconciliationIssue"
+      },
+      "title": "Reconciliation Issues",
+      "type": "array"
+    },
+    "reconciliation_status": {
+      "$ref": "#/$defs/ReconciliationStatus"
+    }
+  },
+  "required": [
+    "project_id",
+    "authority",
+    "authoritative_revision",
+    "last_event_hash",
+    "approved_versions",
+    "active_tasks",
+    "failed_tasks",
+    "recent_analyses",
+    "pending_questions",
+    "next_action",
+    "reasoning_phase",
+    "model_sources",
+    "reconciliation_status",
+    "reconciliation_issues"
+  ],
+  "title": "SessionResumeSummary",
+  "type": "object"
+}

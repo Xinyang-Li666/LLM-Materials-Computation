@@ -1,0 +1,196 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "block_count": {
+      "minimum": 0,
+      "title": "Block Count",
+      "type": "integer"
+    },
+    "calibration_status": {
+      "enum": [
+        "not_assessed",
+        "calibrated",
+        "undercovered",
+        "insufficient"
+      ],
+      "title": "Calibration Status",
+      "type": "string"
+    },
+    "confidence_interval_A2_per_ps": {
+      "anyOf": [
+        {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Confidence Interval A2 Per Ps"
+    },
+    "confidence_level": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Confidence Level"
+    },
+    "confidence_target": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Confidence Target"
+    },
+    "diffusion_A2_per_ps": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Diffusion A2 Per Ps"
+    },
+    "diffusion_m2_per_s": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Diffusion M2 Per S"
+    },
+    "direction": {
+      "enum": [
+        "xyz",
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "estimate_kind": {
+      "enum": [
+        "full_segment",
+        "block_mean",
+        "replica_mean"
+      ],
+      "title": "Estimate Kind",
+      "type": "string"
+    },
+    "failure_codes": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Failure Codes",
+      "type": "array"
+    },
+    "fit_status": {
+      "enum": [
+        "normal_diffusion",
+        "unresolved",
+        "invalid"
+      ],
+      "title": "Fit Status",
+      "type": "string"
+    },
+    "origin_count": {
+      "minimum": 0,
+      "title": "Origin Count",
+      "type": "integer"
+    },
+    "physical_status": {
+      "enum": [
+        "qualified",
+        "unqualified",
+        "missing"
+      ],
+      "title": "Physical Status",
+      "type": "string"
+    },
+    "species": {
+      "minLength": 1,
+      "title": "Species",
+      "type": "string"
+    },
+    "standard_error_A2_per_ps": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Standard Error A2 Per Ps"
+    },
+    "statistical_status": {
+      "enum": [
+        "adequate",
+        "limited",
+        "insufficient"
+      ],
+      "title": "Statistical Status",
+      "type": "string"
+    },
+    "window_end_ps": {
+      "exclusiveMinimum": 0,
+      "title": "Window End Ps",
+      "type": "number"
+    },
+    "window_start_ps": {
+      "minimum": 0,
+      "title": "Window Start Ps",
+      "type": "number"
+    }
+  },
+  "required": [
+    "species",
+    "direction",
+    "diffusion_A2_per_ps",
+    "diffusion_m2_per_s",
+    "estimate_kind",
+    "window_start_ps",
+    "window_end_ps",
+    "origin_count",
+    "block_count",
+    "standard_error_A2_per_ps",
+    "confidence_interval_A2_per_ps",
+    "confidence_target",
+    "confidence_level",
+    "calibration_status",
+    "physical_status",
+    "fit_status",
+    "statistical_status",
+    "failure_codes"
+  ],
+  "title": "DiffusionEstimate",
+  "type": "object"
+}

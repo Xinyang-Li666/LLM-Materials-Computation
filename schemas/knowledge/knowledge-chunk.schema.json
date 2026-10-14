@@ -1,0 +1,85 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "backlinks": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Backlinks",
+      "type": "array"
+    },
+    "character_end": {
+      "exclusiveMinimum": 0,
+      "title": "Character End",
+      "type": "integer"
+    },
+    "character_start": {
+      "minimum": 0,
+      "title": "Character Start",
+      "type": "integer"
+    },
+    "chunk_id": {
+      "minLength": 1,
+      "title": "Chunk Id",
+      "type": "string"
+    },
+    "forward_links": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Forward Links",
+      "type": "array"
+    },
+    "page_number": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Page Number"
+    },
+    "section_path": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Section Path",
+      "type": "array"
+    },
+    "source_id": {
+      "minLength": 1,
+      "title": "Source Id",
+      "type": "string"
+    },
+    "text": {
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    },
+    "text_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Text Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "chunk_id",
+    "source_id",
+    "text",
+    "text_hash",
+    "character_start",
+    "character_end"
+  ],
+  "title": "KnowledgeChunk",
+  "type": "object"
+}

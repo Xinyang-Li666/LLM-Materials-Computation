@@ -1,0 +1,117 @@
+{
+  "$defs": {
+    "TransportTaskInput": {
+      "additionalProperties": false,
+      "properties": {
+        "depends_on": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        },
+        "expected_outputs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Expected Outputs",
+          "type": "array"
+        },
+        "input_files": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Input Files",
+          "type": "array"
+        },
+        "input_text": {
+          "minLength": 1,
+          "title": "Input Text",
+          "type": "string"
+        },
+        "potential_mod": {
+          "minLength": 1,
+          "title": "Potential Mod",
+          "type": "string"
+        },
+        "source_hashes": {
+          "additionalProperties": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "default": {},
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Source Hashes",
+          "type": "object"
+        },
+        "stage": {
+          "minLength": 1,
+          "title": "Stage",
+          "type": "string"
+        },
+        "task_id": {
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "stage",
+        "input_text",
+        "potential_mod",
+        "expected_outputs",
+        "input_files"
+      ],
+      "title": "TransportTaskInput",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "model_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Model Hash",
+      "type": "string"
+    },
+    "parameters_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Parameters Hash",
+      "type": "string"
+    },
+    "production_ready": {
+      "title": "Production Ready",
+      "type": "boolean"
+    },
+    "recipe_hashes": {
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Recipe Hashes",
+      "type": "array"
+    },
+    "tasks": {
+      "items": {
+        "$ref": "#/$defs/TransportTaskInput"
+      },
+      "title": "Tasks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "tasks",
+    "recipe_hashes",
+    "parameters_hash",
+    "model_hash",
+    "production_ready"
+  ],
+  "title": "TransportInputBundle",
+  "type": "object"
+}

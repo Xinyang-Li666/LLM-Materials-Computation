@@ -1,0 +1,51 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "parent_artifact_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Parent Artifact Hash",
+      "type": "string"
+    },
+    "position_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Position Hash",
+      "type": "string"
+    },
+    "re_equilibration_steps": {
+      "exclusiveMinimum": 0,
+      "title": "Re Equilibration Steps",
+      "type": "integer"
+    },
+    "replica_id": {
+      "minLength": 1,
+      "title": "Replica Id",
+      "type": "string"
+    },
+    "shared_initial_state": {
+      "default": false,
+      "title": "Shared Initial State",
+      "type": "boolean"
+    },
+    "velocity_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Velocity Hash",
+      "type": "string"
+    },
+    "velocity_seed": {
+      "exclusiveMinimum": 0,
+      "maximum": 2147483647,
+      "title": "Velocity Seed",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "replica_id",
+    "parent_artifact_hash",
+    "position_hash",
+    "velocity_hash",
+    "velocity_seed",
+    "re_equilibration_steps"
+  ],
+  "title": "ReplicaInitialState",
+  "type": "object"
+}

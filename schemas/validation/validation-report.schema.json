@@ -1,0 +1,375 @@
+{
+  "$defs": {
+    "IssueSeverity": {
+      "enum": [
+        "error",
+        "warning",
+        "info"
+      ],
+      "title": "IssueSeverity",
+      "type": "string"
+    },
+    "JsonValue": {},
+    "LammpsRuntimeProfile": {
+      "additionalProperties": false,
+      "description": "Audited executable identity owned by an execution profile.",
+      "properties": {
+        "accelerator_class": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accelerator Class"
+        },
+        "capabilities": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 0,
+          "title": "Capabilities",
+          "type": "array"
+        },
+        "command_argv": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Command Argv",
+          "type": "array"
+        },
+        "container_image_digest": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Container Image Digest"
+        },
+        "content_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "deepmd_version": {
+          "minLength": 1,
+          "title": "Deepmd Version",
+          "type": "string"
+        },
+        "executable_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Executable Hash",
+          "type": "string"
+        },
+        "execution_profile_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Execution Profile Hash",
+          "type": "string"
+        },
+        "execution_profile_id": {
+          "minLength": 1,
+          "title": "Execution Profile Id",
+          "type": "string"
+        },
+        "lammps_version": {
+          "minLength": 1,
+          "title": "Lammps Version",
+          "type": "string"
+        },
+        "launcher_environment_hash": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Launcher Environment Hash"
+        },
+        "node_class": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Node Class"
+        },
+        "runtime_libraries_hash": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Runtime Libraries Hash"
+        }
+      },
+      "required": [
+        "execution_profile_id",
+        "execution_profile_hash",
+        "command_argv",
+        "lammps_version",
+        "deepmd_version",
+        "executable_hash",
+        "capabilities",
+        "content_hash"
+      ],
+      "title": "LammpsRuntimeProfile",
+      "type": "object"
+    },
+    "PreflightBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "binding_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Binding Hash",
+          "type": "string"
+        },
+        "model_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Model Hash",
+          "type": "string"
+        },
+        "preflight_input_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Preflight Input Hash",
+          "type": "string"
+        },
+        "software_hash": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Software Hash"
+        },
+        "source_input_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Input Hash",
+          "type": "string"
+        },
+        "static_report_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Static Report Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_input_hash",
+        "preflight_input_hash",
+        "model_hash",
+        "static_report_hash",
+        "binding_hash"
+      ],
+      "title": "PreflightBinding",
+      "type": "object"
+    },
+    "PreflightStatus": {
+      "enum": [
+        "passed",
+        "failed"
+      ],
+      "title": "PreflightStatus",
+      "type": "string"
+    },
+    "StaticIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "file": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/IssueSeverity"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "StaticIssue",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "artifact_hashes": {
+      "additionalProperties": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Artifact Hashes",
+      "type": "object"
+    },
+    "binding": {
+      "$ref": "#/$defs/PreflightBinding"
+    },
+    "evidence_refs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "failure_codes": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Failure Codes",
+      "type": "array"
+    },
+    "input_id": {
+      "minLength": 1,
+      "title": "Input Id",
+      "type": "string"
+    },
+    "metrics": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Metrics",
+      "type": "object"
+    },
+    "observed_capabilities": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Observed Capabilities",
+      "type": "array"
+    },
+    "observed_runtime_profile": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LammpsRuntimeProfile"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "permits_production_submission": {
+      "title": "Permits Production Submission",
+      "type": "boolean"
+    },
+    "preflight_attempt_id": {
+      "minLength": 1,
+      "title": "Preflight Attempt Id",
+      "type": "string"
+    },
+    "report_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Report Id",
+      "type": "string"
+    },
+    "scientific_conclusion_allowed": {
+      "const": false,
+      "default": false,
+      "title": "Scientific Conclusion Allowed",
+      "type": "boolean"
+    },
+    "static_issues": {
+      "items": {
+        "$ref": "#/$defs/StaticIssue"
+      },
+      "title": "Static Issues",
+      "type": "array"
+    },
+    "status": {
+      "$ref": "#/$defs/PreflightStatus"
+    },
+    "validator_version": {
+      "minLength": 1,
+      "title": "Validator Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "report_id",
+    "input_id",
+    "validator_version",
+    "static_issues",
+    "preflight_attempt_id",
+    "binding",
+    "observed_capabilities",
+    "metrics",
+    "status",
+    "failure_codes",
+    "evidence_refs",
+    "artifact_hashes",
+    "permits_production_submission"
+  ],
+  "title": "ValidationReport",
+  "type": "object"
+}

@@ -1,0 +1,64 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "cpu_hours": {
+      "minimum": 0,
+      "title": "Cpu Hours",
+      "type": "number"
+    },
+    "currency_code": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Currency Code"
+    },
+    "gpu_hours": {
+      "minimum": 0,
+      "title": "Gpu Hours",
+      "type": "number"
+    },
+    "max_attempts": {
+      "minimum": 1,
+      "title": "Max Attempts",
+      "type": "integer"
+    },
+    "max_concurrent_jobs": {
+      "minimum": 1,
+      "title": "Max Concurrent Jobs",
+      "type": "integer"
+    },
+    "money_limit": {
+      "minimum": 0,
+      "title": "Money Limit",
+      "type": "number"
+    },
+    "storage_gb": {
+      "minimum": 0,
+      "title": "Storage Gb",
+      "type": "number"
+    },
+    "walltime_hours": {
+      "minimum": 0,
+      "title": "Walltime Hours",
+      "type": "number"
+    }
+  },
+  "required": [
+    "gpu_hours",
+    "cpu_hours",
+    "storage_gb",
+    "walltime_hours",
+    "max_concurrent_jobs",
+    "max_attempts",
+    "currency_code",
+    "money_limit"
+  ],
+  "title": "ResourceBudget",
+  "type": "object"
+}

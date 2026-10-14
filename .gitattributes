@@ -1,0 +1,5 @@
+*.sh text eol=lf
+*.pdf binary
+docs/acceptance/review/** text eol=lf
+docs/acceptance/review/**/*.vasp -text whitespace=cr-at-eol
+docs/acceptance/results/** -text whitespace=cr-at-eol

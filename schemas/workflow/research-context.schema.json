@@ -1,0 +1,30 @@
+{
+  "$defs": {
+    "ResearchCollaborationMode": {
+      "enum": ["autonomous", "collaborative", "co_research"],
+      "title": "ResearchCollaborationMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "collaboration_mode": {
+      "anyOf": [
+        {"$ref": "#/$defs/ResearchCollaborationMode"},
+        {"type": "null"}
+      ],
+      "default": null
+    },
+    "objective": {"minLength": 1, "title": "Objective", "type": "string"},
+    "progress_markdown": {"minLength": 1, "title": "Progress Markdown", "type": "string"},
+    "report_refs": {
+      "default": [],
+      "items": {"minLength": 1, "type": "string"},
+      "title": "Report Refs",
+      "type": "array"
+    }
+  },
+  "required": ["objective", "progress_markdown"],
+  "title": "ResearchContext",
+  "type": "object"
+}

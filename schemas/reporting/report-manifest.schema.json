@@ -1,0 +1,86 @@
+{
+  "$defs": {
+    "ReproducibilityLevel": {
+      "enum": [
+        "private_auditable",
+        "public_metadata",
+        "public_reproducible"
+      ],
+      "title": "ReproducibilityLevel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "analysis_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Analysis Ids",
+      "type": "array"
+    },
+    "artifact_refs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Artifact Refs",
+      "type": "array"
+    },
+    "claim_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Claim Ids",
+      "type": "array"
+    },
+    "content_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "decision_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Decision Ids",
+      "type": "array"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "report_id": {
+      "minLength": 1,
+      "title": "Report Id",
+      "type": "string"
+    },
+    "reproducibility_level": {
+      "$ref": "#/$defs/ReproducibilityLevel"
+    },
+    "research_contract_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Research Contract Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "report_id",
+    "project_id",
+    "research_contract_hash",
+    "analysis_ids",
+    "decision_ids",
+    "claim_ids",
+    "artifact_refs",
+    "reproducibility_level",
+    "content_hash"
+  ],
+  "title": "ReportManifest",
+  "type": "object"
+}

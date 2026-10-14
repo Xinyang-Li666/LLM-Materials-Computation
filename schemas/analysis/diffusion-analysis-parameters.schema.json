@@ -1,0 +1,117 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "block_length_ps": {
+      "exclusiveMinimum": 0,
+      "title": "Block Length Ps",
+      "type": "number"
+    },
+    "bootstrap_samples": {
+      "default": 1000,
+      "exclusiveMinimum": 0,
+      "title": "Bootstrap Samples",
+      "type": "integer"
+    },
+    "bootstrap_seed": {
+      "exclusiveMinimum": 0,
+      "maximum": 2147483647,
+      "title": "Bootstrap Seed",
+      "type": "integer"
+    },
+    "diagnostic_fraction": {
+      "default": 0.2,
+      "exclusiveMaximum": 1,
+      "exclusiveMinimum": 0,
+      "title": "Diagnostic Fraction",
+      "type": "number"
+    },
+    "host_species": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Host Species"
+    },
+    "maximum_lag_ps": {
+      "exclusiveMinimum": 0,
+      "title": "Maximum Lag Ps",
+      "type": "number"
+    },
+    "maximum_working_memory_bytes": {
+      "exclusiveMinimum": 0,
+      "title": "Maximum Working Memory Bytes",
+      "type": "integer"
+    },
+    "minimum_blocks": {
+      "default": 8,
+      "minimum": 8,
+      "title": "Minimum Blocks",
+      "type": "integer"
+    },
+    "reference_frame": {
+      "default": "lab",
+      "enum": [
+        "lab",
+        "mass_center_of_mass",
+        "host_center_of_mass"
+      ],
+      "title": "Reference Frame",
+      "type": "string"
+    },
+    "selection": {
+      "minLength": 1,
+      "title": "Selection",
+      "type": "string"
+    },
+    "window_end_ps": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Window End Ps"
+    },
+    "window_mode": {
+      "enum": [
+        "pre_registered",
+        "diagnostic_split"
+      ],
+      "title": "Window Mode",
+      "type": "string"
+    },
+    "window_start_ps": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Window Start Ps"
+    }
+  },
+  "required": [
+    "selection",
+    "maximum_lag_ps",
+    "block_length_ps",
+    "bootstrap_seed",
+    "maximum_working_memory_bytes",
+    "window_mode"
+  ],
+  "title": "DiffusionAnalysisParameters",
+  "type": "object"
+}

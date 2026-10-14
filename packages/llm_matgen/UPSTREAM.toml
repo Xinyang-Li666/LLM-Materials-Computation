@@ -1,0 +1,10 @@
+[upstream]
+repository = "https://github.com/Xinyang-Li666/LLM-MatGen"
+tag = "v0.2.0"
+tag_object = "9bf827b72adc703d4c82f099733a516072fa6d41"
+commit = "cfb86d49537f5f9aaebe1856c527a901cf780f25"
+license = "MIT"
+imported_at = "2026-09-09"
+import_method = "git archive from locally cached, verified tag object"
+file_manifest = "UPSTREAM.sha256"
+file_manifest_sha256 = "04627f4e4aa0a674c72ca408fa4672fb0e3447bd731ac57319a1f7ff3da1f26d"

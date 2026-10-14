@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "attempt_id": {
+      "minLength": 1,
+      "title": "Attempt Id",
+      "type": "string"
+    },
+    "diagnostic_files": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Diagnostic Files",
+      "type": "array"
+    },
+    "expected_files": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Expected Files",
+      "type": "array"
+    },
+    "persistent_root": {
+      "format": "path",
+      "title": "Persistent Root",
+      "type": "string"
+    },
+    "scratch_root": {
+      "format": "path",
+      "title": "Scratch Root",
+      "type": "string"
+    },
+    "summary_file": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Summary File"
+    }
+  },
+  "required": [
+    "attempt_id",
+    "scratch_root",
+    "persistent_root",
+    "expected_files",
+    "diagnostic_files"
+  ],
+  "title": "CollectionRequest",
+  "type": "object"
+}

@@ -1,0 +1,110 @@
+{
+  "$defs": {
+    "DiffusionStage": {
+      "enum": [
+        "npt_equilibration",
+        "fixed_cell_equilibration",
+        "production"
+      ],
+      "title": "DiffusionStage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "campaign_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Campaign Id"
+    },
+    "failure_codes": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Failure Codes",
+      "type": "array"
+    },
+    "manifest_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Manifest Hash",
+      "type": "string"
+    },
+    "manifest_version": {
+      "title": "Manifest Version",
+      "type": "integer"
+    },
+    "parent_manifest_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Parent Manifest Hash"
+    },
+    "qualification_source_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Qualification Source Hash"
+    },
+    "qualified": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Qualified"
+    },
+    "request_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Request Hash",
+      "type": "string"
+    },
+    "stage": {
+      "$ref": "#/$defs/DiffusionStage"
+    },
+    "task_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Task Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "stage",
+    "request_hash",
+    "manifest_version",
+    "manifest_hash",
+    "task_ids",
+    "parent_manifest_hash"
+  ],
+  "title": "DiffusionCampaignState",
+  "type": "object"
+}

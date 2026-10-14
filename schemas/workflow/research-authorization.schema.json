@@ -1,0 +1,291 @@
+{
+  "$defs": {
+    "ExecutionStrategyRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "max_running": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Running"
+        },
+        "max_unfinished": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Unfinished"
+        },
+        "mode": {
+          "default": "sliding_window",
+          "enum": [
+            "sliding_window",
+            "scheduler_array"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "title": "ExecutionStrategyRequest",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "NumericRange": {
+      "additionalProperties": false,
+      "description": "Inclusive numeric range whose unit is carried by its parent field name.",
+      "properties": {
+        "maximum": {
+          "title": "Maximum",
+          "type": "number"
+        },
+        "minimum": {
+          "title": "Minimum",
+          "type": "number"
+        }
+      },
+      "required": [
+        "minimum",
+        "maximum"
+      ],
+      "title": "NumericRange",
+      "type": "object"
+    },
+    "ResearchStageRule": {
+      "additionalProperties": false,
+      "properties": {
+        "bindings": {
+          "additionalProperties": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Bindings",
+          "type": "object"
+        },
+        "completion_checker": {
+          "minLength": 1,
+          "title": "Completion Checker",
+          "type": "string"
+        },
+        "completion_checker_version": {
+          "minLength": 1,
+          "title": "Completion Checker Version",
+          "type": "string"
+        },
+        "cost_per_task": {
+          "$ref": "#/$defs/ResourceCost"
+        },
+        "execution_strategy": {
+          "$ref": "#/$defs/ExecutionStrategyRequest"
+        },
+        "fixed_parameters": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Fixed Parameters",
+          "type": "object"
+        },
+        "generation_rule_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Generation Rule Hash",
+          "type": "string"
+        },
+        "max_tasks": {
+          "minimum": 1,
+          "title": "Max Tasks",
+          "type": "integer"
+        },
+        "parameter_bounds": {
+          "additionalProperties": {
+            "$ref": "#/$defs/NumericRange"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Parameter Bounds",
+          "type": "object"
+        },
+        "prerequisites": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Prerequisites",
+          "type": "array"
+        },
+        "required_checks": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Required Checks",
+          "type": "object"
+        },
+        "source_hashes": {
+          "additionalProperties": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Source Hashes",
+          "type": "object"
+        },
+        "stage_id": {
+          "minLength": 1,
+          "title": "Stage Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage_id",
+        "bindings",
+        "generation_rule_hash",
+        "execution_strategy",
+        "required_checks",
+        "completion_checker",
+        "completion_checker_version",
+        "max_tasks",
+        "cost_per_task"
+      ],
+      "title": "ResearchStageRule",
+      "type": "object"
+    },
+    "ResourceCost": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu_hours": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Cpu Hours",
+          "type": "number"
+        },
+        "gpu_hours": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Gpu Hours",
+          "type": "number"
+        },
+        "money": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Money",
+          "type": "number"
+        },
+        "storage_gb": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Storage Gb",
+          "type": "number"
+        },
+        "walltime_hours": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Walltime Hours",
+          "type": "number"
+        }
+      },
+      "title": "ResourceCost",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "budget": {
+      "$ref": "#/$defs/ResourceCost"
+    },
+    "design_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Design Hash",
+      "type": "string"
+    },
+    "design_version": {
+      "minimum": 1,
+      "title": "Design Version",
+      "type": "integer"
+    },
+    "max_tasks": {
+      "minimum": 1,
+      "title": "Max Tasks",
+      "type": "integer"
+    },
+    "plan_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Plan Hash",
+      "type": "string"
+    },
+    "plan_version": {
+      "minimum": 1,
+      "title": "Plan Version",
+      "type": "integer"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "remote_root": {
+      "minLength": 1,
+      "title": "Remote Root",
+      "type": "string"
+    },
+    "stages": {
+      "items": {
+        "$ref": "#/$defs/ResearchStageRule"
+      },
+      "minItems": 1,
+      "title": "Stages",
+      "type": "array"
+    },
+    "stop_on_failure": {
+      "const": true,
+      "default": true,
+      "title": "Stop On Failure",
+      "type": "boolean"
+    },
+    "stop_on_unknown_state": {
+      "const": true,
+      "default": true,
+      "title": "Stop On Unknown State",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "project_id",
+    "design_version",
+    "design_hash",
+    "plan_version",
+    "plan_hash",
+    "remote_root",
+    "stages",
+    "max_tasks",
+    "budget"
+  ],
+  "title": "ResearchAuthorization",
+  "type": "object"
+}

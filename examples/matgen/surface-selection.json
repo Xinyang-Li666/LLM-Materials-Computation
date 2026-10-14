@@ -1,0 +1,8 @@
+{
+  "selection_id": "example-selection-001",
+  "candidate_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "structure_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "structure_ref": "artifacts/matgen/surface-111-termination-0.cif",
+  "actor": "researcher@example",
+  "selected_at": "2026-09-09T09:00:00+08:00"
+}

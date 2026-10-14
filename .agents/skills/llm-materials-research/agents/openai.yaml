@@ -1,0 +1,6 @@
+interface:
+  display_name: "LLM Materials Research"
+  short_description: "Plan and safely run auditable materials-computation research"
+  default_prompt: "Use $llm-materials-research to discuss and advance this materials-computation project to its next safe pause."
+policy:
+  allow_implicit_invocation: true

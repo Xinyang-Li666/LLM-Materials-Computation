@@ -1,0 +1,18 @@
+# 合成示例：从 Windows 本地目录经 SSH 使用 Slurm。
+# 全字段为占位内容，须由用户/管理员确认；不能直接连接或提交。
+profile_id: example-windows-ssh-slurm
+cluster_id: replace-with-site-id
+batch_type: Slurm
+context_type: SSHContext
+local_root: 'C:\Users\<USER>\LLM-MC-work'
+remote_root: /home/<USER>/llm-mc-work
+approved_remote_root: null
+queue_allowlist:
+  - replace-with-approved-queue
+backend_options:
+  hostname: login.example.invalid
+  username: replace-with-account
+  port: 22
+  retry_count: 0
+credential_ref: env://LLM_MC_SSH_CREDENTIAL
+config_hash: 3ce412289aa9a0a7140d2114e18d40ffd689ddf7c865032e3c1306ed4747815c

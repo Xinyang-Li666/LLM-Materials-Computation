@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "production_start_step": {
+      "minimum": 0,
+      "title": "Production Start Step",
+      "type": "integer"
+    },
+    "production_steps": {
+      "exclusiveMinimum": 0,
+      "title": "Production Steps",
+      "type": "integer"
+    },
+    "replica_count": {
+      "minimum": 1,
+      "title": "Replica Count",
+      "type": "integer"
+    },
+    "stride_steps": {
+      "exclusiveMinimum": 0,
+      "title": "Stride Steps",
+      "type": "integer"
+    },
+    "timestep_ps": {
+      "exclusiveMinimum": 0,
+      "title": "Timestep Ps",
+      "type": "number"
+    }
+  },
+  "required": [
+    "timestep_ps",
+    "production_steps",
+    "production_start_step",
+    "stride_steps",
+    "replica_count"
+  ],
+  "title": "DiffusionSamplingPlan",
+  "type": "object"
+}

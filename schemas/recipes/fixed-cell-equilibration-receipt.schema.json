@@ -1,0 +1,128 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "failure_codes": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Failure Codes",
+      "type": "array"
+    },
+    "max_cell_relative_deviation": {
+      "minimum": 0,
+      "title": "Max Cell Relative Deviation",
+      "type": "number"
+    },
+    "mean_cell": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        }
+      ],
+      "title": "Mean Cell",
+      "type": "array"
+    },
+    "mean_temperature_K": {
+      "exclusiveMinimum": 0,
+      "title": "Mean Temperature K",
+      "type": "number"
+    },
+    "parent_attempt_id": {
+      "minLength": 1,
+      "title": "Parent Attempt Id",
+      "type": "string"
+    },
+    "parent_task_id": {
+      "minLength": 1,
+      "title": "Parent Task Id",
+      "type": "string"
+    },
+    "qualified": {
+      "title": "Qualified",
+      "type": "boolean"
+    },
+    "replica_seed": {
+      "exclusiveMinimum": 0,
+      "maximum": 2147483647,
+      "title": "Replica Seed",
+      "type": "integer"
+    },
+    "restart_path": {
+      "minLength": 1,
+      "title": "Restart Path",
+      "type": "string"
+    },
+    "source_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Hash",
+      "type": "string"
+    },
+    "temperature_trend_K_per_ns": {
+      "title": "Temperature Trend K Per Ns",
+      "type": "number"
+    }
+  },
+  "required": [
+    "parent_task_id",
+    "parent_attempt_id",
+    "replica_seed",
+    "source_hash",
+    "restart_path",
+    "mean_cell",
+    "mean_temperature_K",
+    "max_cell_relative_deviation",
+    "temperature_trend_K_per_ns",
+    "qualified",
+    "failure_codes"
+  ],
+  "title": "FixedCellEquilibrationReceipt",
+  "type": "object"
+}

@@ -1,0 +1,74 @@
+{
+  "$defs": {
+    "PublicationScope": {
+      "enum": [
+        "private_research",
+        "public_release"
+      ],
+      "title": "PublicationScope",
+      "type": "string"
+    },
+    "SourceType": {
+      "enum": [
+        "user_document",
+        "official_manual",
+        "open_data",
+        "open_metadata",
+        "published_paper",
+        "book",
+        "local_knowledge",
+        "knowledge_concept",
+        "knowledge_method",
+        "knowledge_literature"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "allow_external_llm": {
+      "title": "Allow External Llm",
+      "type": "boolean"
+    },
+    "allow_full_text_external": {
+      "title": "Allow Full Text External",
+      "type": "boolean"
+    },
+    "allowed_source_types": {
+      "items": {
+        "$ref": "#/$defs/SourceType"
+      },
+      "minItems": 1,
+      "title": "Allowed Source Types",
+      "type": "array"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "publication_scope": {
+      "$ref": "#/$defs/PublicationScope"
+    },
+    "topic_paths": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Topic Paths",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project_id",
+    "topic_paths",
+    "allowed_source_types",
+    "allow_external_llm",
+    "allow_full_text_external",
+    "publication_scope"
+  ],
+  "title": "KnowledgeScope",
+  "type": "object"
+}

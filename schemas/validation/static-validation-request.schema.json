@@ -1,0 +1,129 @@
+{
+  "$defs": {
+    "DumpOutputContract": {
+      "additionalProperties": false,
+      "properties": {
+        "dump_id": {
+          "minLength": 1,
+          "title": "Dump Id",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "required_fields": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Required Fields",
+          "type": "array"
+        },
+        "sample_every": {
+          "exclusiveMinimum": 0,
+          "title": "Sample Every",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "dump_id",
+        "path",
+        "sample_every",
+        "required_fields"
+      ],
+      "title": "DumpOutputContract",
+      "type": "object"
+    },
+    "InputRecipeKind": {
+      "enum": [
+        "generic",
+        "elastic_reference",
+        "elastic_deformed",
+        "diffusion_npt",
+        "diffusion_fixed_cell",
+        "diffusion_production"
+      ],
+      "title": "InputRecipeKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "allowed_external_paths": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Allowed External Paths",
+      "type": "array"
+    },
+    "allowed_shell_commands": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Allowed Shell Commands",
+      "type": "array"
+    },
+    "dump_contracts": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/DumpOutputContract"
+      },
+      "title": "Dump Contracts",
+      "type": "array"
+    },
+    "entrypoint": {
+      "minLength": 1,
+      "title": "Entrypoint",
+      "type": "string"
+    },
+    "expected_lammps_type_ids": {
+      "additionalProperties": {
+        "exclusiveMinimum": 0,
+        "type": "integer"
+      },
+      "default": {},
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Expected Lammps Type Ids",
+      "type": "object"
+    },
+    "files": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Files",
+      "type": "object"
+    },
+    "predefined_variables": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Predefined Variables",
+      "type": "array"
+    },
+    "recipe_kind": {
+      "$ref": "#/$defs/InputRecipeKind",
+      "default": "generic"
+    }
+  },
+  "required": [
+    "entrypoint",
+    "files"
+  ],
+  "title": "StaticValidationRequest",
+  "type": "object"
+}

@@ -1,0 +1,102 @@
+{
+  "$defs": {
+    "DiffusionProtocol": {
+      "enum": [
+        "staged_nve",
+        "staged_nvt"
+      ],
+      "title": "DiffusionProtocol",
+      "type": "string"
+    },
+    "ProductionQualityMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "minLength": 1,
+          "title": "Metric",
+          "type": "string"
+        },
+        "observed": {
+          "title": "Observed",
+          "type": "number"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "tolerance": {
+          "exclusiveMinimum": 0,
+          "title": "Tolerance",
+          "type": "number"
+        }
+      },
+      "required": [
+        "metric",
+        "observed",
+        "tolerance",
+        "passed"
+      ],
+      "title": "ProductionQualityMetric",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "cell_max_relative_deviation": {
+      "minimum": 0,
+      "title": "Cell Max Relative Deviation",
+      "type": "number"
+    },
+    "failure_codes": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Failure Codes",
+      "type": "array"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/ProductionQualityMetric"
+      },
+      "minItems": 1,
+      "title": "Metrics",
+      "type": "array"
+    },
+    "phase_evidence_ref": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Phase Evidence Ref"
+    },
+    "protocol": {
+      "$ref": "#/$defs/DiffusionProtocol"
+    },
+    "qualified": {
+      "title": "Qualified",
+      "type": "boolean"
+    },
+    "source_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "protocol",
+    "source_hash",
+    "cell_max_relative_deviation",
+    "metrics",
+    "phase_evidence_ref",
+    "qualified",
+    "failure_codes"
+  ],
+  "title": "ProductionQualification",
+  "type": "object"
+}

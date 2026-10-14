@@ -1,0 +1,14 @@
+# DPDispatcher runs on the server; LocalContext here is server-local, not the user's PC.
+profile_id: slurm-server-local
+cluster_id: research-cluster-a
+batch_type: Slurm
+context_type: LocalContext
+local_root: /srv/llm-materials/staging
+remote_root: /scratch/llm-materials
+queue_allowlist:
+  - gpu
+  - debug
+backend_options:
+  retry_count: 0
+credential_ref: null
+config_hash: e0b284f5083495f95addb75f05eaeca1ed0ec4341c07b39392c0c8bc260d5ecb

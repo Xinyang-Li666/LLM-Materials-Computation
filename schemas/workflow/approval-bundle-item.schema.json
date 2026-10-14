@@ -1,0 +1,32 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "artifact_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Artifact Hash",
+      "type": "string"
+    },
+    "artifact_version": {
+      "minimum": 1,
+      "title": "Artifact Version",
+      "type": "integer"
+    },
+    "stage": {
+      "enum": [
+        "design",
+        "plan",
+        "start",
+        "submission"
+      ],
+      "title": "Stage",
+      "type": "string"
+    }
+  },
+  "required": [
+    "stage",
+    "artifact_version",
+    "artifact_hash"
+  ],
+  "title": "ApprovalBundleItem",
+  "type": "object"
+}

@@ -1,0 +1,107 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "activation_energy_eV": {
+      "exclusiveMinimum": 0,
+      "title": "Activation Energy Ev",
+      "type": "number"
+    },
+    "confidence_interval_activation_energy_eV": {
+      "anyOf": [
+        {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Confidence Interval Activation Energy Ev"
+    },
+    "diffusion_A2_per_ps": {
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "title": "Diffusion A2 Per Ps",
+      "type": "array"
+    },
+    "direction": {
+      "title": "Direction",
+      "type": "string"
+    },
+    "mechanism_id": {
+      "minLength": 1,
+      "title": "Mechanism Id",
+      "type": "string"
+    },
+    "phase_id": {
+      "minLength": 1,
+      "title": "Phase Id",
+      "type": "string"
+    },
+    "point_evidence_refs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 3,
+      "title": "Point Evidence Refs",
+      "type": "array"
+    },
+    "prefactor_A2_per_ps": {
+      "exclusiveMinimum": 0,
+      "title": "Prefactor A2 Per Ps",
+      "type": "number"
+    },
+    "r_squared": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "R Squared",
+      "type": "number"
+    },
+    "species": {
+      "minLength": 1,
+      "title": "Species",
+      "type": "string"
+    },
+    "temperatures_K": {
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "title": "Temperatures K",
+      "type": "array"
+    },
+    "uncertainty_status": {
+      "minLength": 1,
+      "title": "Uncertainty Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "species",
+    "direction",
+    "phase_id",
+    "mechanism_id",
+    "prefactor_A2_per_ps",
+    "activation_energy_eV",
+    "r_squared",
+    "temperatures_K",
+    "diffusion_A2_per_ps",
+    "point_evidence_refs",
+    "confidence_interval_activation_energy_eV",
+    "uncertainty_status"
+  ],
+  "title": "ArrheniusResult",
+  "type": "object"
+}

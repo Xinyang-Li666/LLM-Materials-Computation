@@ -1,0 +1,16 @@
+{
+  "request_id": "example-al-mg-solid-solution-001",
+  "generator": "solid_solution",
+  "input_refs": ["inputs/Al-fcc-supercell.POSCAR"],
+  "parameters": {
+    "host_element": "Al",
+    "substitution_element": "Mg",
+    "fractions": [0.03125, 0.0625],
+    "variants_per_fraction": 2
+  },
+  "formats": ["poscar", "cif", "lammps-data"],
+  "seed": 42,
+  "max_structures": 8,
+  "max_atoms": 4096,
+  "viewer": true
+}

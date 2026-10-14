@@ -1,0 +1,105 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "cell_qualified": {
+      "title": "Cell Qualified",
+      "type": "boolean"
+    },
+    "fixed_cell_evidence_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Fixed Cell Evidence Hash",
+      "type": "string"
+    },
+    "heat_current_applicable": {
+      "default": false,
+      "title": "Heat Current Applicable",
+      "type": "boolean"
+    },
+    "heat_current_evidence_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Heat Current Evidence Hash"
+    },
+    "model_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Model Hash",
+      "type": "string"
+    },
+    "phase_review": {
+      "enum": [
+        "confirmed_applicable",
+        "phase_changed_or_inapplicable",
+        "unchecked"
+      ],
+      "title": "Phase Review",
+      "type": "string"
+    },
+    "recipe_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Recipe Hash",
+      "type": "string"
+    },
+    "reviewer": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reviewer"
+    },
+    "sampling_evidence_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sampling Evidence Hash"
+    },
+    "source_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Hash",
+      "type": "string"
+    },
+    "timestep_evidence_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Timestep Evidence Hash"
+    }
+  },
+  "required": [
+    "source_hash",
+    "model_hash",
+    "recipe_hash",
+    "fixed_cell_evidence_hash",
+    "cell_qualified",
+    "phase_review"
+  ],
+  "title": "TransportQualification",
+  "type": "object"
+}

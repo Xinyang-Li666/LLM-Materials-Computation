@@ -1,0 +1,136 @@
+{
+  "$defs": {
+    "DiffusionProtocol": {
+      "enum": [
+        "staged_nve",
+        "staged_nvt"
+      ],
+      "title": "DiffusionProtocol",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Frozen protocol and explicit thresholds for one diffusion state point.",
+  "properties": {
+    "dump_every": {
+      "exclusiveMinimum": 0,
+      "title": "Dump Every",
+      "type": "integer"
+    },
+    "max_cell_relative_deviation": {
+      "exclusiveMaximum": 0.1,
+      "exclusiveMinimum": 0,
+      "title": "Max Cell Relative Deviation",
+      "type": "number"
+    },
+    "max_nve_energy_drift_eV_per_atom_ps": {
+      "exclusiveMinimum": 0,
+      "title": "Max Nve Energy Drift Ev Per Atom Ps",
+      "type": "number"
+    },
+    "max_pressure_deviation_GPa": {
+      "exclusiveMinimum": 0,
+      "title": "Max Pressure Deviation Gpa",
+      "type": "number"
+    },
+    "max_temperature_deviation_K": {
+      "exclusiveMinimum": 0,
+      "title": "Max Temperature Deviation K",
+      "type": "number"
+    },
+    "max_temperature_trend_K_per_ns": {
+      "exclusiveMinimum": 0,
+      "title": "Max Temperature Trend K Per Ns",
+      "type": "number"
+    },
+    "npt_equilibration_steps": {
+      "exclusiveMinimum": 0,
+      "title": "Npt Equilibration Steps",
+      "type": "integer"
+    },
+    "nve_pre_equilibration_steps": {
+      "minimum": 0,
+      "title": "Nve Pre Equilibration Steps",
+      "type": "integer"
+    },
+    "nvt_equilibration_steps": {
+      "exclusiveMinimum": 0,
+      "title": "Nvt Equilibration Steps",
+      "type": "integer"
+    },
+    "pdamp_ps": {
+      "exclusiveMinimum": 0,
+      "title": "Pdamp Ps",
+      "type": "number"
+    },
+    "pressure_GPa": {
+      "title": "Pressure Gpa",
+      "type": "number"
+    },
+    "production_steps": {
+      "exclusiveMinimum": 0,
+      "title": "Production Steps",
+      "type": "integer"
+    },
+    "protocol": {
+      "$ref": "#/$defs/DiffusionProtocol"
+    },
+    "replica_seeds": {
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 1,
+      "title": "Replica Seeds",
+      "type": "array"
+    },
+    "tdamp_ps": {
+      "exclusiveMinimum": 0,
+      "title": "Tdamp Ps",
+      "type": "number"
+    },
+    "temperature_K": {
+      "exclusiveMinimum": 0,
+      "title": "Temperature K",
+      "type": "number"
+    },
+    "thermo_every": {
+      "exclusiveMinimum": 0,
+      "title": "Thermo Every",
+      "type": "integer"
+    },
+    "timestep_ps": {
+      "exclusiveMinimum": 0,
+      "maximum": 0.005,
+      "title": "Timestep Ps",
+      "type": "number"
+    },
+    "warmup_steps": {
+      "exclusiveMinimum": 0,
+      "title": "Warmup Steps",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "protocol",
+    "temperature_K",
+    "pressure_GPa",
+    "timestep_ps",
+    "warmup_steps",
+    "npt_equilibration_steps",
+    "nvt_equilibration_steps",
+    "nve_pre_equilibration_steps",
+    "production_steps",
+    "dump_every",
+    "thermo_every",
+    "tdamp_ps",
+    "pdamp_ps",
+    "max_temperature_deviation_K",
+    "max_pressure_deviation_GPa",
+    "max_cell_relative_deviation",
+    "max_nve_energy_drift_eV_per_atom_ps",
+    "max_temperature_trend_K_per_ns",
+    "replica_seeds"
+  ],
+  "title": "DiffusionParameters",
+  "type": "object"
+}

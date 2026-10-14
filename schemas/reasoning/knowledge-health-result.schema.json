@@ -1,0 +1,89 @@
+{
+  "$defs": {
+    "KnowledgeHealthStatus": {
+      "enum": [
+        "healthy",
+        "degraded",
+        "unavailable"
+      ],
+      "title": "KnowledgeHealthStatus",
+      "type": "string"
+    },
+    "ToolError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "operation": {
+          "minLength": 1,
+          "title": "Operation",
+          "type": "string"
+        },
+        "retryable": {
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "operation",
+        "code",
+        "message",
+        "retryable"
+      ],
+      "title": "ToolError",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Health information returned by a knowledge implementation.",
+  "properties": {
+    "metrics": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Metrics",
+      "type": "object"
+    },
+    "status": {
+      "$ref": "#/$defs/KnowledgeHealthStatus"
+    },
+    "tool_errors": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ToolError"
+      },
+      "title": "Tool Errors",
+      "type": "array"
+    }
+  },
+  "required": [
+    "status",
+    "metrics"
+  ],
+  "title": "KnowledgeHealthResult",
+  "type": "object"
+}

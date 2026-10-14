@@ -1,0 +1,93 @@
+{
+  "additionalProperties": false,
+  "description": "Safe common controls shared by generated LAMMPS recipes.",
+  "properties": {
+    "atom_style": {
+      "const": "atomic",
+      "default": "atomic",
+      "title": "Atom Style",
+      "type": "string"
+    },
+    "boundary": {
+      "default": [
+        "p",
+        "p",
+        "p"
+      ],
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "minLength": 1,
+          "type": "string"
+        }
+      ],
+      "title": "Boundary",
+      "type": "array"
+    },
+    "dimension": {
+      "const": 3,
+      "default": 3,
+      "title": "Dimension",
+      "type": "integer"
+    },
+    "dump_every": {
+      "default": 200,
+      "exclusiveMinimum": 0,
+      "title": "Dump Every",
+      "type": "integer"
+    },
+    "potential_include": {
+      "default": "potential.mod",
+      "minLength": 1,
+      "title": "Potential Include",
+      "type": "string"
+    },
+    "restart_every": {
+      "default": 5000,
+      "exclusiveMinimum": 0,
+      "title": "Restart Every",
+      "type": "integer"
+    },
+    "restart_prefix": {
+      "default": "restart",
+      "minLength": 1,
+      "title": "Restart Prefix",
+      "type": "string"
+    },
+    "structure_file": {
+      "default": "structure.data",
+      "minLength": 1,
+      "title": "Structure File",
+      "type": "string"
+    },
+    "thermo_every": {
+      "default": 100,
+      "exclusiveMinimum": 0,
+      "title": "Thermo Every",
+      "type": "integer"
+    },
+    "trajectory_file": {
+      "default": "trajectory.lammpstrj",
+      "minLength": 1,
+      "title": "Trajectory File",
+      "type": "string"
+    },
+    "units": {
+      "const": "metal",
+      "default": "metal",
+      "title": "Units",
+      "type": "string"
+    }
+  },
+  "title": "CommonLammpsSettings",
+  "type": "object"
+}

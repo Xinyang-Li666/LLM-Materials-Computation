@@ -1,0 +1,107 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "cell": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        }
+      ],
+      "title": "Cell",
+      "type": "array"
+    },
+    "lower_bounds_A": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Lower Bounds A",
+      "type": "array"
+    },
+    "pressure_GPa": {
+      "title": "Pressure Gpa",
+      "type": "number"
+    },
+    "step": {
+      "minimum": 0,
+      "title": "Step",
+      "type": "integer"
+    },
+    "temperature_K": {
+      "exclusiveMinimum": 0,
+      "title": "Temperature K",
+      "type": "number"
+    },
+    "volume_A3": {
+      "exclusiveMinimum": 0,
+      "title": "Volume A3",
+      "type": "number"
+    }
+  },
+  "required": [
+    "step",
+    "cell",
+    "lower_bounds_A",
+    "temperature_K",
+    "pressure_GPa",
+    "volume_A3"
+  ],
+  "title": "CellHistorySample",
+  "type": "object"
+}

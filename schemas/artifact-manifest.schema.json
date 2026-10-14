@@ -1,0 +1,133 @@
+{
+  "$defs": {
+    "SamplingMethod": {
+      "enum": [
+        "all",
+        "uniform",
+        "random",
+        "rdf-fps",
+        "soap-fps"
+      ],
+      "title": "SamplingMethod",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "anomalous_frames": {
+      "minimum": 0,
+      "title": "Anomalous Frames",
+      "type": "integer"
+    },
+    "anomalous_ref": {
+      "minLength": 1,
+      "title": "Anomalous Ref",
+      "type": "string"
+    },
+    "clean_frames": {
+      "minimum": 0,
+      "title": "Clean Frames",
+      "type": "integer"
+    },
+    "clean_ref": {
+      "minLength": 1,
+      "title": "Clean Ref",
+      "type": "string"
+    },
+    "input_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Input Hash",
+      "type": "string"
+    },
+    "input_preserved": {
+      "title": "Input Preserved",
+      "type": "boolean"
+    },
+    "input_ref": {
+      "minLength": 1,
+      "title": "Input Ref",
+      "type": "string"
+    },
+    "is_complete_timeseries": {
+      "title": "Is Complete Timeseries",
+      "type": "boolean"
+    },
+    "manifest_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Manifest Id",
+      "type": "string"
+    },
+    "original_frame_indices": {
+      "items": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "title": "Original Frame Indices",
+      "type": "array"
+    },
+    "request_id": {
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "review_ref": {
+      "minLength": 1,
+      "title": "Review Ref",
+      "type": "string"
+    },
+    "sampled_ref": {
+      "minLength": 1,
+      "title": "Sampled Ref",
+      "type": "string"
+    },
+    "sampling_method": {
+      "$ref": "#/$defs/SamplingMethod"
+    },
+    "total_frames": {
+      "minimum": 0,
+      "title": "Total Frames",
+      "type": "integer"
+    },
+    "upstream_manifest_ref": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Upstream Manifest Ref"
+    },
+    "warnings": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "manifest_id",
+    "request_id",
+    "input_ref",
+    "input_hash",
+    "input_preserved",
+    "sampling_method",
+    "original_frame_indices",
+    "total_frames",
+    "clean_frames",
+    "anomalous_frames",
+    "is_complete_timeseries",
+    "clean_ref",
+    "anomalous_ref",
+    "review_ref",
+    "sampled_ref",
+    "upstream_manifest_ref",
+    "warnings"
+  ],
+  "title": "ArtifactManifest",
+  "type": "object"
+}

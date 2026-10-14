@@ -1,0 +1,62 @@
+{
+  "$defs": {
+    "IngestState": {
+      "enum": [
+        "parsed",
+        "indexed",
+        "extracted",
+        "validated",
+        "committed",
+        "failed",
+        "ocr_required"
+      ],
+      "title": "IngestState",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "failure_code": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Failure Code"
+    },
+    "ingest_id": {
+      "minLength": 1,
+      "title": "Ingest Id",
+      "type": "string"
+    },
+    "source_id": {
+      "minLength": 1,
+      "title": "Source Id",
+      "type": "string"
+    },
+    "state": {
+      "$ref": "#/$defs/IngestState"
+    },
+    "state_history": {
+      "items": {
+        "$ref": "#/$defs/IngestState"
+      },
+      "minItems": 1,
+      "title": "State History",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ingest_id",
+    "source_id",
+    "state",
+    "state_history"
+  ],
+  "title": "IngestRecord",
+  "type": "object"
+}

@@ -1,0 +1,51 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "candidate_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "miller_index": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "title": "Miller Index",
+      "type": "array"
+    },
+    "structure_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Structure Hash",
+      "type": "string"
+    },
+    "structure_ref": {
+      "minLength": 1,
+      "title": "Structure Ref",
+      "type": "string"
+    },
+    "termination": {
+      "minimum": 0,
+      "title": "Termination",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "structure_hash",
+    "structure_ref",
+    "miller_index",
+    "termination"
+  ],
+  "title": "SurfaceCandidate",
+  "type": "object"
+}

@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "description": "Common LAMMPS files plus machine-checkable runtime expectations.",
+  "properties": {
+    "expected_outputs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Expected Outputs",
+      "type": "array"
+    },
+    "main_input": {
+      "minLength": 1,
+      "title": "Main Input",
+      "type": "string"
+    },
+    "potential_mod": {
+      "minLength": 1,
+      "title": "Potential Mod",
+      "type": "string"
+    },
+    "required_capabilities": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Required Capabilities",
+      "type": "array"
+    }
+  },
+  "required": [
+    "main_input",
+    "potential_mod",
+    "required_capabilities",
+    "expected_outputs"
+  ],
+  "title": "RenderedCommonInput",
+  "type": "object"
+}

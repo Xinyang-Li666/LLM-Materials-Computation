@@ -1,0 +1,128 @@
+{
+  "$defs": {
+    "R2ScanStage": {
+      "enum": [
+        "audit_complete",
+        "structure_capability_review",
+        "structure_functions_review",
+        "structure_generation",
+        "structure_gate",
+        "hemc_smoke_review",
+        "hemc_smoke",
+        "dpa_function_required",
+        "dpa_environment_review",
+        "dpa_smoke_review",
+        "dpa_smoke",
+        "md_matrix_review",
+        "md_pilot_review",
+        "md_pilot",
+        "md_10_percent_review",
+        "md_10_percent",
+        "md_90_percent_review",
+        "md_90_percent",
+        "filter_and_select",
+        "delivery_audit",
+        "candidate_library_completed"
+      ],
+      "title": "R2ScanStage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "command": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Command",
+      "type": "array"
+    },
+    "content_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "environment_ref": {
+      "minLength": 1,
+      "title": "Environment Ref",
+      "type": "string"
+    },
+    "function_id": {
+      "minLength": 1,
+      "title": "Function Id",
+      "type": "string"
+    },
+    "idempotency_key_fields": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Idempotency Key Fields",
+      "type": "array"
+    },
+    "input_roles": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Input Roles",
+      "type": "array"
+    },
+    "output_roles": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Output Roles",
+      "type": "array"
+    },
+    "resource_profile_ref": {
+      "minLength": 1,
+      "title": "Resource Profile Ref",
+      "type": "string"
+    },
+    "retry_policy": {
+      "const": "user_decision",
+      "default": "user_decision",
+      "title": "Retry Policy",
+      "type": "string"
+    },
+    "stage": {
+      "$ref": "#/$defs/R2ScanStage"
+    },
+    "success_checks": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Success Checks",
+      "type": "array"
+    },
+    "version": {
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "function_id",
+    "version",
+    "content_hash",
+    "stage",
+    "command",
+    "environment_ref",
+    "input_roles",
+    "output_roles",
+    "resource_profile_ref",
+    "success_checks",
+    "idempotency_key_fields"
+  ],
+  "title": "RemoteFunctionSpec",
+  "type": "object"
+}

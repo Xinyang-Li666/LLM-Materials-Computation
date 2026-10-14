@@ -1,0 +1,341 @@
+{
+  "$defs": {
+    "EvidenceSourceSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "minLength": 1,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "grade": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "title": "Grade",
+          "type": "string"
+        },
+        "locator": {
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "title",
+        "grade",
+        "locator"
+      ],
+      "title": "EvidenceSourceSummary",
+      "type": "object"
+    },
+    "ModelSourceSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "actual_effort": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actual Effort"
+        },
+        "actual_model": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actual Model"
+        },
+        "desired_effort": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Desired Effort"
+        },
+        "desired_model": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Desired Model"
+        },
+        "dispatch_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dispatch Id"
+        },
+        "fallback": {
+          "default": false,
+          "title": "Fallback",
+          "type": "boolean"
+        },
+        "invocation_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Invocation Id"
+        },
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "reported_model_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reported Model Id"
+        },
+        "review_independence": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Independence"
+        },
+        "role": {
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        },
+        "route_reason": {
+          "minLength": 1,
+          "title": "Route Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_id",
+        "role",
+        "route_reason"
+      ],
+      "title": "ModelSourceSummary",
+      "type": "object"
+    },
+    "PauseCode": {
+      "enum": [
+        "USER_INPUT_REQUIRED",
+        "APPROVAL_REQUIRED",
+        "CAPABILITY_UNAVAILABLE",
+        "VALIDATION_FAILED",
+        "EXTERNAL_STATE_UNCERTAIN",
+        "BUDGET_EXHAUSTED",
+        "SCIENTIFIC_CONFLICT",
+        "TERMINAL_FAILURE"
+      ],
+      "title": "PauseCode",
+      "type": "string"
+    },
+    "PendingApproval": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Artifact Hash",
+          "type": "string"
+        },
+        "artifact_type": {
+          "minLength": 1,
+          "title": "Artifact Type",
+          "type": "string"
+        },
+        "artifact_version": {
+          "minimum": 1,
+          "title": "Artifact Version",
+          "type": "integer"
+        },
+        "proposed_action": {
+          "minLength": 1,
+          "title": "Proposed Action",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_type",
+        "artifact_version",
+        "artifact_hash",
+        "proposed_action"
+      ],
+      "title": "PendingApproval",
+      "type": "object"
+    },
+    "WorkflowPhase": {
+      "enum": [
+        "draft",
+        "design_review",
+        "design_approved",
+        "plan_review",
+        "plan_approved",
+        "ready",
+        "preparing",
+        "submission_review",
+        "ready_to_submit",
+        "executing",
+        "execution_completed",
+        "analyzing",
+        "reasoning",
+        "reporting",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "title": "WorkflowPhase",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "completed_steps": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Completed Steps",
+      "type": "array"
+    },
+    "evidence_sources": {
+      "items": {
+        "$ref": "#/$defs/EvidenceSourceSummary"
+      },
+      "title": "Evidence Sources",
+      "type": "array"
+    },
+    "message": {
+      "minLength": 1,
+      "title": "Message",
+      "type": "string"
+    },
+    "model_sources": {
+      "items": {
+        "$ref": "#/$defs/ModelSourceSummary"
+      },
+      "title": "Model Sources",
+      "type": "array"
+    },
+    "next_safe_actions": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Next Safe Actions",
+      "type": "array"
+    },
+    "pause_code": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PauseCode"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pending_approval": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PendingApproval"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "phase": {
+      "$ref": "#/$defs/WorkflowPhase"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "requires_user_action": {
+      "title": "Requires User Action",
+      "type": "boolean"
+    },
+    "unresolved_questions": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Unresolved Questions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project_id",
+    "phase",
+    "completed_steps",
+    "pause_code",
+    "message",
+    "pending_approval",
+    "unresolved_questions",
+    "next_safe_actions",
+    "requires_user_action",
+    "model_sources",
+    "evidence_sources"
+  ],
+  "title": "OrchestrationResult",
+  "type": "object"
+}

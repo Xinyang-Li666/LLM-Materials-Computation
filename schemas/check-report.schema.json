@@ -1,0 +1,86 @@
+{
+  "$defs": {
+    "CheckIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Details",
+          "type": "object"
+        },
+        "level": {
+          "minLength": 1,
+          "title": "Level",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "level",
+        "message",
+        "details"
+      ],
+      "title": "CheckIssue",
+      "type": "object"
+    },
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "atom_count": {
+      "minimum": 1,
+      "title": "Atom Count",
+      "type": "integer"
+    },
+    "can_export": {
+      "title": "Can Export",
+      "type": "boolean"
+    },
+    "formula": {
+      "minLength": 1,
+      "title": "Formula",
+      "type": "string"
+    },
+    "issues": {
+      "items": {
+        "$ref": "#/$defs/CheckIssue"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "metrics": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Metrics",
+      "type": "object"
+    }
+  },
+  "required": [
+    "atom_count",
+    "formula",
+    "issues",
+    "metrics",
+    "can_export"
+  ],
+  "title": "CheckReport",
+  "type": "object"
+}

@@ -1,0 +1,1388 @@
+{
+  "$defs": {
+    "DPModelBinding": {
+      "additionalProperties": false,
+      "description": "Verified DeepMD model metadata needed to render LAMMPS input.",
+      "properties": {
+        "atomic_masses": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Atomic Masses",
+          "type": "object"
+        },
+        "lammps_type_ids": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Lammps Type Ids",
+          "type": "object"
+        },
+        "model_contract_id": {
+          "minLength": 1,
+          "title": "Model Contract Id",
+          "type": "string"
+        },
+        "model_format": {
+          "$ref": "#/$defs/ModelFormat"
+        },
+        "model_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Model Hash",
+          "type": "string"
+        },
+        "model_ref": {
+          "minLength": 1,
+          "title": "Model Ref",
+          "type": "string"
+        },
+        "pair_coeff": {
+          "minLength": 1,
+          "title": "Pair Coeff",
+          "type": "string"
+        },
+        "pair_style": {
+          "minLength": 1,
+          "title": "Pair Style",
+          "type": "string"
+        },
+        "pressure_range_GPa": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Pressure Range Gpa",
+          "type": "array"
+        },
+        "software_constraints": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Software Constraints",
+          "type": "array"
+        },
+        "supported_computes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Supported Computes",
+          "type": "array"
+        },
+        "temperature_range_K": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Temperature Range K",
+          "type": "array"
+        },
+        "type_map": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Type Map",
+          "type": "object"
+        }
+      },
+      "required": [
+        "model_contract_id",
+        "model_ref",
+        "model_hash",
+        "model_format",
+        "type_map",
+        "lammps_type_ids",
+        "atomic_masses",
+        "pair_style",
+        "pair_coeff",
+        "supported_computes",
+        "software_constraints",
+        "temperature_range_K",
+        "pressure_range_GPa"
+      ],
+      "title": "DPModelBinding",
+      "type": "object"
+    },
+    "DiffusionAnalysisParameters": {
+      "additionalProperties": false,
+      "properties": {
+        "block_length_ps": {
+          "exclusiveMinimum": 0,
+          "title": "Block Length Ps",
+          "type": "number"
+        },
+        "bootstrap_samples": {
+          "default": 1000,
+          "exclusiveMinimum": 0,
+          "title": "Bootstrap Samples",
+          "type": "integer"
+        },
+        "bootstrap_seed": {
+          "exclusiveMinimum": 0,
+          "maximum": 2147483647,
+          "title": "Bootstrap Seed",
+          "type": "integer"
+        },
+        "diagnostic_fraction": {
+          "default": 0.2,
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Diagnostic Fraction",
+          "type": "number"
+        },
+        "host_species": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Host Species"
+        },
+        "maximum_lag_ps": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Lag Ps",
+          "type": "number"
+        },
+        "maximum_working_memory_bytes": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Working Memory Bytes",
+          "type": "integer"
+        },
+        "minimum_blocks": {
+          "default": 8,
+          "minimum": 8,
+          "title": "Minimum Blocks",
+          "type": "integer"
+        },
+        "reference_frame": {
+          "default": "lab",
+          "enum": [
+            "lab",
+            "mass_center_of_mass",
+            "host_center_of_mass"
+          ],
+          "title": "Reference Frame",
+          "type": "string"
+        },
+        "selection": {
+          "minLength": 1,
+          "title": "Selection",
+          "type": "string"
+        },
+        "window_end_ps": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Window End Ps"
+        },
+        "window_mode": {
+          "enum": [
+            "pre_registered",
+            "diagnostic_split"
+          ],
+          "title": "Window Mode",
+          "type": "string"
+        },
+        "window_start_ps": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Window Start Ps"
+        }
+      },
+      "required": [
+        "selection",
+        "maximum_lag_ps",
+        "block_length_ps",
+        "bootstrap_seed",
+        "maximum_working_memory_bytes",
+        "window_mode"
+      ],
+      "title": "DiffusionAnalysisParameters",
+      "type": "object"
+    },
+    "DiffusionAnalysisPlan": {
+      "additionalProperties": false,
+      "description": "Pre-registered analysis intent before real trajectory artifacts exist.",
+      "properties": {
+        "analysis_id": {
+          "minLength": 1,
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "input_roles": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Input Roles",
+          "type": "array"
+        },
+        "output_root": {
+          "minLength": 1,
+          "title": "Output Root",
+          "type": "string"
+        },
+        "parameters": {
+          "$ref": "#/$defs/DiffusionAnalysisParameters"
+        },
+        "recipe_ref": {
+          "minLength": 1,
+          "title": "Recipe Ref",
+          "type": "string"
+        },
+        "study_id": {
+          "minLength": 1,
+          "title": "Study Id",
+          "type": "string"
+        },
+        "unit_system": {
+          "$ref": "#/$defs/UnitSystem"
+        }
+      },
+      "required": [
+        "analysis_id",
+        "study_id",
+        "parameters",
+        "recipe_ref",
+        "unit_system",
+        "output_root",
+        "input_roles"
+      ],
+      "title": "DiffusionAnalysisPlan",
+      "type": "object"
+    },
+    "DiffusionCase": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "minLength": 1,
+          "title": "Case Id",
+          "type": "string"
+        },
+        "composition": {
+          "additionalProperties": {
+            "exclusiveMinimum": 0,
+            "maximum": 1,
+            "type": "number"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Composition",
+          "type": "object"
+        },
+        "parameters": {
+          "$ref": "#/$defs/DiffusionParameters"
+        },
+        "phase": {
+          "minLength": 1,
+          "title": "Phase",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/SimulationStatePoint"
+        },
+        "structure_composition_counts": {
+          "additionalProperties": {
+            "exclusiveMinimum": 0,
+            "type": "integer"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Structure Composition Counts",
+          "type": "object"
+        },
+        "structure_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Structure Hash",
+          "type": "string"
+        },
+        "structure_receipt_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Structure Receipt Hash",
+          "type": "string"
+        },
+        "structure_receipt_ref": {
+          "minLength": 1,
+          "title": "Structure Receipt Ref",
+          "type": "string"
+        },
+        "structure_ref": {
+          "minLength": 1,
+          "title": "Structure Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "state",
+        "composition",
+        "phase",
+        "parameters",
+        "structure_ref",
+        "structure_hash",
+        "structure_receipt_ref",
+        "structure_receipt_hash",
+        "structure_composition_counts"
+      ],
+      "title": "DiffusionCase",
+      "type": "object"
+    },
+    "DiffusionEvidenceLevel": {
+      "enum": [
+        "user_attested",
+        "independently_validated"
+      ],
+      "title": "DiffusionEvidenceLevel",
+      "type": "string"
+    },
+    "DiffusionExecutionStage": {
+      "enum": [
+        "preflight",
+        "npt_equilibration",
+        "fixed_cell_equilibration",
+        "production",
+        "analysis"
+      ],
+      "title": "DiffusionExecutionStage",
+      "type": "string"
+    },
+    "DiffusionModelEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_case_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Allowed Case Ids",
+          "type": "array"
+        },
+        "contract_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Contract Hash",
+          "type": "string"
+        },
+        "contract_ref": {
+          "minLength": 1,
+          "title": "Contract Ref",
+          "type": "string"
+        },
+        "evidence_hashes": {
+          "additionalProperties": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Evidence Hashes",
+          "type": "object"
+        },
+        "evidence_refs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "level": {
+          "$ref": "#/$defs/DiffusionEvidenceLevel"
+        },
+        "model_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Model Sha256",
+          "type": "string"
+        },
+        "potential_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Potential Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_ref",
+        "contract_hash",
+        "model_sha256",
+        "potential_sha256",
+        "evidence_refs",
+        "evidence_hashes",
+        "level",
+        "allowed_case_ids"
+      ],
+      "title": "DiffusionModelEvidence",
+      "type": "object"
+    },
+    "DiffusionParameters": {
+      "additionalProperties": false,
+      "description": "Frozen protocol and explicit thresholds for one diffusion state point.",
+      "properties": {
+        "dump_every": {
+          "exclusiveMinimum": 0,
+          "title": "Dump Every",
+          "type": "integer"
+        },
+        "max_cell_relative_deviation": {
+          "exclusiveMaximum": 0.1,
+          "exclusiveMinimum": 0,
+          "title": "Max Cell Relative Deviation",
+          "type": "number"
+        },
+        "max_nve_energy_drift_eV_per_atom_ps": {
+          "exclusiveMinimum": 0,
+          "title": "Max Nve Energy Drift Ev Per Atom Ps",
+          "type": "number"
+        },
+        "max_pressure_deviation_GPa": {
+          "exclusiveMinimum": 0,
+          "title": "Max Pressure Deviation Gpa",
+          "type": "number"
+        },
+        "max_temperature_deviation_K": {
+          "exclusiveMinimum": 0,
+          "title": "Max Temperature Deviation K",
+          "type": "number"
+        },
+        "max_temperature_trend_K_per_ns": {
+          "exclusiveMinimum": 0,
+          "title": "Max Temperature Trend K Per Ns",
+          "type": "number"
+        },
+        "npt_equilibration_steps": {
+          "exclusiveMinimum": 0,
+          "title": "Npt Equilibration Steps",
+          "type": "integer"
+        },
+        "nve_pre_equilibration_steps": {
+          "minimum": 0,
+          "title": "Nve Pre Equilibration Steps",
+          "type": "integer"
+        },
+        "nvt_equilibration_steps": {
+          "exclusiveMinimum": 0,
+          "title": "Nvt Equilibration Steps",
+          "type": "integer"
+        },
+        "pdamp_ps": {
+          "exclusiveMinimum": 0,
+          "title": "Pdamp Ps",
+          "type": "number"
+        },
+        "pressure_GPa": {
+          "title": "Pressure Gpa",
+          "type": "number"
+        },
+        "production_steps": {
+          "exclusiveMinimum": 0,
+          "title": "Production Steps",
+          "type": "integer"
+        },
+        "protocol": {
+          "$ref": "#/$defs/DiffusionProtocol"
+        },
+        "replica_seeds": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Replica Seeds",
+          "type": "array"
+        },
+        "tdamp_ps": {
+          "exclusiveMinimum": 0,
+          "title": "Tdamp Ps",
+          "type": "number"
+        },
+        "temperature_K": {
+          "exclusiveMinimum": 0,
+          "title": "Temperature K",
+          "type": "number"
+        },
+        "thermo_every": {
+          "exclusiveMinimum": 0,
+          "title": "Thermo Every",
+          "type": "integer"
+        },
+        "timestep_ps": {
+          "exclusiveMinimum": 0,
+          "maximum": 0.005,
+          "title": "Timestep Ps",
+          "type": "number"
+        },
+        "warmup_steps": {
+          "exclusiveMinimum": 0,
+          "title": "Warmup Steps",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "protocol",
+        "temperature_K",
+        "pressure_GPa",
+        "timestep_ps",
+        "warmup_steps",
+        "npt_equilibration_steps",
+        "nvt_equilibration_steps",
+        "nve_pre_equilibration_steps",
+        "production_steps",
+        "dump_every",
+        "thermo_every",
+        "tdamp_ps",
+        "pdamp_ps",
+        "max_temperature_deviation_K",
+        "max_pressure_deviation_GPa",
+        "max_cell_relative_deviation",
+        "max_nve_energy_drift_eV_per_atom_ps",
+        "max_temperature_trend_K_per_ns",
+        "replica_seeds"
+      ],
+      "title": "DiffusionParameters",
+      "type": "object"
+    },
+    "DiffusionProtocol": {
+      "enum": [
+        "staged_nve",
+        "staged_nvt"
+      ],
+      "title": "DiffusionProtocol",
+      "type": "string"
+    },
+    "DiffusionQualificationWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "end_step": {
+          "exclusiveMinimum": 0,
+          "title": "End Step",
+          "type": "integer"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Parameters",
+          "type": "object"
+        },
+        "start_step": {
+          "minimum": 0,
+          "title": "Start Step",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start_step",
+        "end_step",
+        "parameters"
+      ],
+      "title": "DiffusionQualificationWindow",
+      "type": "object"
+    },
+    "DiffusionShortTestPackage": {
+      "additionalProperties": false,
+      "properties": {
+        "checker_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Checker Hash",
+          "type": "string"
+        },
+        "checker_ref": {
+          "minLength": 1,
+          "title": "Checker Ref",
+          "type": "string"
+        },
+        "resources": {
+          "$ref": "#/$defs/ResourceRequest"
+        },
+        "source_hashes": {
+          "additionalProperties": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Source Hashes",
+          "type": "object"
+        },
+        "task_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Task Hash",
+          "type": "string"
+        },
+        "task_ref": {
+          "minLength": 1,
+          "title": "Task Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_ref",
+        "task_hash",
+        "source_hashes",
+        "resources",
+        "checker_ref",
+        "checker_hash"
+      ],
+      "title": "DiffusionShortTestPackage",
+      "type": "object"
+    },
+    "DiffusionStageResourceLimit": {
+      "additionalProperties": false,
+      "properties": {
+        "cost_summary": {
+          "$ref": "#/$defs/ResourceCost"
+        },
+        "max_tasks": {
+          "minimum": 1,
+          "title": "Max Tasks",
+          "type": "integer"
+        },
+        "resources": {
+          "$ref": "#/$defs/ResourceRequest"
+        }
+      },
+      "required": [
+        "resources",
+        "max_tasks",
+        "cost_summary"
+      ],
+      "title": "DiffusionStageResourceLimit",
+      "type": "object"
+    },
+    "DistributionPolicy": {
+      "enum": [
+        "private",
+        "restricted",
+        "redistributable"
+      ],
+      "title": "DistributionPolicy",
+      "type": "string"
+    },
+    "ExecutionStrategyRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "max_running": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Running"
+        },
+        "max_unfinished": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Unfinished"
+        },
+        "mode": {
+          "default": "sliding_window",
+          "enum": [
+            "sliding_window",
+            "scheduler_array"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "title": "ExecutionStrategyRequest",
+      "type": "object"
+    },
+    "FractionRange": {
+      "additionalProperties": false,
+      "description": "Inclusive composition fraction range.",
+      "properties": {
+        "maximum": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Maximum",
+          "type": "number"
+        },
+        "minimum": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Minimum",
+          "type": "number"
+        }
+      },
+      "required": [
+        "minimum",
+        "maximum"
+      ],
+      "title": "FractionRange",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "ModelFormat": {
+      "enum": [
+        "deepmd"
+      ],
+      "title": "ModelFormat",
+      "type": "string"
+    },
+    "ModelSource": {
+      "enum": [
+        "user_provided",
+        "public_repository"
+      ],
+      "title": "ModelSource",
+      "type": "string"
+    },
+    "ModelUsageContract": {
+      "additionalProperties": false,
+      "description": "Scientific and legal bounds within which a model may be used.",
+      "properties": {
+        "citation": {
+          "minLength": 1,
+          "title": "Citation",
+          "type": "string"
+        },
+        "composition_ranges": {
+          "additionalProperties": {
+            "$ref": "#/$defs/FractionRange"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Composition Ranges",
+          "type": "object"
+        },
+        "distribution_policy": {
+          "$ref": "#/$defs/DistributionPolicy"
+        },
+        "file_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "File Hash",
+          "type": "string"
+        },
+        "file_ref": {
+          "minLength": 1,
+          "title": "File Ref",
+          "type": "string"
+        },
+        "forbidden_regions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Forbidden Regions",
+          "type": "array"
+        },
+        "known_limitations": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Known Limitations",
+          "type": "array"
+        },
+        "license": {
+          "minLength": 1,
+          "title": "License",
+          "type": "string"
+        },
+        "material_scope": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Material Scope",
+          "type": "array"
+        },
+        "model_format": {
+          "$ref": "#/$defs/ModelFormat"
+        },
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "pressure_range_GPa": {
+          "$ref": "#/$defs/NumericRange"
+        },
+        "source": {
+          "$ref": "#/$defs/ModelSource"
+        },
+        "structure_types": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Structure Types",
+          "type": "array"
+        },
+        "supported_properties": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Supported Properties",
+          "type": "array"
+        },
+        "temperature_range_K": {
+          "$ref": "#/$defs/NumericRange"
+        },
+        "type_map": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Type Map",
+          "type": "object"
+        }
+      },
+      "required": [
+        "model_id",
+        "file_ref",
+        "file_hash",
+        "model_format",
+        "type_map",
+        "material_scope",
+        "composition_ranges",
+        "structure_types",
+        "temperature_range_K",
+        "pressure_range_GPa",
+        "supported_properties",
+        "forbidden_regions",
+        "known_limitations",
+        "source",
+        "citation",
+        "license",
+        "distribution_policy"
+      ],
+      "title": "ModelUsageContract",
+      "type": "object"
+    },
+    "NumericRange": {
+      "additionalProperties": false,
+      "description": "Inclusive numeric range whose unit is carried by its parent field name.",
+      "properties": {
+        "maximum": {
+          "title": "Maximum",
+          "type": "number"
+        },
+        "minimum": {
+          "title": "Minimum",
+          "type": "number"
+        }
+      },
+      "required": [
+        "minimum",
+        "maximum"
+      ],
+      "title": "NumericRange",
+      "type": "object"
+    },
+    "ResourceBudget": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu_hours": {
+          "minimum": 0,
+          "title": "Cpu Hours",
+          "type": "number"
+        },
+        "currency_code": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Currency Code"
+        },
+        "gpu_hours": {
+          "minimum": 0,
+          "title": "Gpu Hours",
+          "type": "number"
+        },
+        "max_attempts": {
+          "minimum": 1,
+          "title": "Max Attempts",
+          "type": "integer"
+        },
+        "max_concurrent_jobs": {
+          "minimum": 1,
+          "title": "Max Concurrent Jobs",
+          "type": "integer"
+        },
+        "money_limit": {
+          "minimum": 0,
+          "title": "Money Limit",
+          "type": "number"
+        },
+        "storage_gb": {
+          "minimum": 0,
+          "title": "Storage Gb",
+          "type": "number"
+        },
+        "walltime_hours": {
+          "minimum": 0,
+          "title": "Walltime Hours",
+          "type": "number"
+        }
+      },
+      "required": [
+        "gpu_hours",
+        "cpu_hours",
+        "storage_gb",
+        "walltime_hours",
+        "max_concurrent_jobs",
+        "max_attempts",
+        "currency_code",
+        "money_limit"
+      ],
+      "title": "ResourceBudget",
+      "type": "object"
+    },
+    "ResourceCost": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu_hours": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Cpu Hours",
+          "type": "number"
+        },
+        "gpu_hours": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Gpu Hours",
+          "type": "number"
+        },
+        "money": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Money",
+          "type": "number"
+        },
+        "storage_gb": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Storage Gb",
+          "type": "number"
+        },
+        "walltime_hours": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Walltime Hours",
+          "type": "number"
+        }
+      },
+      "title": "ResourceCost",
+      "type": "object"
+    },
+    "ResourceRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu_per_node": {
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Cpu Per Node",
+          "type": "integer"
+        },
+        "environment_modules": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Environment Modules",
+          "type": "array"
+        },
+        "environment_values": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Environment Values",
+          "type": "object"
+        },
+        "gpu_per_node": {
+          "maximum": 128,
+          "minimum": 0,
+          "title": "Gpu Per Node",
+          "type": "integer"
+        },
+        "group_size": {
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Group Size",
+          "type": "integer"
+        },
+        "memory_gb": {
+          "exclusiveMinimum": 0,
+          "maximum": 1048576,
+          "title": "Memory Gb",
+          "type": "number"
+        },
+        "nodes": {
+          "maximum": 1024,
+          "minimum": 1,
+          "title": "Nodes",
+          "type": "integer"
+        },
+        "parallel_degree": {
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Parallel Degree",
+          "type": "integer"
+        },
+        "queue": {
+          "minLength": 1,
+          "title": "Queue",
+          "type": "string"
+        },
+        "source_files": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Source Files",
+          "type": "array"
+        },
+        "walltime_minutes": {
+          "maximum": 525600,
+          "minimum": 1,
+          "title": "Walltime Minutes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "nodes",
+        "cpu_per_node",
+        "gpu_per_node",
+        "memory_gb",
+        "walltime_minutes",
+        "queue",
+        "group_size",
+        "parallel_degree",
+        "environment_modules",
+        "source_files",
+        "environment_values"
+      ],
+      "title": "ResourceRequest",
+      "type": "object"
+    },
+    "SimulationStatePoint": {
+      "additionalProperties": false,
+      "description": "State and elements that must stay inside the model usage boundary.",
+      "properties": {
+        "elements": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Elements",
+          "type": "array"
+        },
+        "pressure_GPa": {
+          "title": "Pressure Gpa",
+          "type": "number"
+        },
+        "temperature_K": {
+          "title": "Temperature K",
+          "type": "number"
+        }
+      },
+      "required": [
+        "elements",
+        "temperature_K",
+        "pressure_GPa"
+      ],
+      "title": "SimulationStatePoint",
+      "type": "object"
+    },
+    "UnitSystem": {
+      "additionalProperties": false,
+      "properties": {
+        "energy": {
+          "enum": [
+            "eV",
+            "J"
+          ],
+          "title": "Energy",
+          "type": "string"
+        },
+        "length": {
+          "enum": [
+            "angstrom",
+            "nm",
+            "m"
+          ],
+          "title": "Length",
+          "type": "string"
+        },
+        "pressure": {
+          "enum": [
+            "bar",
+            "GPa",
+            "Pa"
+          ],
+          "title": "Pressure",
+          "type": "string"
+        },
+        "time": {
+          "enum": [
+            "fs",
+            "ps",
+            "ns"
+          ],
+          "title": "Time",
+          "type": "string"
+        },
+        "volume": {
+          "enum": [
+            "angstrom^3",
+            "nm^3",
+            "m^3"
+          ],
+          "title": "Volume",
+          "type": "string"
+        }
+      },
+      "required": [
+        "time",
+        "length",
+        "energy",
+        "pressure",
+        "volume"
+      ],
+      "title": "UnitSystem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "analysis_requests": {
+      "items": {
+        "$ref": "#/$defs/DiffusionAnalysisPlan"
+      },
+      "minItems": 1,
+      "title": "Analysis Requests",
+      "type": "array"
+    },
+    "budget": {
+      "$ref": "#/$defs/ResourceBudget"
+    },
+    "campaign_kind": {
+      "const": "atomic_self_diffusion",
+      "title": "Campaign Kind",
+      "type": "string"
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/DiffusionCase"
+      },
+      "minItems": 1,
+      "title": "Cases",
+      "type": "array"
+    },
+    "collection_mode": {
+      "enum": [
+        "server_archive",
+        "control_transfer"
+      ],
+      "title": "Collection Mode",
+      "type": "string"
+    },
+    "collection_parameters": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Collection Parameters",
+      "type": "object"
+    },
+    "design_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Design Hash",
+      "type": "string"
+    },
+    "execution_context_ref": {
+      "minLength": 1,
+      "title": "Execution Context Ref",
+      "type": "string"
+    },
+    "model_binding": {
+      "$ref": "#/$defs/DPModelBinding"
+    },
+    "model_contract": {
+      "$ref": "#/$defs/ModelUsageContract"
+    },
+    "model_evidence": {
+      "$ref": "#/$defs/DiffusionModelEvidence"
+    },
+    "plan_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Plan Hash",
+      "type": "string"
+    },
+    "profile_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Profile Hash",
+      "type": "string"
+    },
+    "profile_ref": {
+      "minLength": 1,
+      "title": "Profile Ref",
+      "type": "string"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "qualification_windows": {
+      "additionalProperties": {
+        "$ref": "#/$defs/DiffusionQualificationWindow"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/DiffusionExecutionStage"
+      },
+      "title": "Qualification Windows",
+      "type": "object"
+    },
+    "resources_by_stage": {
+      "additionalProperties": {
+        "$ref": "#/$defs/DiffusionStageResourceLimit"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/DiffusionExecutionStage"
+      },
+      "title": "Resources By Stage",
+      "type": "object"
+    },
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "short_test_package": {
+      "$ref": "#/$defs/DiffusionShortTestPackage"
+    },
+    "source_hashes": {
+      "additionalProperties": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Source Hashes",
+      "type": "object"
+    },
+    "strategy": {
+      "$ref": "#/$defs/ExecutionStrategyRequest"
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "campaign_kind",
+    "design_hash",
+    "plan_hash",
+    "cases",
+    "model_binding",
+    "model_contract",
+    "model_evidence",
+    "profile_ref",
+    "profile_hash",
+    "resources_by_stage",
+    "strategy",
+    "short_test_package",
+    "source_hashes",
+    "qualification_windows",
+    "analysis_requests",
+    "budget",
+    "execution_context_ref",
+    "collection_mode",
+    "collection_parameters"
+  ],
+  "title": "DiffusionPreparationSnapshot",
+  "type": "object"
+}

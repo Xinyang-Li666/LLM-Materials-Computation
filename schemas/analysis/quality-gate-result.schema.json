@@ -1,0 +1,101 @@
+{
+  "$defs": {
+    "GateStatus": {
+      "enum": [
+        "passed",
+        "warning",
+        "inconclusive",
+        "failed"
+      ],
+      "title": "GateStatus",
+      "type": "string"
+    },
+    "JsonValue": {},
+    "TerminalStatus": {
+      "enum": [
+        "VERIFIED_RESULT",
+        "PROVISIONAL_RESULT",
+        "INCONCLUSIVE",
+        "OUT_OF_SCOPE",
+        "USER_DECISION_REQUIRED",
+        "FAILED_WITH_DIAGNOSIS"
+      ],
+      "title": "TerminalStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "evidence_refs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "failure_codes": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Failure Codes",
+      "type": "array"
+    },
+    "gate_id": {
+      "minLength": 1,
+      "title": "Gate Id",
+      "type": "string"
+    },
+    "gate_name": {
+      "minLength": 1,
+      "title": "Gate Name",
+      "type": "string"
+    },
+    "metrics": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Metrics",
+      "type": "object"
+    },
+    "recommended_terminal_status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TerminalStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "status": {
+      "$ref": "#/$defs/GateStatus"
+    },
+    "thresholds": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Thresholds",
+      "type": "object"
+    }
+  },
+  "required": [
+    "gate_id",
+    "gate_name",
+    "status",
+    "metrics",
+    "thresholds",
+    "evidence_refs",
+    "failure_codes"
+  ],
+  "title": "QualityGateResult",
+  "type": "object"
+}

@@ -1,0 +1,160 @@
+{
+  "$defs": {
+    "KnowledgeScope": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_external_llm": {
+          "title": "Allow External Llm",
+          "type": "boolean"
+        },
+        "allow_full_text_external": {
+          "title": "Allow Full Text External",
+          "type": "boolean"
+        },
+        "allowed_source_types": {
+          "items": {
+            "$ref": "#/$defs/SourceType"
+          },
+          "minItems": 1,
+          "title": "Allowed Source Types",
+          "type": "array"
+        },
+        "project_id": {
+          "minLength": 1,
+          "title": "Project Id",
+          "type": "string"
+        },
+        "publication_scope": {
+          "$ref": "#/$defs/PublicationScope"
+        },
+        "topic_paths": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Topic Paths",
+          "type": "array"
+        }
+      },
+      "required": [
+        "project_id",
+        "topic_paths",
+        "allowed_source_types",
+        "allow_external_llm",
+        "allow_full_text_external",
+        "publication_scope"
+      ],
+      "title": "KnowledgeScope",
+      "type": "object"
+    },
+    "PermissionLevel": {
+      "enum": [
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "title": "PermissionLevel",
+      "type": "string"
+    },
+    "PublicationScope": {
+      "enum": [
+        "private_research",
+        "public_release"
+      ],
+      "title": "PublicationScope",
+      "type": "string"
+    },
+    "ReasoningBudget": {
+      "additionalProperties": false,
+      "properties": {
+        "max_model_tokens": {
+          "exclusiveMinimum": 0,
+          "title": "Max Model Tokens",
+          "type": "integer"
+        },
+        "max_search_hits": {
+          "exclusiveMinimum": 0,
+          "title": "Max Search Hits",
+          "type": "integer"
+        },
+        "max_tool_calls": {
+          "exclusiveMinimum": 0,
+          "title": "Max Tool Calls",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_search_hits",
+        "max_tool_calls",
+        "max_model_tokens"
+      ],
+      "title": "ReasoningBudget",
+      "type": "object"
+    },
+    "SourceType": {
+      "enum": [
+        "user_document",
+        "official_manual",
+        "open_data",
+        "open_metadata",
+        "published_paper",
+        "book",
+        "local_knowledge",
+        "knowledge_concept",
+        "knowledge_method",
+        "knowledge_literature"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "analysis_refs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Analysis Refs",
+      "type": "array"
+    },
+    "budget": {
+      "$ref": "#/$defs/ReasoningBudget"
+    },
+    "knowledge_scope": {
+      "$ref": "#/$defs/KnowledgeScope"
+    },
+    "permission_level": {
+      "$ref": "#/$defs/PermissionLevel"
+    },
+    "question": {
+      "minLength": 1,
+      "title": "Question",
+      "type": "string"
+    },
+    "request_id": {
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "research_contract_ref": {
+      "minLength": 1,
+      "title": "Research Contract Ref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "research_contract_ref",
+    "analysis_refs",
+    "question",
+    "knowledge_scope",
+    "permission_level",
+    "budget"
+  ],
+  "title": "ReasoningRequest",
+  "type": "object"
+}

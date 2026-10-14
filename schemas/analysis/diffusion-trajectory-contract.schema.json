@@ -1,0 +1,85 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "cell_relative_tolerance": {
+      "exclusiveMaximum": 0.1,
+      "exclusiveMinimum": 0,
+      "title": "Cell Relative Tolerance",
+      "type": "number"
+    },
+    "expected_stride_steps": {
+      "exclusiveMinimum": 0,
+      "title": "Expected Stride Steps",
+      "type": "integer"
+    },
+    "lammps_type_map": {
+      "additionalProperties": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minProperties": 1,
+      "title": "Lammps Type Map",
+      "type": "object"
+    },
+    "length_unit": {
+      "const": "angstrom",
+      "title": "Length Unit",
+      "type": "string"
+    },
+    "masses_amu": {
+      "additionalProperties": {
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Masses Amu",
+      "type": "object"
+    },
+    "segment_hashes": {
+      "additionalProperties": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Segment Hashes",
+      "type": "object"
+    },
+    "segment_refs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Segment Refs",
+      "type": "array"
+    },
+    "time_unit": {
+      "const": "ps",
+      "title": "Time Unit",
+      "type": "string"
+    },
+    "timestep_ps": {
+      "exclusiveMinimum": 0,
+      "title": "Timestep Ps",
+      "type": "number"
+    }
+  },
+  "required": [
+    "time_unit",
+    "length_unit",
+    "timestep_ps",
+    "expected_stride_steps",
+    "lammps_type_map",
+    "masses_amu",
+    "cell_relative_tolerance",
+    "segment_refs",
+    "segment_hashes"
+  ],
+  "title": "TrajectoryContract",
+  "type": "object"
+}

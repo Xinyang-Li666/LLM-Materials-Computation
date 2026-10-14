@@ -1,0 +1,136 @@
+{
+  "$defs": {
+    "AccessScope": {
+      "enum": [
+        "local_private",
+        "project_private",
+        "public"
+      ],
+      "title": "AccessScope",
+      "type": "string"
+    },
+    "EvidenceGrade": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "title": "EvidenceGrade",
+      "type": "string"
+    },
+    "KnowledgeSourceKind": {
+      "enum": [
+        "research_paper",
+        "thesis",
+        "software_manual",
+        "book_chapter",
+        "user_note",
+        "web_evidence",
+        "simulation_artifact"
+      ],
+      "title": "KnowledgeSourceKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "access_scope": {
+      "$ref": "#/$defs/AccessScope"
+    },
+    "accessed_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Accessed At"
+    },
+    "allow_external_processing": {
+      "title": "Allow External Processing",
+      "type": "boolean"
+    },
+    "content_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "evidence_grade": {
+      "$ref": "#/$defs/EvidenceGrade"
+    },
+    "kind": {
+      "$ref": "#/$defs/KnowledgeSourceKind"
+    },
+    "logical_source_id": {
+      "minLength": 1,
+      "title": "Logical Source Id",
+      "type": "string"
+    },
+    "software": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Software"
+    },
+    "software_version": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Software Version"
+    },
+    "source_id": {
+      "minLength": 1,
+      "title": "Source Id",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "url": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Url"
+    }
+  },
+  "required": [
+    "source_id",
+    "logical_source_id",
+    "kind",
+    "title",
+    "content_hash",
+    "evidence_grade",
+    "access_scope",
+    "allow_external_processing"
+  ],
+  "title": "KnowledgeSource",
+  "type": "object"
+}

@@ -1,0 +1,131 @@
+{
+  "additionalProperties": false,
+  "description": "Audited executable identity owned by an execution profile.",
+  "properties": {
+    "accelerator_class": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Accelerator Class"
+    },
+    "capabilities": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "command_argv": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Command Argv",
+      "type": "array"
+    },
+    "container_image_digest": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Container Image Digest"
+    },
+    "content_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "deepmd_version": {
+      "minLength": 1,
+      "title": "Deepmd Version",
+      "type": "string"
+    },
+    "executable_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Executable Hash",
+      "type": "string"
+    },
+    "execution_profile_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Execution Profile Hash",
+      "type": "string"
+    },
+    "execution_profile_id": {
+      "minLength": 1,
+      "title": "Execution Profile Id",
+      "type": "string"
+    },
+    "lammps_version": {
+      "minLength": 1,
+      "title": "Lammps Version",
+      "type": "string"
+    },
+    "launcher_environment_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Launcher Environment Hash"
+    },
+    "node_class": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Node Class"
+    },
+    "runtime_libraries_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Runtime Libraries Hash"
+    }
+  },
+  "required": [
+    "execution_profile_id",
+    "execution_profile_hash",
+    "command_argv",
+    "lammps_version",
+    "deepmd_version",
+    "executable_hash",
+    "capabilities",
+    "content_hash"
+  ],
+  "title": "LammpsRuntimeProfile",
+  "type": "object"
+}

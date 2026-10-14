@@ -1,0 +1,201 @@
+{
+  "$defs": {
+    "CostSource": {
+      "enum": [
+        "unknown",
+        "configured_catalog",
+        "provider_reported"
+      ],
+      "title": "CostSource",
+      "type": "string"
+    },
+    "ModelTier": {
+      "enum": [
+        "low_cost",
+        "strong"
+      ],
+      "title": "ModelTier",
+      "type": "string"
+    },
+    "OutputValidation": {
+      "additionalProperties": false,
+      "properties": {
+        "failure_codes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Failure Codes",
+          "type": "array"
+        },
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "valid",
+        "failure_codes"
+      ],
+      "title": "OutputValidation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "attempt_count": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Attempt Count",
+      "type": "integer"
+    },
+    "cached_tokens": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Cached Tokens",
+      "type": "integer"
+    },
+    "correction_count": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Correction Count",
+      "type": "integer"
+    },
+    "cost_source": {
+      "$ref": "#/$defs/CostSource",
+      "default": "unknown"
+    },
+    "cost_usd": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cost Usd"
+    },
+    "escalation_reason": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Escalation Reason"
+    },
+    "finish_reason": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Finish Reason"
+    },
+    "input_tokens": {
+      "minimum": 0,
+      "title": "Input Tokens",
+      "type": "integer"
+    },
+    "latency_ms": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Latency Ms",
+      "type": "integer"
+    },
+    "model_id": {
+      "minLength": 1,
+      "title": "Model Id",
+      "type": "string"
+    },
+    "model_version": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Model Version"
+    },
+    "output_tokens": {
+      "minimum": 0,
+      "title": "Output Tokens",
+      "type": "integer"
+    },
+    "provider_request_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provider Request Id"
+    },
+    "reported_model_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reported Model Id"
+    },
+    "review_mode": {
+      "title": "Review Mode",
+      "type": "boolean"
+    },
+    "role": {
+      "minLength": 1,
+      "title": "Role",
+      "type": "string"
+    },
+    "route_reason": {
+      "minLength": 1,
+      "title": "Route Reason",
+      "type": "string"
+    },
+    "tier": {
+      "$ref": "#/$defs/ModelTier"
+    },
+    "validation": {
+      "$ref": "#/$defs/OutputValidation"
+    }
+  },
+  "required": [
+    "model_id",
+    "model_version",
+    "tier",
+    "role",
+    "route_reason",
+    "escalation_reason",
+    "correction_count",
+    "review_mode",
+    "validation",
+    "input_tokens",
+    "output_tokens"
+  ],
+  "title": "ModelCallRecord",
+  "type": "object"
+}

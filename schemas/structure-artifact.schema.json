@@ -1,0 +1,114 @@
+{
+  "$defs": {
+    "JsonValue": {},
+    "StructureFormat": {
+      "enum": [
+        "poscar",
+        "cif",
+        "lammps-data"
+      ],
+      "title": "StructureFormat",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "actual_parameters": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Actual Parameters",
+      "type": "object"
+    },
+    "artifact_id": {
+      "minLength": 1,
+      "title": "Artifact Id",
+      "type": "string"
+    },
+    "atom_count": {
+      "minimum": 1,
+      "title": "Atom Count",
+      "type": "integer"
+    },
+    "format": {
+      "$ref": "#/$defs/StructureFormat"
+    },
+    "formula": {
+      "minLength": 1,
+      "title": "Formula",
+      "type": "string"
+    },
+    "manifest_ref": {
+      "minLength": 1,
+      "title": "Manifest Ref",
+      "type": "string"
+    },
+    "metadata": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Metadata",
+      "type": "object"
+    },
+    "parent_hashes": {
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Parent Hashes",
+      "type": "array"
+    },
+    "structure_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Structure Hash",
+      "type": "string"
+    },
+    "structure_ref": {
+      "minLength": 1,
+      "title": "Structure Ref",
+      "type": "string"
+    },
+    "viewer_ref": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Viewer Ref"
+    },
+    "warnings": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "artifact_id",
+    "structure_ref",
+    "format",
+    "formula",
+    "atom_count",
+    "structure_hash",
+    "parent_hashes",
+    "actual_parameters",
+    "warnings",
+    "manifest_ref",
+    "viewer_ref",
+    "metadata"
+  ],
+  "title": "StructureArtifact",
+  "type": "object"
+}

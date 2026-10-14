@@ -1,0 +1,145 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "failure_codes": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Failure Codes",
+      "type": "array"
+    },
+    "lower_bounds_A": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Lower Bounds A",
+      "type": "array"
+    },
+    "mean_cell": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        }
+      ],
+      "title": "Mean Cell",
+      "type": "array"
+    },
+    "mean_pressure_GPa": {
+      "title": "Mean Pressure Gpa",
+      "type": "number"
+    },
+    "mean_temperature_K": {
+      "exclusiveMinimum": 0,
+      "title": "Mean Temperature K",
+      "type": "number"
+    },
+    "parent_attempt_id": {
+      "minLength": 1,
+      "title": "Parent Attempt Id",
+      "type": "string"
+    },
+    "parent_task_id": {
+      "minLength": 1,
+      "title": "Parent Task Id",
+      "type": "string"
+    },
+    "qualified": {
+      "title": "Qualified",
+      "type": "boolean"
+    },
+    "relative_cell_spread": {
+      "minimum": 0,
+      "title": "Relative Cell Spread",
+      "type": "number"
+    },
+    "source_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Hash",
+      "type": "string"
+    },
+    "window_end_step": {
+      "exclusiveMinimum": 0,
+      "title": "Window End Step",
+      "type": "integer"
+    },
+    "window_start_step": {
+      "minimum": 0,
+      "title": "Window Start Step",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "parent_task_id",
+    "parent_attempt_id",
+    "source_hash",
+    "window_start_step",
+    "window_end_step",
+    "mean_cell",
+    "lower_bounds_A",
+    "mean_temperature_K",
+    "mean_pressure_GPa",
+    "relative_cell_spread",
+    "qualified",
+    "failure_codes"
+  ],
+  "title": "EquilibratedCellReceipt",
+  "type": "object"
+}

@@ -1,0 +1,401 @@
+{
+  "$defs": {
+    "ArtifactExpectation": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_kind": {
+          "minLength": 1,
+          "title": "Artifact Kind",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        }
+      },
+      "required": [
+        "path",
+        "artifact_kind",
+        "required",
+        "unit"
+      ],
+      "title": "ArtifactExpectation",
+      "type": "object"
+    },
+    "NumericRange": {
+      "additionalProperties": false,
+      "description": "Inclusive numeric range whose unit is carried by its parent field name.",
+      "properties": {
+        "maximum": {
+          "title": "Maximum",
+          "type": "number"
+        },
+        "minimum": {
+          "title": "Minimum",
+          "type": "number"
+        }
+      },
+      "required": [
+        "minimum",
+        "maximum"
+      ],
+      "title": "NumericRange",
+      "type": "object"
+    },
+    "ParameterDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ParameterKind"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "description"
+      ],
+      "title": "ParameterDefinition",
+      "type": "object"
+    },
+    "ParameterKind": {
+      "enum": [
+        "number",
+        "integer",
+        "string",
+        "boolean",
+        "array",
+        "object"
+      ],
+      "title": "ParameterKind",
+      "type": "string"
+    },
+    "PropertyKind": {
+      "enum": [
+        "elastic",
+        "diffusion",
+        "thermal_conductivity",
+        "shear_viscosity"
+      ],
+      "title": "PropertyKind",
+      "type": "string"
+    },
+    "RecipeApplicability": {
+      "additionalProperties": false,
+      "properties": {
+        "material_systems": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Material Systems",
+          "type": "array"
+        },
+        "pressure_range_GPa": {
+          "$ref": "#/$defs/NumericRange"
+        },
+        "required_model_properties": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Required Model Properties",
+          "type": "array"
+        },
+        "structure_types": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Structure Types",
+          "type": "array"
+        },
+        "temperature_range_K": {
+          "$ref": "#/$defs/NumericRange"
+        }
+      },
+      "required": [
+        "material_systems",
+        "structure_types",
+        "temperature_range_K",
+        "pressure_range_GPa",
+        "required_model_properties"
+      ],
+      "title": "RecipeApplicability",
+      "type": "object"
+    },
+    "RecipeStage": {
+      "additionalProperties": false,
+      "properties": {
+        "ensemble": {
+          "minLength": 1,
+          "title": "Ensemble",
+          "type": "string"
+        },
+        "expected_outputs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Expected Outputs",
+          "type": "array"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Parameters",
+          "type": "object"
+        },
+        "purpose": {
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "stage_id": {
+          "minLength": 1,
+          "title": "Stage Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage_id",
+        "purpose",
+        "ensemble",
+        "parameters",
+        "expected_outputs"
+      ],
+      "title": "RecipeStage",
+      "type": "object"
+    },
+    "RecoveryRule": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "minLength": 1,
+          "title": "Action",
+          "type": "string"
+        },
+        "failure_code": {
+          "minLength": 1,
+          "title": "Failure Code",
+          "type": "string"
+        },
+        "max_applications": {
+          "minimum": 0,
+          "title": "Max Applications",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "failure_code",
+        "action",
+        "max_applications"
+      ],
+      "title": "RecoveryRule",
+      "type": "object"
+    },
+    "RuleSeverity": {
+      "enum": [
+        "error",
+        "warning",
+        "info"
+      ],
+      "title": "RuleSeverity",
+      "type": "string"
+    },
+    "ValidationRule": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "rule_id": {
+          "minLength": 1,
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/RuleSeverity"
+        }
+      },
+      "required": [
+        "rule_id",
+        "severity",
+        "description"
+      ],
+      "title": "ValidationRule",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "adjustable_ranges": {
+      "additionalProperties": {
+        "$ref": "#/$defs/NumericRange"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Adjustable Ranges",
+      "type": "object"
+    },
+    "analysis_contract": {
+      "additionalProperties": true,
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Analysis Contract",
+      "type": "object"
+    },
+    "applicability": {
+      "$ref": "#/$defs/RecipeApplicability"
+    },
+    "content_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "evidence_refs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "expected_outputs": {
+      "items": {
+        "$ref": "#/$defs/ArtifactExpectation"
+      },
+      "minItems": 1,
+      "title": "Expected Outputs",
+      "type": "array"
+    },
+    "parameter_schema": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ParameterDefinition"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Parameter Schema",
+      "type": "object"
+    },
+    "parameter_values": {
+      "additionalProperties": true,
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Parameter Values",
+      "type": "object"
+    },
+    "property_kind": {
+      "$ref": "#/$defs/PropertyKind"
+    },
+    "recipe_id": {
+      "minLength": 1,
+      "title": "Recipe Id",
+      "type": "string"
+    },
+    "recipe_version": {
+      "minimum": 1,
+      "title": "Recipe Version",
+      "type": "integer"
+    },
+    "recovery_rules": {
+      "items": {
+        "$ref": "#/$defs/RecoveryRule"
+      },
+      "title": "Recovery Rules",
+      "type": "array"
+    },
+    "stages": {
+      "items": {
+        "$ref": "#/$defs/RecipeStage"
+      },
+      "minItems": 1,
+      "title": "Stages",
+      "type": "array"
+    },
+    "stop_conditions": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Stop Conditions",
+      "type": "array"
+    },
+    "validation_rules": {
+      "items": {
+        "$ref": "#/$defs/ValidationRule"
+      },
+      "minItems": 1,
+      "title": "Validation Rules",
+      "type": "array"
+    }
+  },
+  "required": [
+    "recipe_id",
+    "recipe_version",
+    "property_kind",
+    "applicability",
+    "evidence_refs",
+    "parameter_schema",
+    "parameter_values",
+    "adjustable_ranges",
+    "stages",
+    "expected_outputs",
+    "validation_rules",
+    "analysis_contract",
+    "recovery_rules",
+    "stop_conditions",
+    "content_hash"
+  ],
+  "title": "RecipeCard",
+  "type": "object"
+}

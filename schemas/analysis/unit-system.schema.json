@@ -1,0 +1,58 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "energy": {
+      "enum": [
+        "eV",
+        "J"
+      ],
+      "title": "Energy",
+      "type": "string"
+    },
+    "length": {
+      "enum": [
+        "angstrom",
+        "nm",
+        "m"
+      ],
+      "title": "Length",
+      "type": "string"
+    },
+    "pressure": {
+      "enum": [
+        "bar",
+        "GPa",
+        "Pa"
+      ],
+      "title": "Pressure",
+      "type": "string"
+    },
+    "time": {
+      "enum": [
+        "fs",
+        "ps",
+        "ns"
+      ],
+      "title": "Time",
+      "type": "string"
+    },
+    "volume": {
+      "enum": [
+        "angstrom^3",
+        "nm^3",
+        "m^3"
+      ],
+      "title": "Volume",
+      "type": "string"
+    }
+  },
+  "required": [
+    "time",
+    "length",
+    "energy",
+    "pressure",
+    "volume"
+  ],
+  "title": "UnitSystem",
+  "type": "object"
+}

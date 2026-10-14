@@ -1,0 +1,119 @@
+{
+  "$defs": {
+    "FeatureStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "install_hint": {
+          "minLength": 1,
+          "title": "Install Hint",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "available",
+        "reason",
+        "install_hint"
+      ],
+      "title": "FeatureStatus",
+      "type": "object"
+    },
+    "GeneratorKind": {
+      "enum": [
+        "vacancy",
+        "interstitial",
+        "doping",
+        "solid_solution",
+        "surface",
+        "grain_boundary",
+        "stacking_fault",
+        "interface",
+        "dislocation",
+        "adsorption"
+      ],
+      "title": "GeneratorKind",
+      "type": "string"
+    },
+    "StructureFormat": {
+      "enum": [
+        "poscar",
+        "cif",
+        "lammps-data"
+      ],
+      "title": "StructureFormat",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "commit": {
+      "minLength": 1,
+      "title": "Commit",
+      "type": "string"
+    },
+    "generators": {
+      "items": {
+        "$ref": "#/$defs/GeneratorKind"
+      },
+      "title": "Generators",
+      "type": "array"
+    },
+    "input_formats": {
+      "items": {
+        "$ref": "#/$defs/StructureFormat"
+      },
+      "title": "Input Formats",
+      "type": "array",
+      "uniqueItems": true
+    },
+    "optional_features": {
+      "additionalProperties": {
+        "$ref": "#/$defs/FeatureStatus"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Optional Features",
+      "type": "object"
+    },
+    "output_formats": {
+      "items": {
+        "$ref": "#/$defs/StructureFormat"
+      },
+      "title": "Output Formats",
+      "type": "array",
+      "uniqueItems": true
+    },
+    "unavailable_reasons": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Unavailable Reasons",
+      "type": "array"
+    },
+    "version": {
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "commit",
+    "generators",
+    "input_formats",
+    "output_formats",
+    "optional_features",
+    "unavailable_reasons"
+  ],
+  "title": "MatGenCapabilities",
+  "type": "object"
+}

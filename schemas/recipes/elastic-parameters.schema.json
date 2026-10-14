@@ -1,0 +1,95 @@
+{
+  "$defs": {
+    "ElasticCellGeometry": {
+      "enum": [
+        "orthogonal",
+        "triclinic"
+      ],
+      "title": "ElasticCellGeometry",
+      "type": "string"
+    },
+    "InternalRelaxation": {
+      "enum": [
+        "relaxed_ion",
+        "clamped_ion"
+      ],
+      "title": "InternalRelaxation",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Approved controls for the finite-strain stress method.",
+  "properties": {
+    "cell_geometry": {
+      "$ref": "#/$defs/ElasticCellGeometry",
+      "default": "orthogonal"
+    },
+    "energy_tolerance": {
+      "default": 0.0,
+      "minimum": 0,
+      "title": "Energy Tolerance",
+      "type": "number"
+    },
+    "external_pressure_GPa": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "External Pressure Gpa"
+    },
+    "force_tolerance_eV_per_A": {
+      "default": 1e-10,
+      "exclusiveMinimum": 0,
+      "title": "Force Tolerance Ev Per A",
+      "type": "number"
+    },
+    "internal_relaxation": {
+      "$ref": "#/$defs/InternalRelaxation",
+      "default": "relaxed_ion"
+    },
+    "max_evaluations": {
+      "default": 10000,
+      "exclusiveMinimum": 0,
+      "title": "Max Evaluations",
+      "type": "integer"
+    },
+    "max_iterations": {
+      "default": 1000,
+      "exclusiveMinimum": 0,
+      "title": "Max Iterations",
+      "type": "integer"
+    },
+    "stability_correction": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Stability Correction"
+    },
+    "strain_magnitudes": {
+      "default": [
+        0.005,
+        0.01
+      ],
+      "items": {
+        "type": "number"
+      },
+      "minItems": 1,
+      "title": "Strain Magnitudes",
+      "type": "array"
+    }
+  },
+  "title": "ElasticParameters",
+  "type": "object"
+}

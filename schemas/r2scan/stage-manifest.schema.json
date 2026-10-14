@@ -1,0 +1,301 @@
+{
+  "$defs": {
+    "GateDecision": {
+      "enum": [
+        "pass",
+        "human_review",
+        "fail"
+      ],
+      "title": "GateDecision",
+      "type": "string"
+    },
+    "R2ScanStage": {
+      "enum": [
+        "audit_complete",
+        "structure_capability_review",
+        "structure_functions_review",
+        "structure_generation",
+        "structure_gate",
+        "hemc_smoke_review",
+        "hemc_smoke",
+        "dpa_function_required",
+        "dpa_environment_review",
+        "dpa_smoke_review",
+        "dpa_smoke",
+        "md_matrix_review",
+        "md_pilot_review",
+        "md_pilot",
+        "md_10_percent_review",
+        "md_10_percent",
+        "md_90_percent_review",
+        "md_90_percent",
+        "filter_and_select",
+        "delivery_audit",
+        "candidate_library_completed"
+      ],
+      "title": "R2ScanStage",
+      "type": "string"
+    },
+    "RegisteredInput": {
+      "additionalProperties": false,
+      "properties": {
+        "private_ref": {
+          "minLength": 1,
+          "title": "Private Ref",
+          "type": "string"
+        },
+        "role": {
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "source_kind": {
+          "minLength": 1,
+          "title": "Source Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "size_bytes",
+        "sha256",
+        "source_kind",
+        "private_ref"
+      ],
+      "title": "RegisteredInput",
+      "type": "object"
+    },
+    "RemoteFunctionSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Command",
+          "type": "array"
+        },
+        "content_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "environment_ref": {
+          "minLength": 1,
+          "title": "Environment Ref",
+          "type": "string"
+        },
+        "function_id": {
+          "minLength": 1,
+          "title": "Function Id",
+          "type": "string"
+        },
+        "idempotency_key_fields": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Idempotency Key Fields",
+          "type": "array"
+        },
+        "input_roles": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Input Roles",
+          "type": "array"
+        },
+        "output_roles": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Output Roles",
+          "type": "array"
+        },
+        "resource_profile_ref": {
+          "minLength": 1,
+          "title": "Resource Profile Ref",
+          "type": "string"
+        },
+        "retry_policy": {
+          "const": "user_decision",
+          "default": "user_decision",
+          "title": "Retry Policy",
+          "type": "string"
+        },
+        "stage": {
+          "$ref": "#/$defs/R2ScanStage"
+        },
+        "success_checks": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Success Checks",
+          "type": "array"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "function_id",
+        "version",
+        "content_hash",
+        "stage",
+        "command",
+        "environment_ref",
+        "input_roles",
+        "output_roles",
+        "resource_profile_ref",
+        "success_checks",
+        "idempotency_key_fields"
+      ],
+      "title": "RemoteFunctionSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "approval_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Approval Hash",
+      "type": "string"
+    },
+    "backward_files": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Backward Files",
+      "type": "array"
+    },
+    "command": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Command",
+      "type": "array"
+    },
+    "content_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "execution_profile_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Execution Profile Hash",
+      "type": "string"
+    },
+    "execution_profile_id": {
+      "minLength": 1,
+      "title": "Execution Profile Id",
+      "type": "string"
+    },
+    "expected_outputs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Expected Outputs",
+      "type": "array"
+    },
+    "forward_files": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Forward Files",
+      "type": "array"
+    },
+    "function": {
+      "$ref": "#/$defs/RemoteFunctionSpec"
+    },
+    "gate_decision": {
+      "$ref": "#/$defs/GateDecision",
+      "default": "human_review"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/RegisteredInput"
+      },
+      "minItems": 1,
+      "title": "Inputs",
+      "type": "array"
+    },
+    "parent_artifact_hashes": {
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Parent Artifact Hashes",
+      "type": "array"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "stage": {
+      "$ref": "#/$defs/R2ScanStage"
+    },
+    "success_checks": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Success Checks",
+      "type": "array"
+    },
+    "work_path": {
+      "minLength": 1,
+      "title": "Work Path",
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_id",
+    "stage",
+    "function",
+    "inputs",
+    "execution_profile_id",
+    "execution_profile_hash",
+    "command",
+    "work_path",
+    "forward_files",
+    "backward_files",
+    "expected_outputs",
+    "success_checks",
+    "parent_artifact_hashes",
+    "approval_hash",
+    "content_hash"
+  ],
+  "title": "R2ScanStageManifest",
+  "type": "object"
+}

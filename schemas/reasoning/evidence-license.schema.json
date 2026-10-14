@@ -1,0 +1,31 @@
+{
+  "$defs": {
+    "RedistributionPolicy": {
+      "enum": [
+        "prohibited",
+        "unknown",
+        "allowed_with_attribution",
+        "allowed"
+      ],
+      "title": "RedistributionPolicy",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "identifier": {
+      "minLength": 1,
+      "title": "Identifier",
+      "type": "string"
+    },
+    "redistribution": {
+      "$ref": "#/$defs/RedistributionPolicy"
+    }
+  },
+  "required": [
+    "identifier",
+    "redistribution"
+  ],
+  "title": "EvidenceLicense",
+  "type": "object"
+}

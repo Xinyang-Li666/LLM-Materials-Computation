@@ -1,0 +1,50 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "direction": {
+      "enum": [
+        "xyz",
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "lag_time_ps": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Lag Time Ps",
+      "type": "array"
+    },
+    "msd_A2": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Msd A2",
+      "type": "array"
+    },
+    "origin_count": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Origin Count",
+      "type": "array"
+    },
+    "species": {
+      "minLength": 1,
+      "title": "Species",
+      "type": "string"
+    }
+  },
+  "required": [
+    "species",
+    "direction",
+    "lag_time_ps",
+    "msd_A2",
+    "origin_count"
+  ],
+  "title": "MSDSeries",
+  "type": "object"
+}

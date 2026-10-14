@@ -1,0 +1,104 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "atom_count": {
+      "exclusiveMinimum": 0,
+      "title": "Atom Count",
+      "type": "integer"
+    },
+    "current_definition": {
+      "default": "extensive",
+      "enum": [
+        "extensive",
+        "density"
+      ],
+      "title": "Current Definition",
+      "type": "string"
+    },
+    "expected_samples": {
+      "minimum": 3,
+      "title": "Expected Samples",
+      "type": "integer"
+    },
+    "first_step": {
+      "minimum": 0,
+      "title": "First Step",
+      "type": "integer"
+    },
+    "initial_state_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Initial State Hash",
+      "type": "string"
+    },
+    "last_step": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Step"
+    },
+    "properties": {
+      "items": {
+        "enum": [
+          "thermal_conductivity",
+          "shear_viscosity"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Properties",
+      "type": "array"
+    },
+    "replica_id": {
+      "minLength": 1,
+      "title": "Replica Id",
+      "type": "string"
+    },
+    "sample_every": {
+      "exclusiveMinimum": 0,
+      "title": "Sample Every",
+      "type": "integer"
+    },
+    "segment_id": {
+      "minLength": 1,
+      "title": "Segment Id",
+      "type": "string"
+    },
+    "source_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Hash",
+      "type": "string"
+    },
+    "timestep_ps": {
+      "exclusiveMinimum": 0,
+      "title": "Timestep Ps",
+      "type": "number"
+    },
+    "units": {
+      "const": "metal",
+      "default": "metal",
+      "title": "Units",
+      "type": "string"
+    }
+  },
+  "required": [
+    "replica_id",
+    "segment_id",
+    "source_hash",
+    "initial_state_hash",
+    "properties",
+    "expected_samples",
+    "sample_every",
+    "timestep_ps",
+    "first_step",
+    "atom_count"
+  ],
+  "title": "TransportSeriesContract",
+  "type": "object"
+}

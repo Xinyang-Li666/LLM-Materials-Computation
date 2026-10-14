@@ -1,0 +1,202 @@
+{
+  "$defs": {
+    "DistributionPolicy": {
+      "enum": [
+        "private",
+        "restricted",
+        "redistributable"
+      ],
+      "title": "DistributionPolicy",
+      "type": "string"
+    },
+    "FractionRange": {
+      "additionalProperties": false,
+      "description": "Inclusive composition fraction range.",
+      "properties": {
+        "maximum": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Maximum",
+          "type": "number"
+        },
+        "minimum": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Minimum",
+          "type": "number"
+        }
+      },
+      "required": [
+        "minimum",
+        "maximum"
+      ],
+      "title": "FractionRange",
+      "type": "object"
+    },
+    "ModelFormat": {
+      "enum": [
+        "deepmd"
+      ],
+      "title": "ModelFormat",
+      "type": "string"
+    },
+    "ModelSource": {
+      "enum": [
+        "user_provided",
+        "public_repository"
+      ],
+      "title": "ModelSource",
+      "type": "string"
+    },
+    "NumericRange": {
+      "additionalProperties": false,
+      "description": "Inclusive numeric range whose unit is carried by its parent field name.",
+      "properties": {
+        "maximum": {
+          "title": "Maximum",
+          "type": "number"
+        },
+        "minimum": {
+          "title": "Minimum",
+          "type": "number"
+        }
+      },
+      "required": [
+        "minimum",
+        "maximum"
+      ],
+      "title": "NumericRange",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Scientific and legal bounds within which a model may be used.",
+  "properties": {
+    "citation": {
+      "minLength": 1,
+      "title": "Citation",
+      "type": "string"
+    },
+    "composition_ranges": {
+      "additionalProperties": {
+        "$ref": "#/$defs/FractionRange"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Composition Ranges",
+      "type": "object"
+    },
+    "distribution_policy": {
+      "$ref": "#/$defs/DistributionPolicy"
+    },
+    "file_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "File Hash",
+      "type": "string"
+    },
+    "file_ref": {
+      "minLength": 1,
+      "title": "File Ref",
+      "type": "string"
+    },
+    "forbidden_regions": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Forbidden Regions",
+      "type": "array"
+    },
+    "known_limitations": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Known Limitations",
+      "type": "array"
+    },
+    "license": {
+      "minLength": 1,
+      "title": "License",
+      "type": "string"
+    },
+    "material_scope": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Material Scope",
+      "type": "array"
+    },
+    "model_format": {
+      "$ref": "#/$defs/ModelFormat"
+    },
+    "model_id": {
+      "minLength": 1,
+      "title": "Model Id",
+      "type": "string"
+    },
+    "pressure_range_GPa": {
+      "$ref": "#/$defs/NumericRange"
+    },
+    "source": {
+      "$ref": "#/$defs/ModelSource"
+    },
+    "structure_types": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Structure Types",
+      "type": "array"
+    },
+    "supported_properties": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Supported Properties",
+      "type": "array"
+    },
+    "temperature_range_K": {
+      "$ref": "#/$defs/NumericRange"
+    },
+    "type_map": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Type Map",
+      "type": "object"
+    }
+  },
+  "required": [
+    "model_id",
+    "file_ref",
+    "file_hash",
+    "model_format",
+    "type_map",
+    "material_scope",
+    "composition_ranges",
+    "structure_types",
+    "temperature_range_K",
+    "pressure_range_GPa",
+    "supported_properties",
+    "forbidden_regions",
+    "known_limitations",
+    "source",
+    "citation",
+    "license",
+    "distribution_policy"
+  ],
+  "title": "ModelUsageContract",
+  "type": "object"
+}

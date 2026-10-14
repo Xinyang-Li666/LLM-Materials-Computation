@@ -1,0 +1,33 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "child_ref": {
+      "minLength": 1,
+      "title": "Child Ref",
+      "type": "string"
+    },
+    "output_root": {
+      "minLength": 1,
+      "title": "Output Root",
+      "type": "string"
+    },
+    "parent_ref": {
+      "minLength": 1,
+      "title": "Parent Ref",
+      "type": "string"
+    },
+    "sidecar_ref": {
+      "minLength": 1,
+      "title": "Sidecar Ref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "parent_ref",
+    "child_ref",
+    "sidecar_ref",
+    "output_root"
+  ],
+  "title": "RevisionImportRequest",
+  "type": "object"
+}

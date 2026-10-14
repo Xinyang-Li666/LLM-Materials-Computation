@@ -1,0 +1,73 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "backend_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Backend Hash",
+      "type": "string"
+    },
+    "deepmd_version": {
+      "minLength": 1,
+      "title": "Deepmd Version",
+      "type": "string"
+    },
+    "evidence_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Evidence Hash",
+      "type": "string"
+    },
+    "heat_current_applicable": {
+      "default": false,
+      "title": "Heat Current Applicable",
+      "type": "boolean"
+    },
+    "heat_current_domain": {
+      "enum": [
+        "solid_no_mass_diffusion",
+        "single_component",
+        "unsupported"
+      ],
+      "title": "Heat Current Domain",
+      "type": "string"
+    },
+    "lammps_version": {
+      "minLength": 1,
+      "title": "Lammps Version",
+      "type": "string"
+    },
+    "model_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Model Hash",
+      "type": "string"
+    },
+    "properties": {
+      "items": {
+        "enum": [
+          "thermal_conductivity",
+          "shear_viscosity"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Properties",
+      "type": "array"
+    },
+    "reference_frame": {
+      "minLength": 1,
+      "title": "Reference Frame",
+      "type": "string"
+    }
+  },
+  "required": [
+    "model_hash",
+    "backend_hash",
+    "lammps_version",
+    "deepmd_version",
+    "properties",
+    "evidence_hash",
+    "reference_frame",
+    "heat_current_domain"
+  ],
+  "title": "TransportCapabilityReceipt",
+  "type": "object"
+}

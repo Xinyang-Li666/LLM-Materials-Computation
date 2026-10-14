@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "description": "State and elements that must stay inside the model usage boundary.",
+  "properties": {
+    "elements": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Elements",
+      "type": "array"
+    },
+    "pressure_GPa": {
+      "title": "Pressure Gpa",
+      "type": "number"
+    },
+    "temperature_K": {
+      "title": "Temperature K",
+      "type": "number"
+    }
+  },
+  "required": [
+    "elements",
+    "temperature_K",
+    "pressure_GPa"
+  ],
+  "title": "SimulationStatePoint",
+  "type": "object"
+}

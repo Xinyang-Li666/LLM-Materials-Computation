@@ -1,0 +1,36 @@
+{
+  "$defs": {
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "end_step": {
+      "exclusiveMinimum": 0,
+      "title": "End Step",
+      "type": "integer"
+    },
+    "parameters": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Parameters",
+      "type": "object"
+    },
+    "start_step": {
+      "minimum": 0,
+      "title": "Start Step",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "start_step",
+    "end_step",
+    "parameters"
+  ],
+  "title": "DiffusionQualificationWindow",
+  "type": "object"
+}

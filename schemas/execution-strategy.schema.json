@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "max_running": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Running"
+    },
+    "max_unfinished": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Unfinished"
+    },
+    "mode": {
+      "default": "sliding_window",
+      "enum": [
+        "sliding_window",
+        "scheduler_array"
+      ],
+      "title": "Mode",
+      "type": "string"
+    }
+  },
+  "title": "ExecutionStrategyRequest",
+  "type": "object"
+}

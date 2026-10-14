@@ -1,0 +1,104 @@
+{
+  "$defs": {
+    "ClaimLevel": {
+      "enum": [
+        "verified",
+        "provisional",
+        "diagnostic",
+        "hypothesis"
+      ],
+      "title": "ClaimLevel",
+      "type": "string"
+    },
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "claim_id": {
+      "minLength": 1,
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "claim_type": {
+      "minLength": 1,
+      "title": "Claim Type",
+      "type": "string"
+    },
+    "conditions": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Conditions",
+      "type": "object"
+    },
+    "evidence_refs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "level": {
+      "$ref": "#/$defs/ClaimLevel"
+    },
+    "limitations": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "statement": {
+      "minLength": 1,
+      "title": "Statement",
+      "type": "string"
+    },
+    "uncertainty": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Uncertainty"
+    },
+    "unit": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Unit"
+    },
+    "value": {
+      "$ref": "#/$defs/JsonValue"
+    }
+  },
+  "required": [
+    "claim_id",
+    "claim_type",
+    "level",
+    "statement",
+    "value",
+    "unit",
+    "uncertainty",
+    "conditions",
+    "evidence_refs",
+    "limitations"
+  ],
+  "title": "ScientificClaim",
+  "type": "object"
+}
