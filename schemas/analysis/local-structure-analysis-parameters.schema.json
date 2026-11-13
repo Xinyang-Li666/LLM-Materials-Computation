@@ -1,0 +1,388 @@
+{
+  "$defs": {
+    "FrameSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "indices": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Indices",
+          "type": "array"
+        },
+        "plan_ref": {
+          "minLength": 1,
+          "title": "Plan Ref",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "indices",
+        "plan_ref",
+        "reason"
+      ],
+      "title": "FrameSelection",
+      "type": "object"
+    },
+    "LocalStressSource": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 9,
+          "minItems": 6,
+          "title": "Columns",
+          "type": "array"
+        },
+        "contribution": {
+          "enum": [
+            "virial",
+            "total"
+          ],
+          "title": "Contribution",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "lammps_stress_volume",
+            "normalized_stress",
+            "configurational_virial"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "order": {
+          "default": [
+            "xx",
+            "yy",
+            "zz",
+            "xy",
+            "xz",
+            "yz"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Order",
+          "type": "array"
+        },
+        "sign": {
+          "default": "tension_positive",
+          "enum": [
+            "tension_positive",
+            "compression_positive"
+          ],
+          "title": "Sign",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "bar*angstrom^3",
+            "eV",
+            "GPa",
+            "bar",
+            "Pa"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "volume_column": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Volume Column"
+        }
+      },
+      "required": [
+        "kind",
+        "unit",
+        "contribution",
+        "columns"
+      ],
+      "title": "LocalStressSource",
+      "type": "object"
+    },
+    "ReferenceNeighbors": {
+      "additionalProperties": false,
+      "properties": {
+        "by_sublattice": {
+          "additionalProperties": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "title": "By Sublattice",
+          "type": "object"
+        },
+        "count": {
+          "anyOf": [
+            {
+              "maximum": 63,
+              "minimum": 3,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Count"
+        },
+        "cutoff": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cutoff"
+        },
+        "mode": {
+          "default": "cutoff",
+          "enum": [
+            "cutoff",
+            "fixed_reference_count"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "title": "ReferenceNeighbors",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "analyses": {
+      "items": {
+        "enum": [
+          "stress",
+          "strain"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Analyses",
+      "type": "array"
+    },
+    "condition": {
+      "default": "static",
+      "enum": [
+        "static",
+        "finite_temperature"
+      ],
+      "title": "Condition",
+      "type": "string"
+    },
+    "current_ref": {
+      "minLength": 1,
+      "title": "Current Ref",
+      "type": "string"
+    },
+    "frames": {
+      "$ref": "#/$defs/FrameSelection"
+    },
+    "mapping_ref": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mapping Ref"
+    },
+    "neighbors": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReferenceNeighbors"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "quantiles": {
+      "default": [
+        0.01,
+        0.5,
+        0.99
+      ],
+      "items": {
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "title": "Quantiles",
+      "type": "array"
+    },
+    "reference_frame": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Frame"
+    },
+    "reference_kind": {
+      "anyOf": [
+        {
+          "enum": [
+            "static_parent",
+            "same_temperature_parent"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Kind"
+    },
+    "reference_ref": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Ref"
+    },
+    "reference_temperature_K": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Temperature K"
+    },
+    "strain_views": {
+      "default": [],
+      "items": {
+        "enum": [
+          "total",
+          "internal"
+        ],
+        "type": "string"
+      },
+      "title": "Strain Views",
+      "type": "array"
+    },
+    "stress_contribution": {
+      "default": "virial",
+      "enum": [
+        "virial",
+        "total"
+      ],
+      "title": "Stress Contribution",
+      "type": "string"
+    },
+    "stress_source": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LocalStressSource"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "temperature_K": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Temperature K"
+    },
+    "temporal_weighting": {
+      "const": "equal_selected_frames",
+      "default": "equal_selected_frames",
+      "title": "Temporal Weighting",
+      "type": "string"
+    },
+    "timestep_ps": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Timestep Ps"
+    },
+    "type_map": {
+      "additionalProperties": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Type Map",
+      "type": "object"
+    },
+    "volume_method": {
+      "default": "voronoi",
+      "enum": [
+        "voronoi",
+        "provided"
+      ],
+      "title": "Volume Method",
+      "type": "string"
+    }
+  },
+  "required": [
+    "current_ref",
+    "analyses",
+    "frames",
+    "type_map"
+  ],
+  "title": "LocalStructureAnalysisParameters",
+  "type": "object"
+}

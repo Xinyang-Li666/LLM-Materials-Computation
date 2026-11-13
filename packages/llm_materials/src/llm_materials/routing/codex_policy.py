@@ -53,7 +53,15 @@ _ROLE_TIER = {
     ScientificRole.NEXT_STEP_DECISION: ModelTier.CRITICAL,
     ScientificRole.REVIEW: ModelTier.REVIEW,
 }
-_ALLOWED_MODELS = {"gpt-5.6-luna", "gpt-5.6-terra", "gpt-5.6-sol", "gpt-6-astra"}
+_ALLOWED_MODELS = {
+    "gpt-5.6-luna",
+    "gpt-5.6-terra",
+    "gpt-5.6-sol",
+    "gpt-6-astra",
+    "gpt-6.1-sol",
+    "gpt-6-sol",
+    "gpt-6-luna",
+}
 
 
 class ResolvedModelRoute(StrictContract):
@@ -65,7 +73,9 @@ class ResolvedModelRoute(StrictContract):
     actual_effort: ReasoningEffort | None
     reason: NonEmptyStr
     fallback: bool = False
-    review_independence: Literal["not_applicable", "different_model", "role_separated_only"]
+    review_independence: Literal[
+        "not_applicable", "different_model", "role_separated_only", "unverified"
+    ]
     approved_by_policy: bool
     approval_required: bool
 
@@ -98,15 +108,13 @@ class CodexModelPolicy:
         tier = _ROLE_TIER[role]
         configured = self._configured(tier)
         desired_model = configured.model
-        independence: Literal["not_applicable", "different_model", "role_separated_only"] = (
-            "not_applicable"
-        )
+        independence: Literal[
+            "not_applicable", "different_model", "role_separated_only", "unverified"
+        ] = "not_applicable"
         if tier is ModelTier.REVIEW:
             if primary_model == desired_model and configured.alternate_model is not None:
                 desired_model = configured.alternate_model
-            independence = (
-                "different_model" if primary_model != desired_model else "role_separated_only"
-            )
+            independence = "unverified"
         proposed_model = requested_model or desired_model
         proposed_effort = requested_effort or configured.reasoning_effort
         changed = (
@@ -132,9 +140,9 @@ class CodexModelPolicy:
             role=role,
             tier=tier,
             desired_model=proposed_model,
-            actual_model=proposed_model,
+            actual_model=None,
             desired_effort=proposed_effort,
-            actual_effort=proposed_effort,
+            actual_effort=None,
             reason="OVERRIDE_PROPOSED" if changed else "CONFIGURED_POLICY",
             fallback=changed,
             review_independence=independence,

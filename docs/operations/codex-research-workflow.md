@@ -1,7 +1,5 @@
 # Codex 材料计算研究入口
 
-新环境先阅读 [README](../../README.md) 与 [LLM 辅助安装配置指南](llm-assisted-onboarding.md)，再按本文件开展科研协作。
-
 ## 当前可用范围
 
 Codex 现可作为统一自然语言入口，完成研究对齐、设计与计划审批、弹性常数任务准备、模型路由记录、相关知识检索、结果分层和恢复摘要。首版生产流程只开放 DP-LAMMPS 弹性常数。
@@ -17,12 +15,12 @@ Codex 现可作为统一自然语言入口，完成研究对齐、设计与计�
 
 ## 模型运行环境
 
-默认 `llm.mode="codex"` 无须独立模型 API 密钥。只有选择 OpenAI-compatible 服务时才提供下表相应服务变量；知识库等变量仍为可选项。私有配置和环境变量的实际覆盖顺序见[本地配置](local-configuration.md)，不要把服务凭证写入仓库：
+默认 Codex 模式不要求模型 API Key。原生规划返回持久化的宿主待办，由负责人调用实际子代理能力并回收产物；见[四角色共研操作说明](codex-co-research.md)。只有显式采用 OpenAI-compatible 模式时才需要下列模型服务配置，支持现有私有 JSON 或环境配置，不写入仓库：
 
 | 变量 | 用途 |
 |---|---|
 | `LLM_MC_LLM_BASE_URL` | OpenAI-compatible API 根地址 |
-| `LLM_MC_LLM_API_KEY` | API 密钥，可用环境覆盖本地私有配置 |
+| `LLM_MC_LLM_API_KEY` | API 密钥；也可使用受保护的私有 JSON |
 | `LLM_MC_LLM_LOW_COST_MODEL` | 抽取、格式化、状态解释等常规任务 |
 | `LLM_MC_LLM_STRONG_MODEL` | 规划、脚本、异常解释和科研分析 |
 | `LLM_MC_LLM_REVIEWER_MODEL` | 关键结论复核模型 |
@@ -117,5 +115,5 @@ Schema，再用 `prepare_structures` 冻结项目相对输入、seed、数量上
 
 本地端到端测试现使用正式 `build_runtime` 入口；结构入口已用实际 LLM-MatGen 完成最小空位生成、检查和稀疏类型映射导出。模型服务、势文件和调度器等外部边界仍采用受控替身；本地弹性张量分析运行真实确定性分析代码。这证明组合根、审批、恢复、结构生成接线、分析与报告的局部闭环，不证明真实 DP 模型科学精度、所有生成器组合、集群环境兼容性或 Slurm 可重复性。真实验证清单见 `examples/research-project/real-elastic-validation-package.json`，必须补齐实际哈希并取得精确预检/提交批准。
 
-上述是本地测试本身的证据边界。历史真实测试报告属于研究项目资料，不随程序归档；任何单一案例均不能泛化为所有材料、势和站点均已验收。
-
+上述是本地测试本身的证据边界。另有 [2026-09-24 真实测试复盘](2026-09-24-al-mg-cu-test-retrospective.md)
+记录 78 项作业及中断恢复验证；不能把该案例的适用范围泛化成所有材料、势和站点均已验收。

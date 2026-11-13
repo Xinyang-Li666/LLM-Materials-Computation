@@ -22,15 +22,16 @@ def test_approved_role_mapping_and_review_independence() -> None:
     }
     for role, (model, tier) in expected.items():
         route = policy.resolve(role)
-        assert (route.actual_model, route.tier) == (model, tier)
-        assert route.actual_effort is ReasoningEffort.MEDIUM
+        assert (route.desired_model, route.tier) == (model, tier)
+        assert route.desired_effort is ReasoningEffort.MEDIUM
+        assert route.actual_model is None and route.actual_effort is None
         assert route.approved_by_policy and not route.approval_required
 
     sol_review = policy.resolve(ScientificRole.REVIEW, primary_model="gpt-5.6-sol")
     astra_review = policy.resolve(ScientificRole.REVIEW, primary_model="gpt-6-astra")
-    assert sol_review.actual_model == "gpt-6-astra"
-    assert astra_review.actual_model == "gpt-5.6-sol"
-    assert sol_review.review_independence == "different_model"
+    assert sol_review.desired_model == "gpt-6-astra"
+    assert astra_review.desired_model == "gpt-5.6-sol"
+    assert sol_review.review_independence == "unverified"
 
 
 def test_any_model_or_effort_difference_requires_approval() -> None:

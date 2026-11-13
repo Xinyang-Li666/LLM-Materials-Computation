@@ -144,6 +144,10 @@ def build_analysis_execution_package(
         from .transport_plots import TRANSPORT_OUTPUT_FILES
 
         output_files = TRANSPORT_OUTPUT_FILES
+    if request.property_kind is PropertyKind.LOCAL_STRESS_DISTORTION:
+        from .local_structure_outputs import LOCAL_STRUCTURE_OUTPUT_FILES
+
+        output_files = (*LOCAL_STRUCTURE_OUTPUT_FILES, "frames")
     forward_files = [
         REQUEST_FILE,
         ARTIFACT_MAP_FILE,
@@ -191,6 +195,7 @@ def _run_analysis(request_path: Path, artifact_map_path: Path, output_dir: Path)
     if set(artifact_map.files) | set(artifact_map.server_sources) != set(request.artifact_refs):
         raise AnalysisRunError("artifact map does not match analysis request")
     if request.property_kind not in {
+        PropertyKind.LOCAL_STRESS_DISTORTION,
         PropertyKind.ELASTIC, PropertyKind.DIFFUSION,
         PropertyKind.THERMAL_CONDUCTIVITY, PropertyKind.SHEAR_VISCOSITY,
     }:
@@ -249,6 +254,14 @@ def _run_analysis(request_path: Path, artifact_map_path: Path, output_dir: Path)
     previous = cached_record(output_dir, identity)
     if previous is not None:
         return previous
+
+    if request.property_kind is PropertyKind.LOCAL_STRESS_DISTORTION:
+        from .local_structure_runner import run_local_structure_analysis
+
+        try:
+            return run_local_structure_analysis(request, resolved, identity, output_dir)
+        except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
+            raise AnalysisRunError(f"local structure analysis failed: {error}") from error
 
     if request.property_kind is PropertyKind.DIFFUSION:
         return _run_diffusion_analysis(request, resolved, identity, output_dir)

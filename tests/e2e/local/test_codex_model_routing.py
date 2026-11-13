@@ -39,11 +39,11 @@ def test_configured_routes_override_gate_and_report_provenance() -> None:
         "gpt-6-astra",
     ]
     assert (
-        policy.resolve(ScientificRole.REVIEW, primary_model="gpt-5.6-sol").actual_model
+        policy.resolve(ScientificRole.REVIEW, primary_model="gpt-5.6-sol").desired_model
         == "gpt-6-astra"
     )
     assert (
-        policy.resolve(ScientificRole.REVIEW, primary_model="gpt-6-astra").actual_model
+        policy.resolve(ScientificRole.REVIEW, primary_model="gpt-6-astra").desired_model
         == "gpt-5.6-sol"
     )
 
@@ -83,8 +83,8 @@ def test_configured_routes_override_gate_and_report_provenance() -> None:
     )
     summary = model_source_from_route(route, dispatch_id="dispatch-safe-id")
     rendered = summary.model_dump_json()
-    assert summary.actual_model == "gpt-5.6-sol"
+    assert summary.actual_model is None
     assert summary.fallback is True
-    assert summary.actual_effort == "medium"
+    assert summary.actual_effort is None
     assert "api_key" not in rendered.casefold()
     assert ".local" not in rendered

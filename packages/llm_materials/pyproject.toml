@@ -19,6 +19,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+local-structure = ["ovito==3.17.1", "matplotlib>=3.8,<4"]
 diffusion = ["MDAnalysis==2.10.0", "tidynamics==1.1.2", "scipy>=1.13,<2"]
 transport = ["scipy>=1.13,<2", "matplotlib>=3.8,<4"]
 

@@ -135,18 +135,14 @@ def configured_project(tmp_path: Path, *, mode: str = "codex") -> Path:
 
 def test_runtime_uses_immutable_local_config_snapshot(tmp_path: Path) -> None:
     project = configured_project(tmp_path)
-    first = build_runtime(
-        RuntimeSettings(data_root=tmp_path / "run-1", project_root=project)
-    )
+    first = build_runtime(RuntimeSettings(data_root=tmp_path / "run-1", project_root=project))
     first_hash = first.runtime_context["config_hash"]
     config_path = project / ".local" / "config.json"
     payload = json.loads(config_path.read_text(encoding="utf-8"))
     payload["ssh"]["host"] = "changed.example"
     config_path.write_text(json.dumps(payload), encoding="utf-8")
 
-    second = build_runtime(
-        RuntimeSettings(data_root=tmp_path / "run-2", project_root=project)
-    )
+    second = build_runtime(RuntimeSettings(data_root=tmp_path / "run-2", project_root=project))
 
     assert first.runtime_context["config_hash"] == first_hash
     assert second.runtime_context["config_hash"] != first_hash
@@ -165,17 +161,69 @@ def test_codex_mode_requires_no_model_api_key(tmp_path: Path) -> None:
     assert backend.runtime_context["llm_mode"] == "codex"
     assert backend.routing_policy is not None
     assert (
-        backend.routing_policy.resolve(ScientificRole.CRITICAL_ANALYSIS).actual_model
+        backend.routing_policy.resolve(ScientificRole.CRITICAL_ANALYSIS).desired_model
         == "gpt-6-astra"
     )
+    assert backend.routing_policy.resolve(ScientificRole.CRITICAL_ANALYSIS).actual_model is None
+
+
+@pytest.mark.parametrize("mode", ["autonomous", "collaborative", "co_research"])
+def test_native_codex_planning_returns_persistent_host_handoff(tmp_path: Path, mode: str) -> None:
+    from llm_materials.routing.co_research_policy import CoResearchPolicy
+
+    project_root = configured_project(tmp_path)
+    config_path = project_root / ".local/config.json"
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    config["research"]["collaboration_mode"] = mode
+    config_path.write_text(json.dumps(config), encoding="utf-8")
+    bridge = CodexBridge(
+        build_runtime(
+            RuntimeSettings(data_root=tmp_path / "run", project_root=project_root), environ={}
+        )
+    )
+    project = "native-codex"
+    assert bridge.handle(request(1, IntentKind.CREATE, project, actor="user")).ok
+    policy = CoResearchPolicy()
+    assert bridge.handle(
+        request(
+            2,
+            IntentKind.BIND_CO_RESEARCH_POLICY,
+            project,
+            actor="user",
+            payload={
+                "policy": policy.model_dump(mode="json"),
+                "approved_hash": policy.content_hash,
+            },
+        )
+    ).ok
+    first = bridge.handle(
+        request(
+            3,
+            IntentKind.DISCUSS,
+            project,
+            message="align",
+            payload={"confirmed_facts": complete_facts()},
+        )
+    )
+    assert first.ok, first
+    assert first.result is not None
+    handoff = first.result["host_handoff"]
+    assert len(handoff["dispatches"]) == 2
+    assert all(entry["status"] == "prepared" for entry in handoff["dispatches"])
+    resumed = bridge.handle(request(4, IntentKind.RESUME, project))
+    assert resumed.ok and resumed.result is not None
+    assert resumed.result["co_research"][0]["discussion_id"] == handoff["discussion_id"]
+    assert resumed.result["co_research"][0]["synthesis"] is None
+    continued = bridge.handle(request(5, IntentKind.RUN_UNTIL_PAUSE, project))
+    assert continued.ok and continued.result is not None
+    assert continued.result["host_handoff"]["discussion_id"] == handoff["discussion_id"]
+    assert len(continued.result["host_handoff"]["dispatches"]) == 2
 
 
 def test_status_can_request_only_current_task_capabilities(tmp_path: Path) -> None:
     project = configured_project(tmp_path)
     bridge = CodexBridge(
-        build_runtime(
-            RuntimeSettings(data_root=tmp_path / "run", project_root=project)
-        )
+        build_runtime(RuntimeSettings(data_root=tmp_path / "run", project_root=project))
     )
     assert bridge.handle(request(1, IntentKind.CREATE, "capability-case", actor="user")).ok
 
@@ -383,12 +431,8 @@ def test_runtime_stores_versioned_web_evidence(tmp_path: Path) -> None:
         "retrieval_purpose": "support method design",
     }
 
-    first = bridge.handle(
-        request(2, IntentKind.ADD_WEB_EVIDENCE, project, payload=payload)
-    )
-    repeated = bridge.handle(
-        request(3, IntentKind.ADD_WEB_EVIDENCE, project, payload=payload)
-    )
+    first = bridge.handle(request(2, IntentKind.ADD_WEB_EVIDENCE, project, payload=payload))
+    repeated = bridge.handle(request(3, IntentKind.ADD_WEB_EVIDENCE, project, payload=payload))
 
     assert first.ok and repeated.ok
     assert first.result == repeated.result

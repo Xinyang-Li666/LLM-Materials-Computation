@@ -21,6 +21,7 @@ This project orchestrates research; it does not reimplement materials algorithms
 - Every new project starts with research alignment: objective, system, method, model domain, resources, and success criteria. Reuse answers already provided. Ask one question at a time when a consequential choice remains unresolved; handle routine details within the agreed scope.
 - Record supplied model and structure provenance and their declared domain. Use LLM-MatGen for structures and integrated SciCrucible knowledge for relevant evidence.
 - For DeepMD potential training, continued training, fine-tuning, or active learning, read [the DeepMD active-learning card](cards/deepmd-active-learning.md) completely before drafting a design or advancing the project.
+- For local atomic stress or substitution/vacancy-induced lattice distortion (not loading curves), read [the local stress and lattice distortion card](cards/local-stress-lattice-distortion.md).
 
 Discuss improvements when evidence warrants them. Label assumptions and hypotheses, and suggest useful checks. Obtain approvals required for the actual research and submission actions. Check which specialized adapter is available, while also considering whether an approved project package can use the general execution route. Missing optional evidence may lower confidence or motivate a follow-up; it does not automatically stop a valid exploratory calculation. Follow the method assumptions and stop conditions selected with the user.
 
@@ -72,16 +73,19 @@ Approval stages are `design`, `plan`, `start`, `submission`, and `action`. Prese
 
 - Combine calculations, relevant literature/manuals, and scientific knowledge. Distinguish measured results, cited evidence, and interpretation. Missing evidence calls for a qualified conclusion or a useful next check, not an automatic end to analysis.
 - An empty local library does not prevent reasoning or authorized web research. Retain URL, access time, minimal excerpt, and evidence grade. Use user-supplied full text or authorized open material; do not auto-fetch non-open full text.
-- Show actual model sources and material routing decisions. Use economical models for routine extraction/formatting and capable models for planning or difficult analysis; logical roles need not use different models.
+- Show verified actual model sources separately from requested routes. Use economical models for routine work. Critical scientific co-research requires two actually different models; logical role separation alone is insufficient.
 
 When selecting a model, delegating to a sub Agent, reviewing a result, or proposing a model/effort change, read
 [the Codex model-routing reference](references/model-routing.md). Use the redacted local configuration snapshot.
-Routes already in that snapshot may proceed; any different model or reasoning effort—higher or lower—requires an
-explicit hash-bound user approval. A plain continue is never such approval.
+For an approved, version-bound co-research pool, select models and allowed efforts within that pool without repeated approval. Outside the pool requires a policy change; legacy unadapted projects retain their prior snapshot/override rules. A plain continue never approves a policy expansion or research computation.
+
+When native planning returns `host_handoff`, the scientific lead performs the recorded host actions and returns verified artifacts through the same bridge; do not ask the user to operate a separate CLI or silently fall back to an external API. Read the model-routing reference for claim, dispatch, recovery and synthesis. Missing host identity remains unverified.
 
 On resume, read persistent state and reuse completed work. Explain what is established, what remains uncertain, and the next useful action. Match the report to the task rather than repeating a fixed checklist.
 
 For goal-directed analysis, collaborative research modes, report writing, or research continuity, read
-[analysis and reporting guidance](references/analysis-and-reporting.md). On resume, inspect persisted research context
-and update it after material findings or a stage report using the formal `update_research_context` bridge action;
+[analysis and reporting guidance](references/analysis-and-reporting.md). Default to one living main report per project:
+integrate progress into its scientific argument, link detailed analyses, and retain historical snapshots separately.
+On resume, inspect persisted research context
+and update it after material findings or changed research judgments using the formal `update_research_context` bridge action;
 this records research progress but does not approve or initiate computation.

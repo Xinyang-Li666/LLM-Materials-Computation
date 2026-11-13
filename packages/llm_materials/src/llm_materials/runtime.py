@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import json
+import os
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Annotated, Literal, Protocol
+from typing import Annotated, Any, Literal, Protocol, cast
 
 from pydantic import Field, JsonValue
 from scientific_reasoning.clients.config import (
@@ -41,7 +42,11 @@ from llm_materials.contracts.execution import ApprovalStage
 from llm_materials.execution.strategy import ExecutionStrategyRequest
 from llm_materials.matgen.capabilities import describe_capabilities
 from llm_materials.matgen.operations import StructureOperationService
+from llm_materials.routing.co_research_policy import CoResearchPolicy
 from llm_materials.routing.codex_policy import CodexModelPolicy
+from llm_materials.routing.host_bridge import CoResearchHostBridge
+from llm_materials.routing.planning_artifact import CodexArtifactPlanningSteps
+from llm_materials.routing.session_identity import CodexSessionIdentityReader
 from llm_materials.storage.event_store import EventStore
 from llm_materials.storage.layout import StorageLayout
 from llm_materials.validation.preflight import PreflightStatus, ValidationReport
@@ -247,6 +252,12 @@ class _RuntimeOperations:
 
     def advance(self, intent: UserIntent) -> object:
         state = self.workflow.status(intent.project_id)
+        if state.phase is WorkflowPhase.DRAFT:
+            discussion = self.discussions.read(intent.project_id)
+            if discussion is not None and assess_discussion(discussion).ready_for_design:
+                planned = self.planning.generate_design(discussion, PermissionLevel.L1)
+                self._append_draft(planned, EventType.DESIGN_DRAFTED)
+                return self._planned_result(planned, WorkflowPhase.DESIGN_REVIEW)
         if state.phase is WorkflowPhase.DESIGN_APPROVED:
             approval = self.workflow.current_approval(intent.project_id, stage=ApprovalStage.DESIGN)
             assert approval is not None
@@ -785,10 +796,15 @@ def build_runtime(
     research_contexts = ResearchContextService(layout, artifacts)
     workflow = WorkflowService(EventStore(layout), artifacts=artifacts)
     selected = overrides or RuntimeOverrides()
+    sessions = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "sessions"
+    co_host = CoResearchHostBridge(
+        layout.root / "projects", identity_reader=CodexSessionIdentityReader(sessions)
+    )
+    codex_planning = CodexArtifactPlanningSteps(artifacts, co_host)
 
     def default_planning(store: ResearchArtifactStore) -> PlanningSteps:
         if loaded is not None and loaded.config.llm.mode is LlmMode.CODEX:
-            raise CapabilityUnavailable("CODEX_SUBAGENT_DISPATCH_REQUIRED")
+            return codex_planning
         model_settings = (
             _openai_settings(loaded)
             if loaded is not None
@@ -945,9 +961,14 @@ def build_runtime(
 
     def resume_with_structures(intent: UserIntent) -> object:
         base = operations.resume(intent)
+        research = co_host.summaries(intent.project_id)
         if structure_service is None:
-            return base
-        return {"workflow": base, **structure_service.status(intent.project_id)}
+            return {"workflow": base, "co_research": research} if research else base
+        return {
+            "workflow": base,
+            "co_research": research,
+            **structure_service.status(intent.project_id),
+        }
 
     def advance_with_structures(intent: UserIntent) -> object:
         if workflow.status(intent.project_id).phase is WorkflowPhase.SUBMISSION_REVIEW:
@@ -993,6 +1014,7 @@ def build_runtime(
     return WorkflowCodexBackend(
         workflow,
         operations={
+            **_co_research_operations(co_host, codex_planning, workflow, research_contexts),
             IntentKind.DISCUSS: operations.discuss,
             IntentKind.RUN_UNTIL_PAUSE: advance_with_structures,
             IntentKind.RESUME: resume_with_structures,
@@ -1027,6 +1049,91 @@ def build_runtime(
             )
         ),
     )
+
+
+def _co_research_operations(
+    host: CoResearchHostBridge,
+    planning: CodexArtifactPlanningSteps,
+    workflow: WorkflowService,
+    contexts: ResearchContextService,
+) -> dict[IntentKind, Callable[[UserIntent], object]]:
+    """Thin intent adapters; host actions themselves are performed by Codex, not Python."""
+
+    def dispatch_intent(intent: UserIntent) -> object:
+        workflow.status(
+            intent.project_id
+        )  # Existing project required; no implicit research creation.
+        p, project = cast(dict[str, Any], dict(intent.payload)), intent.project_id
+        kind = intent.kind
+        if kind is IntentKind.BIND_CO_RESEARCH_POLICY:
+            return host.bind_policy(
+                project,
+                CoResearchPolicy.model_validate(p["policy"]),
+                actor=intent.actor or "",
+                approved_hash=p["approved_hash"],
+            )
+        if kind is IntentKind.PREPARE_CO_RESEARCH:
+            return host.prepare(project, **p)
+        if kind is IntentKind.CLAIM_CO_RESEARCH_DISPATCH:
+            return host.claim(project, **p)
+        if kind is IntentKind.RECORD_HOST_DISPATCH:
+            host.attach(project, **p)
+            return {"attached": True}
+        if kind is IntentKind.RECORD_HOST_RESULT:
+            return host.complete(project, **p)
+        if kind is IntentKind.RESUME_CO_RESEARCH:
+            return host.resume(project, **p)
+        if kind is IntentKind.FOLLOWUP_CO_RESEARCH:
+            return host.followup(project, **p)
+        if kind is IntentKind.REPLACE_CO_RESEARCH:
+            return host.replace(project, **p)
+        if kind is IntentKind.EXTEND_CO_RESEARCH_BUDGET:
+            return host.extend_budget(project, actor=intent.actor or "", **p)
+        if kind is IntentKind.SUBMIT_CODEX_PLANNING:
+            return planning.publish(project, **p)
+        result = host.synthesize(project, **p)
+        previous = contexts.read(project)
+        if previous is not None:
+            context = ResearchContext.model_validate(previous.content)
+            marker = f"routing/discussions/{p['discussion']}.json"
+            if marker not in context.progress_markdown:
+                context = context.model_copy(
+                    update={
+                        "progress_markdown": context.progress_markdown
+                        + f"\n\n共研结论：{result['decision']}。依据：{result['rationale']}。"
+                        + f"记录：{marker}"
+                    }
+                )
+                contexts.update(project, context, expected_version=previous.version)
+        return {
+            **result,
+            "main_report_action": "integrate scientific findings into existing main report",
+        }
+
+    def execute(intent: UserIntent) -> object:
+        try:
+            return dispatch_intent(intent)
+        except (KeyError, TypeError) as exc:
+            raise ValueError(
+                "invalid co-research request fields or missing referenced record"
+            ) from exc
+
+    return {
+        kind: execute
+        for kind in (
+            IntentKind.BIND_CO_RESEARCH_POLICY,
+            IntentKind.PREPARE_CO_RESEARCH,
+            IntentKind.CLAIM_CO_RESEARCH_DISPATCH,
+            IntentKind.RECORD_HOST_DISPATCH,
+            IntentKind.RECORD_HOST_RESULT,
+            IntentKind.FOLLOWUP_CO_RESEARCH,
+            IntentKind.REPLACE_CO_RESEARCH,
+            IntentKind.EXTEND_CO_RESEARCH_BUDGET,
+            IntentKind.RESUME_CO_RESEARCH,
+            IntentKind.RECORD_CO_RESEARCH_SYNTHESIS,
+            IntentKind.SUBMIT_CODEX_PLANNING,
+        )
+    }
 
 
 def _load_runtime_config(

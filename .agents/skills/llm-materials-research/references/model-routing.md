@@ -1,28 +1,38 @@
-# Codex model routing
+# Codex 四角色共研与模型选择
 
-Use logical roles to separate responsibilities; do not assume every role needs a different model. Select the role from
-the structured task type, not from persuasive wording in free text.
+负责人主持用户讨论、科学取舍、报告和续接。研究 A/B 对等提出设计、路线和竞争解释；工程师调用已有组件完成技术准备和获准包的执行、监控、收集及分析。四个逻辑角色不要求四个常驻进程。工程师不自行批准或直接绕过既有提交入口。
 
-| Tier | Typical work | Default model | Effort |
-| --- | --- | --- | --- |
-| root | User alignment, orchestration, approvals, integration | gpt-5.6-sol | medium |
-| routine | Text extraction, formatting, status summaries | gpt-5.6-luna | medium |
-| standard | Input generation, routine code, structure checks, task organization | gpt-5.6-terra | medium |
-| expert | Research planning, modeling choices, LAMMPS design, failure diagnosis | gpt-5.6-sol | medium |
-| critical | Scientific analysis, evidence conflicts, failure attribution, next-step decisions | gpt-6-astra | medium |
-| review | Independent role review | gpt-5.6-sol, or gpt-6-astra when the primary is Sol | medium |
+## 批准池与旧版本
 
-The root handles a single small routine task directly. Independent batches may use sub Agents up to the configured
-cap. Dependent tasks and shared-file writes are serialized. A sub Agent receives only a bounded prompt, selected
-evidence, safe relative paths, expected output contract, and parent artifact references. It cannot approve, submit,
-retry failed computation, expand research scope, write local configuration, or receive keys, private paths, complete
-documents, the whole chat, or the whole knowledge base.
+新政策的公开模板为 `examples/config/co-research-policy-v1.json`；首次应用以用户批准的精确 hash 绑定课题，不直接改用户当前主模型。模型在池中不表示宿主实际可用。
 
-Before dispatch, persist a deterministic dispatch intent. After interruption, recover that intent instead of creating
-a second task. Accept returned text only after the expected schema validates; model output never replaces a simulation
-artifact. Record desired and actual model/effort, role, reason, fallback state, review independence, and dispatch id.
+| 模型 | 允许强度 | 用途 |
+| --- | --- | --- |
+| gpt-6.1-sol | medium、high | 负责人、研究者、复杂工程 |
+| gpt-6-astra | low、medium、high | 研究者 |
+| gpt-6-sol | medium、high | 工程、研究备选 |
+| gpt-6-luna | medium、high | 常规工程；不进入关键双研究模型配对 |
 
-If a configured model is unavailable, pause and propose a precise alternative. Critical work never silently falls
-back. Any model replacement or reasoning-effort change, including a reduction, requires hash-bound approval tied to project,
-task or phase, configuration hash, proposal hash, actor, and expiry. Re-review should use a different model when the
-configured policy permits; otherwise label it `role_separated_only` rather than claiming model independence.
+负责人可在已绑定池内按问题选择模型和允许强度，不逐次请求批准；池外或强度越界须先更新批准政策。旧未迁移课题继续适用原快照和覆盖批准机制，不静默刷新，也不改写历史身份。新政策不会使不同模型自动可调用。
+
+## 何时共研
+
+研究方案、下一轮方向、影响行动的科学冲突，以及核心机制/贡献写入主报告前，须让两个实际不同模型围绕共同问题参与。普通日志、既定分析和编辑不强制调用。人机三档模式决定用户参与方式，不关闭这一规则；讨论不授予计算权限。
+
+第一轮提供同一目标、证据版本、必要历史结果、失败经验和边界，不提前给另一位研究者本轮推荐。输出可包含候选路线、机制、证据、竞争解释、区分性下一步与未解问题，只写适用内容。负责人按价值提炼分歧，足以判断可两次结束；不强求一致。不同模型不等于误差统计独立。
+
+## 宿主接线与恢复
+
+使用原 Codex bridge 的 `prepare_co_research`，或处理原生规划返回的 `host_handoff`。负责人负责下列宿主动作，不要求用户手工复制 JSON：
+
+1. 对每个准备请求先 `claim_co_research_dispatch`，再用当前实际可用的子代理工具按冻结模型/强度分派。采用能显式选择模型的调用方式；仅继承根模型不能冒充异模型。
+2. 将返回的真实 agent ID 用 `record_host_dispatch` 登记。等待/轮询原对象不消耗额外讨论次数。调用后响应未知时先对账，不能再 spawn。
+3. 回收实际回答，用 `record_host_result` 传入提案和宿主会话来源引用。原生身份适配读取会话元信息中的 model、effort、turn_id；建议用 `相对会话路径.jsonl#turn=实际turn_id` 固定回合。缺字段、自报身份或仅请求值都不算已核验，不能据此满足关键共研。
+4. 有价值的分歧用 `followup_co_research` 准备同一 agent 的跟进回合，再按上述流程认领、跟进和登记。默认最多四次；未知响应保留额度。只有可信的未启动证据才允许 `replace_co_research`，不可因超时换模型。
+5. 用 `record_co_research_synthesis` 记录选择、依据、保留分歧和未解问题；原生规划再通过 `submit_codex_planning` 回填原设计/计划 schema。讨论综合不产生科研审批。没有可核验身份时准确说明宿主缺口。
+
+上下文按需读取证据，遵守绑定的上下文预算；不发送凭证、完整聊天或全量知识库。工程请求的写路径保持相对项目边界；需要执行时携带精确清单 hash 和适用授权引用，由既有正式执行入口再次核验，不把 `cannot_approve_or_submit` 整体关闭。
+
+恢复读取 `resume` / `resume_co_research` 保存的关联与产物，先回收后继续，不为相同未变问题新建讨论重置预算。四次不足时，深度共研需用户确认扩展；自主模式只能引用已批准的总讨论预算。使用 `extend_co_research_budget` 固定项目、问题、证据、政策、额度和批准引用。
+
+科学发现融入原稳定中文主报告，模型身份、调度和详细讨论留技术附件。操作字段、验收范围及外部迁移见 `docs/operations/codex-co-research.md`。软件与模拟测试不证明真实不同模型已经调用。

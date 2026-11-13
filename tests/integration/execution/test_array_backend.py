@@ -82,6 +82,7 @@ def test_array_has_one_throttled_job_and_persisted_element_mapping(array_setup):
     script = backend.submission.machine.gen_script(backend._job)
     assert script.count("#SBATCH --array=") == 1
     assert "#SBATCH --array=0-2%2" in script
+    assert "#SBATCH --job-name=materials-array-3-" in script
     assert len(set(backend.indices.values())) == 3
     restored = DPDispatcherArrayBackend(adapter, attempts, max_running=2, ledger=ledger)
     assert restored.indices == backend.indices

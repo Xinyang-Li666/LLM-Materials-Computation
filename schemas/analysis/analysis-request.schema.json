@@ -3,6 +3,7 @@
     "JsonValue": {},
     "PropertyKind": {
       "enum": [
+        "local_stress_distortion",
         "elastic",
         "diffusion",
         "thermal_conductivity",

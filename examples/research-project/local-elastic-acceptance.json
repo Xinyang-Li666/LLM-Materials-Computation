@@ -1,0 +1,33 @@
+{
+  "acceptance_id": "local-elastic-synthetic-v1",
+  "execution_mode": "synthetic_local",
+  "real_slurm_executed": false,
+  "user_dp_binary_used": false,
+  "model_boundary": "Synthetic exact linear elastic response; not evidence about the user DP model or HfC.",
+  "trusted_case": "VERIFIED_RESULT",
+  "anomaly_case": "MISSING_STRAIN_MODE",
+  "estimated_resource_cost": {
+    "cpu_hours": 2.0,
+    "gpu_hours": 0.0,
+    "storage_gb": 0.1,
+    "walltime_hours": 1.0
+  },
+  "fault_scenarios": [
+    "submission_response_lost",
+    "worker_restart",
+    "duplicate_submission_prevented",
+    "partial_execution_failure",
+    "missing_logs",
+    "server_event_sequence_gap",
+    "cancellation_unconfirmed",
+    "local_cache_stale",
+    "retry_limit_reached"
+  ],
+  "deferred": [
+    "user_dp_elastic_scientific_acceptance",
+    "real_slurm_elastic_acceptance",
+    "diffusion_method_and_analysis",
+    "green_kubo_method_and_analysis",
+    "three_property_real_slurm_acceptance"
+  ]
+}

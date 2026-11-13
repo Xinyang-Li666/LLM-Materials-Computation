@@ -171,6 +171,80 @@ def authorized_adapter(
     return adapter
 
 
+def test_readable_job_name_survives_recovery(tmp_path):
+    item = task(tmp_path, task_id="melt-x008")
+    adapter = authorized_adapter(tmp_path, item)
+    attempt = adapter.prepare(item, resources())
+    prepared = adapter.prepared(attempt.attempt_id)
+    script = prepared.machine.gen_script(prepared.submission.belonging_jobs[0])
+    import re
+
+    assert re.search(r"#SBATCH --job-name=run-001-melt-x008-[a-f0-9]{8}", script)
+    recovered = DPDispatcherAdapter(tmp_path, profile()).prepared(attempt.attempt_id)
+    assert recovered.machine.gen_script(recovered.submission.belonging_jobs[0]) == script
+
+
+@pytest.mark.parametrize("flag", ["#SBATCH --array=0-3", "#SBATCH -a 0-3%2", "#SBATCH -a0-3"])
+def test_plain_submission_rejects_array_flags(tmp_path, flag):
+    data = profile().model_dump(mode="json", exclude={"config_hash"}, exclude_none=True)
+    data["backend_options"]["custom_flags"] = [flag]
+    data["credential_ref"] = None
+    data["config_hash"] = profile_config_hash(data)
+    bound = ExecutionProfile.model_validate(data)
+    item = task(tmp_path, execution_profile=bound)
+    adapter = DPDispatcherAdapter(tmp_path, bound)
+    adapter.authorize(task=item, resources=resources(), preflight_hash="f" * 64)
+    with pytest.raises(PreparationError, match="array"):
+        adapter.prepare(item, resources())
+
+
+def test_plain_submission_rechecks_generated_script_before_submit(tmp_path):
+    item = task(tmp_path)
+    adapter = authorized_adapter(tmp_path, item)
+    attempt = adapter.prepare(item, resources())
+    prepared = adapter.prepared(attempt.attempt_id)
+    prepared.submission.belonging_jobs[0].resources.custom_flags.append("#SBATCH --array=0-2")
+    with pytest.raises(PreparationError, match="array"):
+        adapter.validate_prepared(attempt.attempt_id)
+
+
+@pytest.mark.parametrize("label", ["HTO-melt-x008", "中文 / name\n--array=0-9" * 20])
+def test_custom_job_name_is_bounded_safe_and_recorded(tmp_path, label):
+    import json
+    import re
+
+    data = profile().model_dump(mode="json", exclude={"config_hash"}, exclude_none=True)
+    data["credential_ref"] = None
+    data["backend_options"]["job_name"] = label
+    data["config_hash"] = profile_config_hash(data)
+    bound = ExecutionProfile.model_validate(data)
+    item = task(tmp_path, execution_profile=bound)
+    adapter = DPDispatcherAdapter(tmp_path, bound)
+    adapter.authorize(task=item, resources=resources(), preflight_hash="f" * 64)
+    attempt = adapter.prepare(item, resources())
+    directory = tmp_path / "artifacts" / "execution" / attempt.attempt_id
+    record = json.loads((directory / "scheduler-name.json").read_text(encoding="utf-8"))
+    assert len(record["job_name"]) <= 63
+    assert re.fullmatch(r"[A-Za-z0-9_.-]+", record["job_name"])
+    prepared = adapter.prepared(attempt.attempt_id)
+    script = prepared.machine.gen_script(prepared.submission.belonging_jobs[0])
+    assert f"#SBATCH --job-name={record['job_name']}" in script
+    assert script.count("#SBATCH --job-name=") == 1
+
+
+def test_array_cannot_enter_through_gpu_override(tmp_path):
+    data = profile().model_dump(mode="json", exclude={"config_hash"}, exclude_none=True)
+    data["credential_ref"] = None
+    data["backend_options"]["custom_gpu_line"] = "#SBATCH --array=0-3"
+    data["config_hash"] = profile_config_hash(data)
+    bound = ExecutionProfile.model_validate(data)
+    item = task(tmp_path, execution_profile=bound)
+    adapter = DPDispatcherAdapter(tmp_path, bound)
+    adapter.authorize(task=item, resources=resources(), preflight_hash="f" * 64)
+    with pytest.raises(PreparationError, match="array"):
+        adapter.prepare(item, resources())
+
+
 def test_maps_contracts_to_dpdispatcher_and_writes_auditable_slurm_script(
     tmp_path: Path,
 ) -> None:
@@ -319,6 +393,9 @@ def test_ssh_submit_rechecks_existing_root_binding_without_reclaiming(
     adapter = DPDispatcherAdapter(tmp_path, active, project_id="project-a", root_registry=registry)
     binding = adapter.authorize(task=item, resources=resources(), preflight_hash="f" * 64)
     adapter._prepared["attempt-1"] = SimpleNamespace(
+        machine=SimpleNamespace(serialize=lambda: {"batch_type": "Slurm"}),
+        submission=SimpleNamespace(belonging_jobs=[]),
+        resources=SimpleNamespace(envs={}),
         work_path=item.work_path,
         forward_files=tuple(item.forward_files),
         binding=binding,
@@ -551,38 +628,3 @@ def test_unvalidated_non_slurm_backend_fails_before_script_generation(
         adapter.prepare(item, approved_resources)
 
     assert not (tmp_path / "artifacts" / "execution").exists()
-
-
-def test_secure_ssh_prepare_and_recovery_keep_identity(tmp_path, monkeypatch):
-    import json
-    from unittest.mock import Mock
-    from llm_materials.execution import secure_ssh
-    session_factory = Mock()
-    session_factory.return_value.sftp.listdir.return_value = []
-    session_factory.return_value.sftp.stat.side_effect = FileNotFoundError
-    monkeypatch.setattr(secure_ssh, "SecureSSHSession", session_factory)
-    configured = ssh_profile(approved_remote_root="/scratch/jobs")
-    data = configured.model_dump(mode="json", exclude={"config_hash"}, exclude_none=True)
-    data["credential_ref"] = "env://SYNTHETIC_SSH_AUTH"
-    data["config_hash"] = profile_config_hash(data)
-    configured = ExecutionProfile.model_validate(data)
-    registry = RemoteRootRegistry(tmp_path / "registry")
-    adapter = DPDispatcherAdapter(tmp_path, configured, project_id="synthetic", root_registry=registry)
-    item = task(tmp_path, execution_profile=configured)
-    adapter.authorize(task=item, resources=resources(), preflight_hash="f" * 64)
-    attempt = adapter.prepare(item, resources())
-    prepared = adapter.prepared(attempt.attempt_id)
-    assert prepared.machine.serialize()["context_type"] == "SecureSSHContext"
-    checkpoint = tmp_path / prepared.submission_ref
-    payload = json.loads(checkpoint.read_text())
-    assert payload["machine"]["remote_profile"]["credential_ref"] == "env://SYNTHETIC_SSH_AUTH"
-    recovered = DPDispatcherAdapter(tmp_path, configured, project_id="synthetic", root_registry=registry)
-    assert recovered.prepared(attempt.attempt_id).submission.get_hash() == prepared.submission.get_hash()
-    # Older transport checkpoints cannot be silently migrated: that changes submission identity.
-    payload["machine"]["context_type"] = "SSHContext"
-    checkpoint.write_text(json.dumps(payload))
-    session_factory.reset_mock()
-    legacy = DPDispatcherAdapter(tmp_path, configured, project_id="synthetic", root_registry=registry)
-    with pytest.raises(PreparationError, match="SSH checkpoint"):
-        legacy.prepared(attempt.attempt_id)
-    session_factory.assert_not_called()

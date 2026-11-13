@@ -13,7 +13,7 @@ from uuid import uuid4
 
 from filelock import FileLock
 
-from .dispatcher import validate_site_script
+from .dispatcher import readable_job_name, validate_site_script
 from .models import ExecutionAttempt, NormalizedExecutionState
 from .window import SlidingWindowController
 from .worker import BackendObservation, BackendStatusUnavailableError, SubmissionUncertainError
@@ -223,6 +223,17 @@ class DPDispatcherArrayBackend:
                 ):
                     raise ValueError("custom array directives conflict with bounded strategy")
                 resource_data.update(group_size=len(attempts), para_deg=1)
+                # Name the batch, not its first scientific state point.
+                flags = [
+                    flag
+                    for flag in resource_data["custom_flags"]
+                    if not flag.startswith("#SBATCH --job-name=")
+                ]
+                label = prepared_store.profile.backend_options.get("job_name") or (
+                    f"{prepared_store.project_id or 'materials'}-array-{len(attempts)}"
+                )
+                flags.append(f"#SBATCH --job-name={readable_job_name(label, self.identity)}")
+                resource_data["custom_flags"] = flags
                 resource_data["kwargs"].update(slurm_job_size=1, materials_max_running=max_running)
                 self.submission = Submission(
                     work_base=str(prepared_store.workspace_root),
@@ -233,7 +244,10 @@ class DPDispatcherArrayBackend:
                 self.submission.generate_jobs()
                 script = machine.gen_script(self._job)
                 validate_site_script(
-                    prepared_store.profile, script, machine.gen_script_command(self._job)
+                    prepared_store.profile,
+                    script,
+                    machine.gen_script_command(self._job),
+                    allow_array=True,
                 )
                 _save(self.directory / "contract.json", self.contract)
                 _save(path, self.submission.serialize())

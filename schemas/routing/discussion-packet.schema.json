@@ -1,0 +1,196 @@
+{
+  "$defs": {
+    "ResearchSynthesis": {
+      "additionalProperties": false,
+      "properties": {
+        "adopted": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Adopted",
+          "type": "array"
+        },
+        "compute_authorized": {
+          "const": false,
+          "default": false,
+          "title": "Compute Authorized",
+          "type": "boolean"
+        },
+        "decision": {
+          "minLength": 1,
+          "title": "Decision",
+          "type": "string"
+        },
+        "decision_status": {
+          "default": "needs_evidence",
+          "enum": [
+            "can_advance",
+            "needs_evidence",
+            "budget_paused"
+          ],
+          "title": "Decision Status",
+          "type": "string"
+        },
+        "different_models": {
+          "title": "Different Models",
+          "type": "boolean"
+        },
+        "disagreements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Disagreements",
+          "type": "array"
+        },
+        "evidence_hash": {
+          "minLength": 1,
+          "title": "Evidence Hash",
+          "type": "string"
+        },
+        "not_adopted": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Not Adopted",
+          "type": "array"
+        },
+        "participant_outputs": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Participant Outputs",
+          "type": "object"
+        },
+        "production_verified": {
+          "title": "Production Verified",
+          "type": "boolean"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "unresolved": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unresolved",
+          "type": "array"
+        }
+      },
+      "required": [
+        "decision",
+        "rationale",
+        "evidence_hash",
+        "participant_outputs",
+        "different_models",
+        "production_verified"
+      ],
+      "title": "ResearchSynthesis",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "budget_authorization": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Budget Authorization"
+    },
+    "budget_history": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Budget History",
+      "type": "array"
+    },
+    "discussion_id": {
+      "minLength": 1,
+      "title": "Discussion Id",
+      "type": "string"
+    },
+    "dispatches": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Dispatches",
+      "type": "array"
+    },
+    "evidence": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Evidence",
+      "type": "object"
+    },
+    "evidence_hash": {
+      "minLength": 1,
+      "title": "Evidence Hash",
+      "type": "string"
+    },
+    "max_calls": {
+      "minimum": 2,
+      "title": "Max Calls",
+      "type": "integer"
+    },
+    "policy_hash": {
+      "minLength": 1,
+      "title": "Policy Hash",
+      "type": "string"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "question": {
+      "minLength": 1,
+      "title": "Question",
+      "type": "string"
+    },
+    "simulated": {
+      "default": false,
+      "title": "Simulated",
+      "type": "boolean"
+    },
+    "synthesis": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ResearchSynthesis"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "trigger": {
+      "minLength": 1,
+      "title": "Trigger",
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_id",
+    "discussion_id",
+    "question",
+    "trigger",
+    "evidence",
+    "evidence_hash",
+    "policy_hash",
+    "max_calls",
+    "dispatches"
+  ],
+  "title": "DiscussionPacket",
+  "type": "object"
+}

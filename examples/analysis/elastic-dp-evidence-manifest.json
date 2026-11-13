@@ -1,0 +1,18 @@
+{
+  "manifest_version": "elastic-dp-evidence-v1",
+  "access_policy": "restricted-user-supplied",
+  "server_validation_status": "deferred_by_user",
+  "scope": "DP-driven finite-strain elastic validation evidence",
+  "evidence_entries": [],
+  "pending_requirements": [
+    "user-approved elastic production run",
+    "exact DP model hash and type map",
+    "input/output hashes and DPDispatcher attempt identifier",
+    "human-reviewed comparison tolerance"
+  ],
+  "notes": [
+    "No production elastic calculation is represented by this manifest yet.",
+    "Restricted model or simulation artifacts must remain user supplied and are referenced by hash rather than copied into public fixtures.",
+    "The public mathematical baselines are stored separately under tests/scientific/analysis/fixtures."
+  ]
+}

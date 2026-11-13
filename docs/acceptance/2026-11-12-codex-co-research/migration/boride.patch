@@ -1,0 +1,81 @@
+--- a/structure_generation/src/llm_matgen_tmb2/llm_planner.py
++++ b/structure_generation/src/llm_matgen_tmb2/llm_planner.py
+@@ -89,3 +89,17 @@
+         return content if isinstance(content, str) else json.dumps(content, ensure_ascii=False)
+ 
+     return call
++
++
++def planner_client_from_settings(settings):
++    """Codex frozen output by default; API requires an explicit provider choice."""
++    from pathlib import Path
++    llm = settings.get("llm", {})
++    provider = llm.get("provider", "codex_artifact")
++    if provider == "codex_artifact":
++        from llm_materials.routing.planning_client import CodexPlanningArtifactClient
++        return CodexPlanningArtifactClient(Path(llm["artifact_path"]),
++            project_id=llm["project_id"], evidence_hash=llm["evidence_hash"])
++    if provider == "openai_compatible":
++        return openai_compatible_client_from_env(model=llm.get("model", "luna"))
++    raise PlannerError("unsupported planning provider; no automatic API fallback")
+--- a/structure_generation/configs/generation.yaml
++++ b/structure_generation/configs/generation.yaml
+@@ -30,7 +30,10 @@
+   13: O
+ 
+ llm:
+-  provider: openai_compatible
++  provider: codex_artifact
++  artifact_path: structure_generation/planning/codex-tasks.json
++  project_id: boride-potential
++  evidence_hash: REPLACE_WITH_CURRENT_EVIDENCE_HASH
+   model: luna
+   api_base_env: LLM_API_BASE
+   api_key_env: LLM_API_KEY
+--- a/.local/自主研究Agent/co-research-binding.json
++++ b/.local/自主研究Agent/co-research-binding.json
+@@ -0,0 +1,44 @@
++{
++  "policy": {
++    "policy_version": 1,
++    "role_models": {
++      "gpt-6.1-sol": [
++        "medium",
++        "high"
++      ],
++      "gpt-6-astra": [
++        "low",
++        "medium",
++        "high"
++      ],
++      "gpt-6-sol": [
++        "medium",
++        "high"
++      ],
++      "gpt-6-luna": [
++        "medium",
++        "high"
++      ]
++    },
++    "research_pool": [
++      "gpt-6.1-sol",
++      "gpt-6-astra",
++      "gpt-6-sol"
++    ],
++    "default_max_research_calls": 4,
++    "triggers": [
++      "research_plan",
++      "next_direction",
++      "scientific_conflict",
++      "core_conclusion"
++    ],
++    "suggested_pair": [
++      "gpt-6.1-sol",
++      "gpt-6-astra"
++    ],
++    "context_budget_chars": 24000
++  },
++  "hash": "703a161fb4b2a01190c614eab61e5ae6d0e8fbc6bb0ef6b00942dfcba24c0ce5",
++  "actor": "user",
++  "approval_ref": "2026-11-12-approved-co-research-design"
++}

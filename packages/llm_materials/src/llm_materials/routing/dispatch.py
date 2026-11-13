@@ -10,10 +10,13 @@ import tempfile
 from collections.abc import Callable
 from pathlib import Path, PurePosixPath
 
-from pydantic import field_validator
+from filelock import FileLock
+from pydantic import field_validator, model_validator
 
 from ..config.models import ReasoningEffort
-from ..contracts.common import NonEmptyStr, StrictContract
+from ..contracts.common import NonEmptyStr, Sha256Hex, StrictContract
+from ..workflow.approval import content_hash
+from .co_research import HostInvocationEvidence
 from .codex_policy import CodexModelPolicy, ModelTier, ScientificRole
 
 
@@ -26,13 +29,20 @@ class ScientificTaskSpec(StrictContract):
     expected_contract: NonEmptyStr
     parent_artifact_refs: tuple[NonEmptyStr, ...] = ()
     dependencies: tuple[NonEmptyStr, ...] = ()
+    execution_scope_ref: NonEmptyStr | None = None
+    execution_manifest_hash: Sha256Hex | None = None
 
     @field_validator("allowed_paths")
     @classmethod
     def paths_are_publicly_safe(cls, values: tuple[str, ...]) -> tuple[str, ...]:
         for value in values:
             path = PurePosixPath(value.replace("\\", "/"))
-            if path.is_absolute() or ".." in path.parts or ".local" in path.parts:
+            if (
+                path.is_absolute()
+                or ".." in path.parts
+                or ".local" in path.parts
+                or re.match(r"^[A-Za-z]:", value)
+            ):
                 raise ValueError("allowed path must be relative and non-private")
         return values
 
@@ -49,6 +59,23 @@ class CodexDispatchRequest(StrictContract):
     expected_contract: NonEmptyStr
     parent_artifact_refs: tuple[NonEmptyStr, ...]
     cannot_approve_or_submit: bool = True
+    execution_scope_ref: NonEmptyStr | None = None
+    execution_manifest_hash: Sha256Hex | None = None
+
+    @field_validator("allowed_paths")
+    @classmethod
+    def paths_are_publicly_safe(cls, values: tuple[str, ...]) -> tuple[str, ...]:
+        return ScientificTaskSpec.paths_are_publicly_safe(values)
+
+    @model_validator(mode="after")
+    def require_scope_pair(self) -> CodexDispatchRequest:
+        if (self.execution_scope_ref is None) != (self.execution_manifest_hash is None):
+            raise ValueError("execution handoff needs both scope reference and exact manifest hash")
+        if not self.cannot_approve_or_submit:
+            raise ValueError("technical role cannot authorize or directly submit computation")
+        if not self.read_only and not self.allowed_paths:
+            raise ValueError("technical writes require bounded project-relative paths")
+        return self
 
 
 class DispatchPlan(StrictContract):
@@ -75,33 +102,31 @@ def plan_codex_dispatch(
     root_ids: list[str] = []
     pending: list[str] = []
     requests: list[tuple[CodexDispatchRequest, bool]] = []
-    routine_count = sum(
-        policy.resolve(item.role).tier is ModelTier.ROUTINE for item in tasks
-    )
+    routine_count = sum(policy.resolve(item.role).tier is ModelTier.ROUTINE for item in tasks)
     for item in tasks:
         route = policy.resolve(item.role)
-        if route.approval_required or route.actual_model is None or route.actual_effort is None:
+        if route.approval_required:
             pending.append(item.task_id)
             continue
-        if route.tier is ModelTier.ROOT or (
-            route.tier is ModelTier.ROUTINE and routine_count == 1
-        ):
+        if route.tier is ModelTier.ROOT or (route.tier is ModelTier.ROUTINE and routine_count == 1):
             root_ids.append(item.task_id)
             continue
         prompt = item.prompt + (f"\n\nSelected context:\n{context}" if context else "")
         if len(prompt) > 4000:
             raise DispatchPlanningError("PROMPT_BUDGET_EXCEEDED")
         request = CodexDispatchRequest(
-            dispatch_id=_dispatch_id(item, route.actual_model, route.actual_effort.value),
+            dispatch_id=_dispatch_id(item, route.desired_model, route.desired_effort.value),
             task_id=item.task_id,
             role=item.role,
-            model=route.actual_model,
-            reasoning_effort=route.actual_effort,
+            model=route.desired_model,
+            reasoning_effort=route.desired_effort,
             bounded_prompt=prompt,
             allowed_paths=item.allowed_paths,
             read_only=item.read_only,
             expected_contract=item.expected_contract,
             parent_artifact_refs=item.parent_artifact_refs,
+            execution_scope_ref=item.execution_scope_ref,
+            execution_manifest_hash=item.execution_manifest_hash,
         )
         parallel_safe = item.read_only and not item.dependencies
         requests.append((request, parallel_safe))
@@ -139,6 +164,9 @@ class CodexDispatchResult(StrictContract):
     expected_contract: NonEmptyStr
     output: dict[str, object]
 
+    # Legacy callers can still submit schema-checked output without claiming identity.
+    host_evidence: HostInvocationEvidence | None = None
+
 
 class DispatchLedger:
     """Idempotent intent/result persistence around the external Codex spawn surface."""
@@ -147,18 +175,30 @@ class DispatchLedger:
         self.root = root
 
     def record_plan(self, project_id: str, plan: DispatchPlan) -> None:
+        lock = self._path(project_id, "dispatch-lock").with_suffix(".lock")
+        lock.parent.mkdir(parents=True, exist_ok=True)
+        with FileLock(lock):
+            self._record_plan(project_id, plan)
+
+    def _record_plan(self, project_id: str, plan: DispatchPlan) -> None:
         for batch in plan.batches:
             for request in batch:
                 path = self._path(project_id, request.dispatch_id)
                 payload = {"status": "pending", "request": request.model_dump(mode="json")}
                 if path.exists():
                     existing = json.loads(path.read_text(encoding="utf-8"))
-                    if existing.get("request") != payload["request"]:
+                    if (
+                        CodexDispatchRequest.model_validate(existing.get("request")).model_dump(
+                            mode="json"
+                        )
+                        != payload["request"]
+                    ):
                         raise DispatchPlanningError("DISPATCH_ID_CONFLICT")
                     continue
                 _atomic_json(path, payload)
 
     def pending(self, project_id: str) -> tuple[CodexDispatchRequest, ...]:
+        self._path(project_id, "validation")
         directory = self.root / project_id / "routing" / "dispatches"
         if not directory.is_dir():
             return ()
@@ -169,7 +209,41 @@ class DispatchLedger:
                 requests.append(CodexDispatchRequest.model_validate(payload["request"]))
         return tuple(requests)
 
+    def observe_host(
+        self, project_id: str, dispatch_id: str, observation: dict[str, object]
+    ) -> None:
+        """Project a persisted host handoff into the existing ledger; never spawn here."""
+        lock = self._path(project_id, "dispatch-lock").with_suffix(".lock")
+        with FileLock(lock):
+            path = self._path(project_id, dispatch_id)
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            if payload["request"] != observation["request"]:
+                raise DispatchPlanningError("DISPATCH_ID_CONFLICT")
+            payload.update(status=observation["status"], host_observation=observation)
+            _atomic_json(path, payload)
+
+    def require_frozen_request(self, project_id: str, request: CodexDispatchRequest) -> None:
+        path = self._path(project_id, request.dispatch_id)
+        if not path.is_file():
+            raise DispatchPlanningError("DISPATCH_INTENT_MISSING")
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        frozen = CodexDispatchRequest.model_validate(payload.get("request"))
+        if frozen != request:
+            raise DispatchPlanningError("DISPATCH_ID_CONFLICT")
+
     def complete(
+        self,
+        project_id: str,
+        result: CodexDispatchResult,
+        *,
+        validator: Callable[[dict[str, object]], bool],
+    ) -> None:
+        lock = self._path(project_id, "dispatch-lock").with_suffix(".lock")
+        lock.parent.mkdir(parents=True, exist_ok=True)
+        with FileLock(lock):
+            self._complete(project_id, result, validator=validator)
+
+    def _complete(
         self,
         project_id: str,
         result: CodexDispatchResult,
@@ -183,25 +257,45 @@ class DispatchLedger:
         request = CodexDispatchRequest.model_validate(payload["request"])
         if (
             request.task_id != result.task_id
+            or request.model != result.actual_model
+            or request.reasoning_effort != result.actual_effort
             or request.expected_contract != result.expected_contract
             or not validator(result.output)
         ):
             raise DispatchPlanningError("DISPATCH_RESULT_INVALID")
-        if payload.get("status") == "completed":
-            if payload.get("result") != result.model_dump(mode="json"):
+        evidence = result.host_evidence
+        if evidence is not None and (
+            evidence.project_id != project_id
+            or evidence.dispatch_id != request.dispatch_id
+            or evidence.task_id != request.task_id
+            or evidence.requested_model != request.model
+            or evidence.actual_model != result.actual_model
+            or evidence.requested_effort != request.reasoning_effort.value
+            or evidence.actual_effort != result.actual_effort.value
+            or evidence.expected_contract != request.expected_contract
+            or evidence.output_hash != content_hash(result.output)
+        ):
+            raise DispatchPlanningError("DISPATCH_EVIDENCE_BINDING_INVALID")
+        if payload.get("status") in {"completed", "returned_unverified"}:
+            if CodexDispatchResult.model_validate(payload.get("result")).model_dump(
+                mode="json"
+            ) != result.model_dump(mode="json"):
                 raise DispatchPlanningError("DISPATCH_RESULT_CONFLICT")
             return
-        payload.update(status="completed", result=result.model_dump(mode="json"))
+        # Schema and matching requested values alone do not establish host identity.
+        payload.update(status="returned_unverified", result=result.model_dump(mode="json"))
         _atomic_json(path, payload)
 
     def _path(self, project_id: str, dispatch_id: str) -> Path:
-        if re.fullmatch(r"[A-Za-z0-9._-]+", project_id) is None:
+        if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", project_id) is None:
             raise DispatchPlanningError("INVALID_PROJECT_ID")
+        if re.fullmatch(r"[A-Za-z0-9._-]+", dispatch_id) is None or dispatch_id in {".", ".."}:
+            raise DispatchPlanningError("INVALID_DISPATCH_ID")
         return self.root / project_id / "routing" / "dispatches" / f"{dispatch_id}.json"
 
 
 def _dispatch_id(task: ScientificTaskSpec, model: str, effort: str) -> str:
-    payload = {
+    payload: dict[str, object] = {
         "task_id": task.task_id,
         "role": task.role.value,
         "prompt": task.prompt,
@@ -210,6 +304,11 @@ def _dispatch_id(task: ScientificTaskSpec, model: str, effort: str) -> str:
         "contract": task.expected_contract,
         "parents": task.parent_artifact_refs,
     }
+    if task.execution_scope_ref is not None or task.execution_manifest_hash is not None:
+        payload.update(
+            execution_scope_ref=task.execution_scope_ref,
+            execution_manifest_hash=task.execution_manifest_hash,
+        )
     canonical = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return f"dispatch-{hashlib.sha256(canonical.encode()).hexdigest()[:24]}"
 

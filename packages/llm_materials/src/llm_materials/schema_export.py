@@ -11,13 +11,14 @@ from .analysis.diffusion_models import (
     DiffusionAnalysisParameters,
     DiffusionEstimate,
     DiffusionQualificationSummary,
-    QualificationEvidence,
     DiffusionResult,
     MSDSeries,
+    QualificationEvidence,
     TrajectoryContract,
 )
-from .analysis.diffusion_replicas import DiffusionReplicaPoint, DiffusionReplicaSummary
 from .analysis.diffusion_planning import DiffusionPlanAssessment, DiffusionSamplingPlan
+from .analysis.diffusion_replicas import DiffusionReplicaPoint, DiffusionReplicaSummary
+from .analysis.local_structure_models import LocalStructureAnalysisParameters
 from .analysis.models import (
     AnalysisRecord,
     AnalysisRequest,
@@ -94,6 +95,14 @@ from .recipes.transport import (
     TransportStageReceipt,
 )
 from .reporting.models import ReportClaim, ReportManifest
+from .routing.co_research import (
+    DiscussionPacket,
+    HostInvocationEvidence,
+    ResearchSynthesis,
+    ScientificProposal,
+)
+from .routing.co_research_policy import CoResearchPolicy
+from .routing.planning_client import FrozenPlanningArtifact
 from .validation.capabilities import LammpsRuntimeProfile
 from .validation.preflight import PreflightBinding, PreflightRequest, ValidationReport
 from .validation.static import StaticValidationReport, StaticValidationRequest
@@ -123,6 +132,12 @@ from .workflow.resume import AuthoritativeSessionData, SessionResumeSummary
 from .workflow.views import OrchestrationResult
 
 SCHEMAS: dict[str, type[BaseModel]] = {
+    "routing/co-research-policy": CoResearchPolicy,
+    "routing/host-invocation-evidence": HostInvocationEvidence,
+    "routing/discussion-packet": DiscussionPacket,
+    "routing/scientific-proposal": ScientificProposal,
+    "routing/research-synthesis": ResearchSynthesis,
+    "routing/frozen-planning-artifact": FrozenPlanningArtifact,
     "workflow/diffusion-analysis-plan": DiffusionAnalysisPlan,
     "workflow/diffusion-case": DiffusionCase,
     "workflow/diffusion-model-evidence": DiffusionModelEvidence,
@@ -225,16 +240,19 @@ SCHEMAS: dict[str, type[BaseModel]] = {
 }
 
 
-SCHEMAS.update({
-    "recipes/viscosity-recipe-card": ViscosityRecipeCard,
-    "recipes/transport-parameters": TransportParameters,
-    "recipes/transport-input-bundle": TransportInputBundle,
-    "recipes/transport-capability-receipt": TransportCapabilityReceipt,
-    "recipes/transport-stage-receipt": TransportStageReceipt,
-    "analysis/transport-analysis-parameters": TransportAnalysisParameters,
-    "analysis/transport-series-contract": TransportSeriesContract,
-    "analysis/transport-qualification": TransportQualification,
-})
+SCHEMAS.update(
+    {
+        "analysis/local-structure-analysis-parameters": LocalStructureAnalysisParameters,
+        "recipes/viscosity-recipe-card": ViscosityRecipeCard,
+        "recipes/transport-parameters": TransportParameters,
+        "recipes/transport-input-bundle": TransportInputBundle,
+        "recipes/transport-capability-receipt": TransportCapabilityReceipt,
+        "recipes/transport-stage-receipt": TransportStageReceipt,
+        "analysis/transport-analysis-parameters": TransportAnalysisParameters,
+        "analysis/transport-series-contract": TransportSeriesContract,
+        "analysis/transport-qualification": TransportQualification,
+    }
+)
 
 
 def export_schemas(output_dir: Path) -> list[Path]:

@@ -1,0 +1,80 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "context_budget_chars": {
+      "default": 24000,
+      "maximum": 200000,
+      "minimum": 1000,
+      "title": "Context Budget Chars",
+      "type": "integer"
+    },
+    "default_max_research_calls": {
+      "default": 4,
+      "maximum": 4,
+      "minimum": 2,
+      "title": "Default Max Research Calls",
+      "type": "integer"
+    },
+    "policy_version": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Policy Version",
+      "type": "integer"
+    },
+    "research_pool": {
+      "default": [
+        "gpt-6.1-sol",
+        "gpt-6-astra",
+        "gpt-6-sol"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "title": "Research Pool",
+      "type": "array"
+    },
+    "role_models": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Role Models",
+      "type": "object"
+    },
+    "suggested_pair": {
+      "default": [
+        "gpt-6.1-sol",
+        "gpt-6-astra"
+      ],
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Suggested Pair",
+      "type": "array"
+    },
+    "triggers": {
+      "default": [
+        "research_plan",
+        "next_direction",
+        "scientific_conflict",
+        "core_conclusion"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "title": "Triggers",
+      "type": "array"
+    }
+  },
+  "title": "CoResearchPolicy",
+  "type": "object"
+}

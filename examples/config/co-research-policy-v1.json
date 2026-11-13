@@ -1,0 +1,39 @@
+{
+  "policy_version": 1,
+  "role_models": {
+    "gpt-6.1-sol": [
+      "medium",
+      "high"
+    ],
+    "gpt-6-astra": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "gpt-6-sol": [
+      "medium",
+      "high"
+    ],
+    "gpt-6-luna": [
+      "medium",
+      "high"
+    ]
+  },
+  "research_pool": [
+    "gpt-6.1-sol",
+    "gpt-6-astra",
+    "gpt-6-sol"
+  ],
+  "default_max_research_calls": 4,
+  "triggers": [
+    "research_plan",
+    "next_direction",
+    "scientific_conflict",
+    "core_conclusion"
+  ],
+  "suggested_pair": [
+    "gpt-6.1-sol",
+    "gpt-6-astra"
+  ],
+  "context_budget_chars": 24000
+}

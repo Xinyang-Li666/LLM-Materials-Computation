@@ -1,0 +1,51 @@
+{
+  "package_id": "hfc-dp-elastic-g5-review-v1",
+  "status": "awaiting_exact_inputs_and_submission_approval",
+  "scientific_scope": {
+    "system": "user-selected equilibrium bulk carbide structure",
+    "property": "elastic constants",
+    "method": "DP-LAMMPS finite strain",
+    "potential_declared_elements": [
+      "Ti", "Zr", "Hf", "V", "Nb", "Ta", "Cr", "Mo", "W", "B", "C", "N", "O"
+    ],
+    "potential_declared_structures": ["rocksalt", "AB", "WC-type", "melt", "surface"],
+    "boundary_source": "user declaration; exact model contract and hash required before submission"
+  },
+  "required_review_inputs": [
+    {"name": "equilibrated bulk structure", "sha256": null, "status": "not_supplied_for_this_acceptance"},
+    {"name": "HEMC DP model", "sha256": null, "status": "server asset; hash not recorded locally"},
+    {"name": "potential.mod", "sha256": null, "status": "generate and review with exact type map"},
+    {"name": "elastic recipe", "sha256": null, "status": "generate after research choices are confirmed"},
+    {"name": "DPDispatcher machine/resources", "sha256": null, "status": "review current server profile"}
+  ],
+  "execution_sequence": [
+    "read-only environment and asset audit",
+    "explicitly approved short preflight",
+    "preflight output review",
+    "explicitly approved elastic submission manifest",
+    "monitor and collect",
+    "deterministic elastic analysis",
+    "evidence-bound report"
+  ],
+  "scientific_checks": [
+    "equilibrium structure and residual stress",
+    "strain amplitude and fit stability",
+    "stress sign and unit conversion",
+    "crystal symmetry consistency",
+    "numerical convergence or statistical uncertainty",
+    "potential applicability boundary"
+  ],
+  "stop_conditions": [
+    "model or structure hash differs from reviewed manifest",
+    "potential type map does not match structure types",
+    "preflight fails or model loading is not evidenced",
+    "scheduler state is uncertain",
+    "fit stability or symmetry check is inconclusive",
+    "resource or scientific scope exceeds approval"
+  ],
+  "expected_task_count": null,
+  "task_count_note": "set only after strain matrix, repeats and reference state are confirmed",
+  "submission_approval": null,
+  "slurm_job_ids": [],
+  "scientific_result": "not_executed"
+}

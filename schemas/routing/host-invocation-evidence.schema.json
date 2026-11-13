@@ -1,0 +1,98 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "actual_effort": {
+      "minLength": 1,
+      "title": "Actual Effort",
+      "type": "string"
+    },
+    "actual_model": {
+      "minLength": 1,
+      "title": "Actual Model",
+      "type": "string"
+    },
+    "discussion_id": {
+      "minLength": 1,
+      "title": "Discussion Id",
+      "type": "string"
+    },
+    "dispatch_id": {
+      "minLength": 1,
+      "title": "Dispatch Id",
+      "type": "string"
+    },
+    "evidence_hash": {
+      "minLength": 1,
+      "title": "Evidence Hash",
+      "type": "string"
+    },
+    "expected_contract": {
+      "minLength": 1,
+      "title": "Expected Contract",
+      "type": "string"
+    },
+    "host_agent_id": {
+      "minLength": 1,
+      "title": "Host Agent Id",
+      "type": "string"
+    },
+    "host_invocation_id": {
+      "minLength": 1,
+      "title": "Host Invocation Id",
+      "type": "string"
+    },
+    "identity_source_ref": {
+      "minLength": 1,
+      "title": "Identity Source Ref",
+      "type": "string"
+    },
+    "output_hash": {
+      "minLength": 1,
+      "title": "Output Hash",
+      "type": "string"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "requested_effort": {
+      "minLength": 1,
+      "title": "Requested Effort",
+      "type": "string"
+    },
+    "requested_model": {
+      "minLength": 1,
+      "title": "Requested Model",
+      "type": "string"
+    },
+    "simulated": {
+      "default": false,
+      "title": "Simulated",
+      "type": "boolean"
+    },
+    "task_id": {
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_id",
+    "discussion_id",
+    "evidence_hash",
+    "dispatch_id",
+    "task_id",
+    "host_agent_id",
+    "host_invocation_id",
+    "requested_model",
+    "requested_effort",
+    "actual_model",
+    "actual_effort",
+    "identity_source_ref",
+    "expected_contract",
+    "output_hash"
+  ],
+  "title": "HostInvocationEvidence",
+  "type": "object"
+}

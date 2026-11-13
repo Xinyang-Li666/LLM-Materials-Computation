@@ -1,0 +1,89 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "adopted": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Adopted",
+      "type": "array"
+    },
+    "compute_authorized": {
+      "const": false,
+      "default": false,
+      "title": "Compute Authorized",
+      "type": "boolean"
+    },
+    "decision": {
+      "minLength": 1,
+      "title": "Decision",
+      "type": "string"
+    },
+    "decision_status": {
+      "default": "needs_evidence",
+      "enum": [
+        "can_advance",
+        "needs_evidence",
+        "budget_paused"
+      ],
+      "title": "Decision Status",
+      "type": "string"
+    },
+    "different_models": {
+      "title": "Different Models",
+      "type": "boolean"
+    },
+    "disagreements": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Disagreements",
+      "type": "array"
+    },
+    "evidence_hash": {
+      "minLength": 1,
+      "title": "Evidence Hash",
+      "type": "string"
+    },
+    "not_adopted": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Not Adopted",
+      "type": "array"
+    },
+    "participant_outputs": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Participant Outputs",
+      "type": "object"
+    },
+    "production_verified": {
+      "title": "Production Verified",
+      "type": "boolean"
+    },
+    "rationale": {
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "unresolved": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unresolved",
+      "type": "array"
+    }
+  },
+  "required": [
+    "decision",
+    "rationale",
+    "evidence_hash",
+    "participant_outputs",
+    "different_models",
+    "production_verified"
+  ],
+  "title": "ResearchSynthesis",
+  "type": "object"
+}

@@ -1,0 +1,16 @@
+{
+  "software_tests": {
+    "tests": "221",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  "policy_hash": "703a161fb4b2a01190c614eab61e5ae6d0e8fbc6bb0ef6b00942dfcba24c0ce5",
+  "real_model_calls": 0,
+  "external_migrations_applied": false,
+  "server_jobs_submitted": 0,
+  "routing_mypy_source_files": 13,
+  "routing_mypy": "passed",
+  "ruff": "passed",
+  "additional_runtime_bridge_mypy_diagnostics": 8
+}

@@ -20,9 +20,7 @@ from llm_materials.workflow.artifacts import ResearchArtifactStore
 def proposal(*, effort: ReasoningEffort = ReasoningEffort.HIGH) -> ModelOverrideProposal:
     policy = CodexModelPolicy(CodexConfig())
     original = policy.resolve(ScientificRole.RESEARCH_PLANNING)
-    proposed = policy.resolve(
-        ScientificRole.RESEARCH_PLANNING, requested_effort=effort
-    )
+    proposed = policy.resolve(ScientificRole.RESEARCH_PLANNING, requested_effort=effort)
     return ModelOverrideProposal.create(
         project_id="project-1",
         task_id="planning-1",
@@ -53,10 +51,9 @@ def test_override_requires_exact_unexpired_approval() -> None:
     with pytest.raises(OverrideApprovalError, match="MODEL_OVERRIDE_APPROVAL_REQUIRED"):
         authorize_override(item, None, config_hash="a" * 64, task_id="planning-1")
 
-    route = authorize_override(
-        item, approval(item), config_hash="a" * 64, task_id="planning-1"
-    )
-    assert route.actual_effort is ReasoningEffort.HIGH
+    route = authorize_override(item, approval(item), config_hash="a" * 64, task_id="planning-1")
+    assert route.desired_effort is ReasoningEffort.HIGH
+    assert route.actual_effort is None
 
 
 @pytest.mark.parametrize(

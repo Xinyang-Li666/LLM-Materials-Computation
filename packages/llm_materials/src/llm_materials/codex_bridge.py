@@ -20,6 +20,17 @@ if TYPE_CHECKING:
 
 
 class IntentKind(StrEnum):
+    BIND_CO_RESEARCH_POLICY = "bind_co_research_policy"
+    PREPARE_CO_RESEARCH = "prepare_co_research"
+    CLAIM_CO_RESEARCH_DISPATCH = "claim_co_research_dispatch"
+    RECORD_HOST_DISPATCH = "record_host_dispatch"
+    RECORD_HOST_RESULT = "record_host_result"
+    FOLLOWUP_CO_RESEARCH = "followup_co_research"
+    REPLACE_CO_RESEARCH = "replace_co_research"
+    EXTEND_CO_RESEARCH_BUDGET = "extend_co_research_budget"
+    RESUME_CO_RESEARCH = "resume_co_research"
+    RECORD_CO_RESEARCH_SYNTHESIS = "record_co_research_synthesis"
+    SUBMIT_CODEX_PLANNING = "submit_codex_planning"
     CREATE = "create"
     DISCUSS = "discuss"
     STATUS = "status"
@@ -111,6 +122,14 @@ class CodexBridge:
                 result=result,
             )
         except (RuntimeError, ValueError) as exc:
+            from .routing.planning_artifact import HostPlanningRequired
+
+            if isinstance(exc, HostPlanningRequired):
+                return CodexResponse(
+                    request_id=request.request_id,
+                    ok=True,
+                    result={"host_handoff": _sanitize(exc.handoff)},
+                )
             message = _sanitize_string(str(exc)) or "backend rejected the request"
             raw_code = getattr(exc, "code", "BACKEND_ERROR")
             code = raw_code if isinstance(raw_code, str) and raw_code else "BACKEND_ERROR"
@@ -193,11 +212,13 @@ class WorkflowCodexBackend:
             values = intent.payload.get("items")
             if not isinstance(values, list):
                 raise ValueError("approval bundle requires items")
-            return {"approvals": self._workflow.approve_bundle(
-                intent.project_id,
-                [ApprovalBundleItem.model_validate(value) for value in values],
-                intent.actor,
-            )}
+            return {
+                "approvals": self._workflow.approve_bundle(
+                    intent.project_id,
+                    [ApprovalBundleItem.model_validate(value) for value in values],
+                    intent.actor,
+                )
+            }
         raise RuntimeError(f"{intent.kind.value} is defined but no runtime operation is connected")
 
     def _approve(self, intent: UserIntent) -> object:

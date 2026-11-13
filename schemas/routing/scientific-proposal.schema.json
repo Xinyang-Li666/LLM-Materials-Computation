@@ -1,0 +1,103 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "candidate_routes": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Candidate Routes",
+      "type": "array"
+    },
+    "competing_explanations": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Competing Explanations",
+      "type": "array"
+    },
+    "discriminating_next_steps": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Discriminating Next Steps",
+      "type": "array"
+    },
+    "evidence_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Evidence Hash"
+    },
+    "mechanism": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mechanism"
+    },
+    "participant": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Participant"
+    },
+    "proposal": {
+      "minLength": 1,
+      "title": "Proposal",
+      "type": "string"
+    },
+    "question_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Question Hash"
+    },
+    "supporting_evidence": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Supporting Evidence",
+      "type": "array"
+    },
+    "unresolved": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Unresolved",
+      "type": "array"
+    }
+  },
+  "required": [
+    "proposal"
+  ],
+  "title": "ScientificProposal",
+  "type": "object"
+}

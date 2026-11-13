@@ -87,3 +87,27 @@ def test_full_config_secrets_and_oversized_context_are_rejected() -> None:
             policy,
             root_context=("x" * 4001,),
         )
+
+
+def test_engineer_execution_scope_keeps_existing_authority_checks() -> None:
+    from llm_materials.routing.dispatch import CodexDispatchRequest
+
+    scoped = task(
+        "engineer",
+        ScientificRole.INPUT_GENERATION,
+        read_only=False,
+        execution_scope_ref="artifact://approved-submission/v1",
+        execution_manifest_hash="a" * 64,
+    )
+    request = plan_codex_dispatch(
+        (scoped,), CodexModelPolicy(CodexConfig()), root_context=()
+    ).batches[0][0]
+    assert request.cannot_approve_or_submit is True
+    assert request.execution_manifest_hash == "a" * 64
+    for update in (
+        {"cannot_approve_or_submit": False},
+        {"allowed_paths": ["C:/private"]},
+        {"execution_manifest_hash": None},
+    ):
+        with pytest.raises(ValueError):
+            CodexDispatchRequest.model_validate({**request.model_dump(), **update})

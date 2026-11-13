@@ -10,6 +10,7 @@ from llm_materials.workflow.approval import content_hash
 
 
 class PropertyKind(StrEnum):
+    LOCAL_STRESS_DISTORTION = "local_stress_distortion"
     ELASTIC = "elastic"
     DIFFUSION = "diffusion"
     THERMAL_CONDUCTIVITY = "thermal_conductivity"

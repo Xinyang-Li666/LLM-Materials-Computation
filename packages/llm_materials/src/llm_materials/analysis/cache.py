@@ -64,6 +64,8 @@ def analyzer_identity() -> dict[str, object]:
         "pandas",
         "MDAnalysis",
         "tidynamics",
+        "ovito",
+        "matplotlib",
     ):
         try:
             dependencies[name] = version(name)
@@ -87,6 +89,10 @@ def cache_identity(request: AnalysisRequest, artifact_map: dict[str, object]) ->
 
 
 def output_texts(record: AnalysisRecord) -> dict[str, str]:
+    if record.parameters.get("property_kind") == "local_stress_distortion":
+        from .local_structure_outputs import local_structure_output_texts
+
+        return local_structure_output_texts(record)
     if record.parameters.get("property_kind") in {"thermal_conductivity", "shear_viscosity"}:
         from .transport_plots import transport_output_texts
 
@@ -120,6 +126,16 @@ def cached_record(output_dir: Path, identity: dict[str, str]) -> AnalysisRecord 
         )
         if record.statistics.get("analysis_cache_identity") != identity:
             return None
+        if record.parameters.get("property_kind") == "local_stress_distortion":
+            for frame in record.statistics["frames"]:
+                for path_key, hash_key in (("path", "sha256"),
+                                           ("metadata_path", "metadata_sha256")):
+                    path = (output_dir / frame[path_key]).resolve()
+                    if (
+                        not path.is_relative_to(output_dir.resolve())
+                        or sha256_file(path) != frame[hash_key]
+                    ):
+                        return None
         # Derive all expected artifacts from the content-hashed record, so a missing
         # or modified plot cannot silently validate a partly written output bundle.
         for name, text in output_texts(record).items():
@@ -133,11 +149,13 @@ def cached_record(output_dir: Path, identity: dict[str, str]) -> AnalysisRecord 
 
 def write_outputs(output_dir: Path, record: AnalysisRecord) -> None:
     """Keep old bundles before replacing outputs; incomplete writes are never reusable."""
+    from .local_structure_outputs import LOCAL_STRUCTURE_OUTPUT_FILES
     from .transport_plots import TRANSPORT_OUTPUT_FILES
 
     existing = {
         name: sha256_file(output_dir / name)
-        for name in (*OUTPUT_FILES, *DIFFUSION_OUTPUT_FILES, *TRANSPORT_OUTPUT_FILES)
+        for name in (*OUTPUT_FILES, *DIFFUSION_OUTPUT_FILES, *TRANSPORT_OUTPUT_FILES,
+                     *LOCAL_STRUCTURE_OUTPUT_FILES)
         if (output_dir / name).is_file()
     }
     if existing:

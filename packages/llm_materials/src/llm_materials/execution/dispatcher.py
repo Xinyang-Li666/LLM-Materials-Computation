@@ -205,7 +205,7 @@ def render_lammps_subprocess_wrapper(profile: ExecutionProfile) -> str:
     return (
         "#!/bin/bash\nset -euo pipefail\n"
         f"source {shlex.quote(launcher.environment_script)}\n"
-        f'image_path=${{{launcher.image_env_var}:?Image environment variable is unset}}\n'
+        f"image_path=${{{launcher.image_env_var}:?Image environment variable is unset}}\n"
         'test -f "$image_path"\n'
         f'exec {shlex.join(argv)} "$image_path" bash -lc {shlex.quote(inner)} '
         f'_ {shlex.quote(profile.lammps_executable)} "$@"\n'
@@ -219,7 +219,10 @@ def validate_lammps_subprocess_wrapper(profile, work_dir: Path, forward_files) -
     path = (work_dir / name).resolve()
     if name not in forward_files or not path.is_relative_to(work_dir.resolve()):
         raise PreparationError("native LAMMPS subprocess wrapper must be a frozen forward file")
-    if not path.is_file() or path.read_bytes() != render_lammps_subprocess_wrapper(profile).encode():
+    if (
+        not path.is_file()
+        or path.read_bytes() != render_lammps_subprocess_wrapper(profile).encode()
+    ):
         raise PreparationError("LAMMPS subprocess wrapper differs from declared container launcher")
 
 
@@ -227,8 +230,11 @@ def validate_site_script(
     profile: ExecutionProfile,
     script: str,
     run_script: str,
+    *,
+    allow_array: bool = False,
 ) -> None:
     """Check only the initialization and launcher sequence declared by this profile."""
+    validate_slurm_array_policy(script, allow_array=allow_array)
     purge = profile.backend_options.get("module_purge", False)
     if purge:
         purge_index = script.find("module purge")
@@ -253,6 +259,28 @@ def validate_site_script(
     )
     if any(marker not in run_script for marker in required):
         raise PreparationError("container launcher is incomplete in generated run script")
+
+
+def validate_slurm_array_policy(script: str, *, allow_array: bool = False) -> None:
+    """Ordinary job approval never authorizes scheduler arrays."""
+    if allow_array:
+        return  # Only the separately authorized fixed-array backend uses this path.
+    for line in script.splitlines():
+        if not line.lstrip().startswith("#SBATCH"):
+            continue
+        tokens = shlex.split(line.lstrip()[len("#SBATCH") :], comments=True)
+        if any(
+            token == "--array"
+            or token.startswith("--array=")
+            or (token.startswith("-a") and not token.startswith("--"))
+            for token in tokens
+        ):
+            raise PreparationError("Slurm array requires separate explicit strategy approval")
+
+
+def readable_job_name(label: str, identity: str) -> str:
+    stem = re.sub(r"[^A-Za-z0-9_.-]+", "-", label).strip("-._") or "materials"
+    return f"{stem[:54]}-{hashlib.sha256(identity.encode()).hexdigest()[:8]}"
 
 
 @dataclass(frozen=True)
@@ -343,7 +371,7 @@ class DPDispatcherAdapter:
             gpu_per_node=resources.gpu_per_node,
             queue_name=resources.queue,
             group_size=resources.group_size,
-            custom_flags=self._custom_flags(resources),
+            custom_flags=self._custom_flags(resources, task),
             para_deg=resources.parallel_degree,
             module_list=list(resources.environment_modules),
             module_purge=self._module_purge(),
@@ -396,6 +424,21 @@ class DPDispatcherAdapter:
         binding_path = output_dir / "submission-binding.json"
         binding_path.write_text(
             json.dumps(binding.model_dump(mode="json"), indent=2) + "\n",
+            encoding="utf-8",
+        )
+        (output_dir / "scheduler-name.json").write_text(
+            json.dumps(
+                {
+                    "task_id": task.task_id,
+                    "run_id": task.run_id,
+                    "project_id": self.project_id,
+                    "attempt_id": attempt_id,
+                    "job_name": self._job_name(task),
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n",
             encoding="utf-8",
         )
         (output_dir / "transfer-manifest.json").write_text(
@@ -489,6 +532,12 @@ class DPDispatcherAdapter:
 
     def validate_prepared(self, attempt_id: str) -> None:
         prepared = self.prepared(attempt_id)
+        if prepared.machine.serialize()["batch_type"] != "Slurm":
+            raise PreparationError("ordinary submission cannot use an array machine")
+        for job in prepared.submission.belonging_jobs:
+            validate_slurm_array_policy(prepared.machine.gen_script(job))
+        if "SBATCH_ARRAY_INX" in prepared.resources.envs:
+            raise PreparationError("Slurm array environment requires explicit strategy approval")
         work_dir = (self.workspace_root / prepared.work_path).resolve()
         actual_hash = execution_input_hash(work_dir, list(prepared.forward_files))
         if actual_hash != prepared.binding.input_hash:
@@ -509,19 +558,6 @@ class DPDispatcherAdapter:
             backup_path = submission_path.with_suffix(submission_path.suffix + ".bak")
             payload = json.loads(backup_path.read_text(encoding="utf-8"))
         dpdispatcher = self._load_dpdispatcher()
-        binding_path = output_dir / "submission-binding.json"
-        binding = SubmissionBinding.model_validate_json(binding_path.read_text(encoding="utf-8"))
-        if binding.profile_hash != self.profile.config_hash:
-            raise PreparationError("prepared attempt profile no longer matches active profile")
-        if self.profile.context_type is ContextType.SSH:
-            if self.project_id is None or self.root_registry is None:
-                raise PreparationError("remote root binding context is unavailable")
-            self.root_registry.require_claim(self.project_id, self.profile)
-            if payload.get("machine") != {**self._machine_dict(), "clean_asynchronously": False}:
-                raise PreparationError(
-                    "SSH checkpoint uses a different transport/profile; "
-                    "review migration without resubmitting"
-                )
         submission = dpdispatcher.Submission.deserialize(payload)
         # DPDispatcher 1.0.3 restores jobs, but upload() reads belonging_tasks.
         submission.belonging_tasks = [
@@ -533,6 +569,10 @@ class DPDispatcherAdapter:
         task = job.job_task_list[0]
         script_path = output_dir / job.script_file_name
         run_script_path = output_dir / f"{job.script_file_name}.run"
+        binding_path = output_dir / "submission-binding.json"
+        binding = SubmissionBinding.model_validate_json(binding_path.read_text(encoding="utf-8"))
+        if binding.profile_hash != self.profile.config_hash:
+            raise PreparationError("prepared attempt profile no longer matches active profile")
         manifest = TransferManifest.model_validate_json(
             (output_dir / "transfer-manifest.json").read_text(encoding="utf-8")
         )
@@ -619,12 +659,10 @@ class DPDispatcherAdapter:
         options.pop("custom_gpu_line", None)
         options.pop("task_outlog", None)
         options.pop("module_purge", None)
-        if self.profile.context_type is ContextType.SSH:
-            options["credential_ref"] = self.profile.credential_ref
+        options.pop("job_name", None)
         return {
             "batch_type": self.profile.batch_type.value,
-            "context_type": ("SecureSSHContext" if self.profile.context_type is ContextType.SSH
-                             else self.profile.context_type.value),
+            "context_type": self.profile.context_type.value,
             "local_root": self.profile.local_root,
             "remote_root": self.profile.remote_root,
             "remote_profile": options,
@@ -641,7 +679,7 @@ class DPDispatcherAdapter:
 
         def run_command(command: str) -> tuple[int, bytes]:
             if self.profile.context_type is ContextType.SSH:
-                from .secure_ssh import SecureSSHSession
+                from dpdispatcher.contexts.ssh_context import SSHSession
 
                 session = next(
                     (
@@ -653,7 +691,7 @@ class DPDispatcherAdapter:
                 )
                 owned = session is None
                 if owned:
-                    session = SecureSSHSession(**self._machine_dict()["remote_profile"])
+                    session = SSHSession(**self._machine_dict()["remote_profile"])
                 try:
                     session.ensure_alive()
                     _, stdout, _ = session.exec_command(command)
@@ -760,7 +798,16 @@ class DPDispatcherAdapter:
             raise PreparationError("backend task_outlog must be a relative POSIX path")
         return value
 
-    def _custom_flags(self, resources: ResourceRequest) -> list[str]:
+    def _job_name(self, task: ExecutionTask) -> str:
+        label = self.profile.backend_options.get("job_name")
+        if label is not None and (not isinstance(label, str) or not label.strip()):
+            raise PreparationError("backend job_name must be a nonempty string")
+        return readable_job_name(
+            label or f"{self.project_id or task.run_id}-{task.task_id}",
+            f"{self.project_id or task.run_id}:{task.task_id}:{task.input_hash}",
+        )
+
+    def _custom_flags(self, resources: ResourceRequest, task: ExecutionTask) -> list[str]:
         hours, minutes = divmod(resources.walltime_minutes, 60)
         memory = f"{resources.memory_gb:g}G"
         flags = [f"#SBATCH --mem={memory}", f"#SBATCH --time={hours:02d}:{minutes:02d}:00"]
@@ -772,13 +819,23 @@ class DPDispatcherAdapter:
                 raise PreparationError("backend custom flag must be one #SBATCH line")
             if "\n" in value or "\r" in value:
                 raise PreparationError("backend custom flag contains a newline")
+            validate_slurm_array_policy(value)
+            tokens = shlex.split(value[len("#SBATCH") :])
+            if any(
+                t.startswith("--job-name") or (t.startswith("-J") and not t.startswith("--"))
+                for t in tokens
+            ):
+                raise PreparationError(
+                    "set backend_options.job_name instead of custom job-name flags"
+                )
             flags.append(value)
+        if "SBATCH_ARRAY_INX" in resources.environment_values:
+            raise PreparationError("Slurm array environment requires explicit strategy approval")
+        flags.append(f"#SBATCH --job-name={self._job_name(task)}")
         return flags
 
     def _load_dpdispatcher(self) -> Any:
         runtime_home = self.workspace_root / "artifacts" / "execution-runtime"
         runtime_home.mkdir(parents=True, exist_ok=True)
         with patch.object(Path, "home", return_value=runtime_home):
-            dispatcher = import_module("dpdispatcher")
-            import_module("llm_materials.execution.secure_ssh")
-            return dispatcher
+            return import_module("dpdispatcher")

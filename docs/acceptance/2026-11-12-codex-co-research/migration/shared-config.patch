@@ -1,0 +1,107 @@
+--- a/scripts/boride_adapter.py
++++ b/scripts/boride_adapter.py
+@@ -67,15 +67,20 @@
+         or settings.get("llm", {}).get("api_key_env") != "LLM_API_KEY"
+         or settings.get("materials_project", {}).get("api_key_env") != "MP_API_KEY"):
+         raise ConfigurationError("boride_config_contract_changed")
++    provider = settings.get("llm", {}).get("provider", "openai_compatible")
++    if provider not in {"codex_artifact", "openai_compatible"}:
++        raise ConfigurationError("unsupported_boride_provider")
++    needed_sources = (SOURCE_IDS if provider == "openai_compatible"
++                      else {"MP_API_KEY": SOURCE_IDS["MP_API_KEY"]})
+     source_env = dict(os.environ if environ is None else environ)
+-    values = {name: _source_value(root, source_id, source_env) for name, source_id in SOURCE_IDS.items()}
++    values = {name: _source_value(root, source_id, source_env) for name, source_id in needed_sources.items()}
+     missing = [name for name, value in values.items() if value is None]
+     child_env = source_env.copy()
+     for name, value in values.items():
+         if value is not None:
+             child_env[name] = value
+     status = {"project_id": "boride-potential", "status": "configured" if not missing else "needs_configuration",
+-              "missing": missing, "source_ids": SOURCE_IDS.copy(), "scientific_readiness": "not_assessed",
++              "missing": missing, "source_ids": needed_sources.copy(), "planning_provider": provider, "scientific_readiness": "not_assessed",
+               "api_called": False, "md_submitted": False}
+     return child_env, status
+ 
+--- a/scripts/config_resolver.py
++++ b/scripts/config_resolver.py
+@@ -165,6 +165,10 @@
+         LocalConfig.model_validate(base)
+     except Exception as exc:
+         raise ConfigurationError("invalid_native_config") from exc
+-    return {"project_id": project_id, "profile_version": version, "native_config": base, "provenance": provenance,
++    from llm_materials.routing.policy_binding import read_policy_snapshot
++    sidecar = binding_path.parent / "co-research-binding.json"
++    co_policy = read_policy_snapshot(sidecar) if sidecar.is_file() else None
++    return {"co_research_policy": co_policy, "project_id": project_id,
++            "profile_version": version, "native_config": base, "provenance": provenance,
+             "credential_refs": profile["credential_refs"], "environment_ref": profile["environment_ref"],
+             "server_ref": profile["server_ref"], "project_root": project["local_root"]}
+--- a/scripts/project_init.py
++++ b/scripts/project_init.py
+@@ -28,7 +28,7 @@
+         version = data["profile_version"]
+         if not isinstance(version, str) or not ID.fullmatch(version) or not (root / "profiles" / f"{version}.json").is_file():
+             return False
+-        allowed = {Path(".local/自主研究Agent/binding.json"), Path(".local/自主研究Agent/课题启动说明.md"), Path("README.md")}
++        allowed = {Path(".local/自主研究Agent/binding.json"), Path(".local/自主研究Agent/co-research-binding.json"), Path(".local/自主研究Agent/co-research-binding.lock"), Path(".local/自主研究Agent/课题启动说明.md"), Path("README.md")}
+         if any(p.relative_to(local_root) not in allowed for p in local_root.rglob("*") if p.is_file()):
+             return False
+         values = {"display_name": display_name, "project_id": project_id, "local_root": str(local_root), "profile_version": version}
+@@ -110,6 +110,9 @@
+         binding = local_root / ".local" / "自主研究Agent" / "binding.json"
+         if not recovering:
+             _atomic(binding, {"schema_version": 1, "project_id": project_id, "profile_version": version, "overrides": {}, "created_utc": _utc()})
++        from llm_materials.routing.policy_binding import initialize_policy_sidecar
++        initialize_policy_sidecar(root / "co-research-default.json",
++            binding.parent / "co-research-binding.json", new_project=not recovering)
+         template_values = {"display_name": display_name, "project_id": project_id, "local_root": str(local_root), "profile_version": version}
+         for template_name, destination in (("课题启动说明.md", binding.parent / "课题启动说明.md"), ("课题README.md", local_root / "README.md")):
+             if not destination.exists():
+--- a/co-research-default.json
++++ b/co-research-default.json
+@@ -0,0 +1,44 @@
++{
++  "policy": {
++    "policy_version": 1,
++    "role_models": {
++      "gpt-6.1-sol": [
++        "medium",
++        "high"
++      ],
++      "gpt-6-astra": [
++        "low",
++        "medium",
++        "high"
++      ],
++      "gpt-6-sol": [
++        "medium",
++        "high"
++      ],
++      "gpt-6-luna": [
++        "medium",
++        "high"
++      ]
++    },
++    "research_pool": [
++      "gpt-6.1-sol",
++      "gpt-6-astra",
++      "gpt-6-sol"
++    ],
++    "default_max_research_calls": 4,
++    "triggers": [
++      "research_plan",
++      "next_direction",
++      "scientific_conflict",
++      "core_conclusion"
++    ],
++    "suggested_pair": [
++      "gpt-6.1-sol",
++      "gpt-6-astra"
++    ],
++    "context_budget_chars": 24000
++  },
++  "hash": "703a161fb4b2a01190c614eab61e5ae6d0e8fbc6bb0ef6b00942dfcba24c0ce5",
++  "actor": "user",
++  "approval_ref": "2026-11-12-approved-co-research-design"
++}

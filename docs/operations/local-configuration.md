@@ -27,10 +27,11 @@ SSH 执行使用 profile 中的 `env://` 凭证引用和受信任 `known_hosts`�
 
 ## LLM 模式
 
-`llm.mode = "codex"` 不需要模型 API。Codex 根 Agent 与子 Agent 使用配置中的模型路由：routine
-为 `gpt-5.6-luna`、standard 为 `gpt-5.6-terra`、expert 为 `gpt-5.6-sol`、critical 为
-`gpt-6-astra`、review 默认 `gpt-5.6-sol` 并避免与被复核主模型相同。默认推理强度均为
-`medium`；任何模型或强度偏离必须先获得用户批准。
+`llm.mode = "codex"` 不需要模型 API。四角色共研使用课题已批准绑定的模型池：
+`gpt-6.1-sol`、`gpt-6-astra`、`gpt-6-sol` 和用于常规工程的 `gpt-6-luna`。
+允许强度和角色用途见[共研操作说明](codex-co-research.md)及公开政策模板；池内选择不逐次审批，池外变动需更新批准政策。
+主会话不被程序自动切换。旧未适配课题保留原 `gpt-5.6-*` 等静态路由及覆盖批准规则，
+不静默更新私有配置或历史来源。规划值不能冒充实际调用身份。
 
 `llm.mode = "openai_compatible"` 时必须填写 URL、Key 和三个模型名称。Key 可以保存在 JSON，
 但该文件属于高敏感本地资产。
