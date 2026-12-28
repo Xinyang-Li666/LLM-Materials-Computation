@@ -1,6 +1,6 @@
-# LLM-Materials Computation · 材料科研计算 Agent
+# 材料科研计算智能体（LLM-Materials Computation）
 
-**把一个材料问题变成可检查、可执行、可追溯的计算任务。** 你可以先用自然语言描述想研究的物性，让 Agent 找到合适的方法、解释需要哪些输入，再决定是否运行。程序负责保留参数、作业号、输出来源和恢复记录，方便下一轮研究接着做。
+**把一个材料问题变成可检查、可执行、可追溯的计算任务。** 你可以先用自然语言描述想研究的物性，让智能体找到合适的方法、解释需要哪些输入，再决定是否运行。程序负责保留参数、作业号、输出来源和恢复记录，方便下一轮研究接着做。
 
 [计算方法目录](docs/operations/computation-methods.md) · [安装配置](docs/operations/llm-assisted-onboarding.md) · [多角色共研](docs/operations/codex-co-research.md) · [任务审批与批量执行](docs/operations/approval-and-batch-execution.md)
 
@@ -8,11 +8,11 @@
 
 ## 从一个问题开始
 
-假设你手里有一组分子动力学轨迹，想比较不同温度下的离子扩散。可以把下面这段交给能访问本地项目的 Agent。
+假设你手里有一组分子动力学轨迹，想比较不同温度下的离子扩散。可以把下面这段交给能访问本地项目的智能体。
 
 > 我想比较不同温度下的离子自扩散系数。请先查找已有 MSD 方法，检查轨迹是否能追踪同一原子、怎样处理跨周期边界，以及时间和长度单位是否明确。列出缺失信息和拟合区间的选择依据，再给出分析方案。先不要提交计算。
 
-在这个例子中，Agent 应先判断数据能否支撑比较。如果轨迹缺少稳定的原子身份，或无法恢复跨边界运动，就应说明影响。完成分析后，保留所选原子、时间区间、单位换算、拟合结果与原始轨迹的对应关系。参阅 [MSD 自扩散工作流](docs/operations/self-diffusion-workflow.md)。
+在这个例子中，智能体应先判断数据能否支撑比较。如果轨迹缺少稳定的原子身份，或无法恢复跨边界运动，就应说明影响。完成分析后，保留所选原子、时间区间、单位换算、拟合结果与原始轨迹的对应关系。参阅 [MSD 自扩散工作流](docs/operations/self-diffusion-workflow.md)。
 
 ## 可以用它做什么
 
@@ -25,13 +25,9 @@
 | 跟踪与恢复 | 核对排队、运行和结果回收状态，处理连接中断 | 已完成项、待核实项和可继续的步骤 |
 | 分析与报告 | 复用已有分析脚本，关联结果、参数和输入来源 | 可追溯的结果表、研究上下文与持续更新的主报告 |
 
-## LLM-MatGen · 项目沿革与致谢
+## 结构建模与 LLM-MatGen
 
-特别感谢 [@wyz-eceshi](https://github.com/wyz-eceshi) 在[原版 LLM-MatGen](https://github.com/Xinyang-Li666/LLM-MatGen) 基础上持续投入开发，进一步拓展了材料晶体结构建模能力。也感谢所有为 LLM-MatGen 贡献代码、文档和使用反馈的同事。
-
-如果你正在构建缺陷、晶界、异质界面或位错模型，欢迎查看 [@wyz-eceshi 维护的 LLM-MatGen](https://github.com/wyz-eceshi/LLM-MatGen) 及其[发布记录](https://github.com/wyz-eceshi/LLM-MatGen/releases)。该扩展项目提供 11 类结构生成器，支持导出 POSCAR、CIF 和 LAMMPS data 文件。
-
-本仓库随附的 LLM-MatGen 版本为 **0.2.0**，详见[集成来源](packages/llm_matgen/UPSTREAM.toml)。两个仓库独立发布，版本号不能直接比较。扩展项目中的功能请以对应版本的说明为准。
+计算程序调用随包集成的 [LLM-MatGen](https://github.com/Xinyang-Li666/LLM-MatGen) **0.2.0** 生成和转换晶体结构、采样轨迹。通常无需单独安装。具体版本见[集成来源](packages/llm_matgen/UPSTREAM.toml)，后续开发情况见 [LLM-MatGen 项目首页](https://github.com/Xinyang-Li666/LLM-MatGen#后续开发与致谢)。
 
 ## 14 项计算方法，分别能做到哪一步
 
@@ -75,7 +71,7 @@ $inputFile = Join-Path $demo.FullName 'cte.json'
 4. **按批准范围执行。** 默认使用普通 Slurm 作业，数组任务须另行授权。若连接中断且提交结果未知，先核对调度器与本地台账，避免重复提交。见[分析与续算](docs/operations/transport-analysis-and-restart.md)。
 
 <details>
-<summary><strong>复制给本机 Agent 的安装提示词</strong></summary>
+<summary><strong>复制给本机智能体的安装提示词</strong></summary>
 
 > 请阅读仓库根目录的 AGENTS.md、README.md 和 docs/operations/llm-assisted-onboarding.md。先检查并复用已有配置，不覆盖私人文件。按指南安装，在独立临时目录运行合成热膨胀示例，报告结果、单位、输入位置和仍未验证的依赖。不要读取或输出凭证，不调用付费模型，不连接服务器，不提交计算。
 
@@ -83,7 +79,7 @@ $inputFile = Join-Path $demo.FullName 'cte.json'
 
 ## 使用范围与许可
 
-科研协作入口以 Codex 为主。其他能读写本地文件和运行命令的 Agent 可根据指南协助安装，完整的角色派发与回收需单独验证。离线示例只核对计算步骤，真实材料的模型适用性、采样充分性和结论仍需研究者判断。
+科研协作入口以 Codex 为主。其他能读写本地文件和运行命令的智能体可根据指南协助安装，完整的角色派发与回收需单独验证。离线示例只核对计算步骤，真实材料的模型适用性、采样充分性和结论仍需研究者判断。
 
 [程序包](packages/) · [配置示例](examples/) · [测试](tests/) · [科研技能](.agents/skills/llm-materials-research/) · [归档内容与边界](docs/operations/archive-contents.md)
 

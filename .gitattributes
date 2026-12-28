@@ -3,3 +3,4 @@
 docs/acceptance/review/** text eol=lf
 docs/acceptance/review/**/*.vasp -text whitespace=cr-at-eol
 docs/acceptance/results/** -text whitespace=cr-at-eol
+packages/llm_matgen/README.md text eol=lf
