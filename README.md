@@ -1,52 +1,82 @@
-# LLM-Materials Computation（LLM-MC）
+# LLM-Materials Computation · 材料科研计算 Agent
 
-## 科研计算 Agent · 计算方法和模型选择
+**把一个材料问题变成可检查、可执行、可追溯的计算任务。** 你可以先用自然语言描述想研究的物性，让 Agent 找到合适的方法、解释需要哪些输入，再决定是否运行。程序负责保留参数、作业号、输出来源和恢复记录，方便下一轮研究接着做。
 
-方法目录收录 14 项，含 4 项计算配方、1 项分析入口、3 项离线处理和 6 项指导。新增热膨胀、DeepMD 训练与两相、三相共存的准备示例。准备输入不会提交远端作业。
+[计算方法目录](docs/operations/computation-methods.md) · [安装配置](docs/operations/llm-assisted-onboarding.md) · [多角色共研](docs/operations/codex-co-research.md) · [任务审批与批量执行](docs/operations/approval-and-batch-execution.md)
 
-先用 `llm-materials methods --query MSD` 检索，再用 `llm-materials methods --show 方法ID` 核对输入、单位和适用条件。方法参考 docs/operations/computation-methods.md。
-新委托或明确要求换模型时，先刷新当前宿主可选模型和推理强度，用 `llm-materials recommend-models --catalog models.json` 生成建议，见 docs/operations/model-recommendations.md。确认后再通过原绑定流程登记。不得静默替换在途模型，不把建议当成真实派发回执。
+> **选哪个仓库？** 想在终端、项目脚本或 Codex 中组织科研计算，使用这个仓库。希望在浏览器里查看材料表、主报告、任务状态和协作轨迹，下载 [材料科研工作台](https://github.com/Xinyang-Li666/LLM-Materials-Workbench)。工作台已经包含计算编排程序，无需重复安装。
 
+## 从一个问题开始
 
-LLM-MC 是面向材料计算研究的本地科研编排与执行程序。它运行在研究者自己的 Windows 电脑上，通过 SSH 和调度器连接研究者获授权使用的计算服务器。程序提供配置、已有能力调用、输入输出与来源记录、任务准备、提交边界、监控、结果收集和恢复机制；研究问题讨论、方法选择、项目脚本和结果解释由研究者与 LLM 协作完成。
+假设你手里有一组分子动力学轨迹，想比较不同温度下的离子扩散。可以把下面这段交给能访问本地项目的 Agent。
 
-## 能力与边界
+> 我想比较不同温度下的离子自扩散系数。请先查找已有 MSD 方法，检查轨迹是否能追踪同一原子、怎样处理跨周期边界，以及时间和长度单位是否明确。列出缺失信息和拟合区间的选择依据，再给出分析方案。先不要提交计算。
 
-- 组织材料研究工作流，并记录运行身份、输入和结果来源。
-- 集成 LLM-MatGen 的结构生成、装饰、转换和轨迹采样能力。
-- 通过已有分析脚本和计算配方复用成熟方法。
-- 通过 DPDispatcher 适配已实现的执行环境；当前代码包含 Slurm/SSH 执行路径。
-- 保护本地配置与凭证，避免重复提交，并支持执行状态检查、收集和恢复。
+在这个例子中，Agent 应先判断数据能否支撑比较。如果轨迹缺少稳定的原子身份，或无法恢复跨边界运动，就应说明影响。完成分析后，保留所选原子、时间区间、单位换算、拟合结果与原始轨迹的对应关系。参阅 [MSD 自扩散工作流](docs/operations/self-diffusion-workflow.md)。
 
-程序不是材料计算算法集合，也不会替研究者决定科学方法或研究范围。科研协作入口和技能目前以 Codex 为基础。其他具备本地文件与命令执行能力的 LLM 可以按本仓库指南协助安装、配置和排查；这不代表该 LLM 已具备完整科研技能兼容性。涉及科研判断和提交时，研究者仍需按项目授权和现有批准流程操作。
+## 可以用它做什么
 
-## 近期更新（2026-11-13）
+| 研究环节 | 可以复用的能力 | 你能检查的结果 |
+| --- | --- | --- |
+| 选方法 | 按物性、软件或关键词检索已有方法 | 所需输入、适用条件、可调用入口和限制 |
+| 准备结构 | 调用随仓库提供的 LLM-MatGen 生成、装饰、转换结构和采样轨迹 | 结构来源、组成、参数及生成结果 |
+| 制定方案 | 在支持的宿主上组织负责人、两名研究者与工程师协作 | 独立提案、分歧、模型身份和交接记录 |
+| 准备与提交 | 整理输入、估算资源，通过已配置的 SSH、Slurm 和 DPDispatcher 执行 | 待审执行包、批准范围、作业号和任务台账 |
+| 跟踪与恢复 | 核对排队、运行和结果回收状态，处理连接中断 | 已完成项、待核实项和可继续的步骤 |
+| 分析与报告 | 复用已有分析脚本，关联结果、参数和输入来源 | 可追溯的结果表、研究上下文与持续更新的主报告 |
 
-- 四角色共研：负责人、两位研究者和工程师；版本化模型池、实际身份与调用预算、宿主交接和中断恢复。见[共研使用说明](docs/operations/codex-co-research.md)。
-- 局域应力与晶格畸变分析：复用分析脚本，支持替位及空位体系和经过选择的逐帧统计。见[使用说明](docs/operations/local-stress-lattice-distortion.md)。
-- 默认普通 Slurm 作业和可读名称，数组需要单独授权；报告使用稳定中文主报告并续接研究上下文。
+## 14 项计算方法，分别能做到哪一步
 
-本次是软件与本地测试更新；真实不同模型共研、具体服务器和科学物性的验证按各自验收记录判断，不从单元测试推断。
+| 复用方式 | 方法 | 如何使用 |
+| --- | --- | --- |
+| 4 项计算配方 | Green–Kubo 热导率、Green–Kubo 剪切黏度、MSD 自扩散系数、有限应变弹性常数 | 按项目参数构建计算卡，核对条件后准备执行包 |
+| 3 项离线处理 | 线热膨胀系数、多相共存、DeepMD 训练准备 | 在本机处理已有数据或准备输入。多相共存含两相熔点和三相共晶示例，三相仍待实测 |
+| 1 项分析工具 | 局域应力与晶格畸变 | 安装 `local-structure` 可选依赖，指定参考结构和分析帧 |
+| 6 项方法指导 | 熔点曲线拟合、双向热力学积分、氧化轨迹碳链及产气追踪、开放数据氧化热力学、Al–Cu 时效硬度建模、氧乙炔线烧蚀率预测 | 用于选择方法、核对条件。需另查项目脚本与已审核实例 |
 
-## 运行环境
+查看[方法的输入、输出及复用限制](docs/operations/computation-methods.md)，或直接阅读 [Green–Kubo 输运](docs/operations/green-kubo-transport.md)和[局域应力与晶格畸变](docs/operations/local-stress-lattice-distortion.md)的操作说明。
 
-- Windows 10/11 本地电脑，Python 3.11 或更新版本；推荐使用 `uv` 管理 Python 与项目环境。
-- 可访问所选模型服务的 Codex 环境，或按需配置 OpenAI-compatible 服务。
-- 使用 SSH 的计算服务器账号、管理员提供的连接方式，以及该服务器实际安装的软件和调度器环境。
-- 安装过程需要本地文件读写、命令执行和访问安装源的能力。不要把密码、API key、SSH 私钥或真实凭证粘贴到 LLM 对话或仓库。
+## 第一次使用，先在本机算一个能手算核对的例子
 
-本候选已在 Windows x64、Python 3.12.12、uv 0.13.1 的新环境完成安装及本地功能验证，包含非 editable 安装检查。真实服务器、模型服务和计算提交尚未验证；详见[验收范围](docs/operations/archive-validation.md)，不要把示例当作已连通的服务器配置。
+准备 Windows 10/11、[uv](https://docs.astral.sh/uv/) 和可访问的依赖源。在仓库根目录打开 PowerShell。安装依赖需要网络，下面的示例计算无需模型、数据库或集群账号。
 
-## 安装与首次配置
+~~~powershell
+uv python install 3.12.12
+uv sync --python 3.12.12 --locked --all-packages --no-default-groups --extra diffusion --extra transport --extra fps --extra soap --extra sqs
+$mc = (Resolve-Path .\.venv\Scripts\llm-materials.exe).Path
+& $mc methods --query MSD
+& $mc methods --show linear-thermal-expansion
+~~~
 
-先阅读[LLM 辅助安装配置指南](docs/operations/llm-assisted-onboarding.md)。指南可在主程序安装前阅读，说明依赖准备、配置初始化、模型设置、Windows SSH profile、验证和恢复。程序配置入口为 `llm-materials --project-root <项目目录> config init` 和 `config status`；指南解释了安装后调用方式。
+用内置合成数据计算线热膨胀系数。下面的命令会在系统临时目录新建一个独立文件夹，保留输入供复查。
 
-下载并解压后，可将以下提示词交给具备本地文件及命令执行能力的 LLM。先审阅它准备执行的命令；凭证只在本机受保护的配置或凭证工具中录入：
+~~~powershell
+$demo = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
+$inputFile = Join-Path $demo.FullName 'cte.json'
+& $mc methods --example cte | Set-Content -LiteralPath $inputFile -Encoding UTF8
+& $mc methods --run linear-thermal-expansion --input $inputFile
+~~~
 
-> 请先阅读仓库根目录的 AGENTS.md、README.md 和 docs/operations/llm-assisted-onboarding.md，再检查本机与项目状态。按照指南协助我在 Windows 配置 LLM-MC，并接入我获授权使用的计算服务器。先复用已有有效配置，不覆盖任何私有配置；如需新建配置，先说明文件位置和内容再写入。不要将凭证、私钥、研究数据或个人路径写入聊天、日志或仓库。不要提交计算任务；先完成本地配置检查，并列出尚未验证的服务器环境事项。
+**怎样判断结果合理？** [示例输入](packages/llm_materials/src/llm_materials/recipes/examples/cte.json)从 300 K 升到 600 K。取平均体积的立方根作为等效长度，端点分别为 10.00 Å 和 10.03 Å。长度相对增加 0.003，除以温差 300 K，得到 **10 × 10⁻⁶ K⁻¹**。因此 `alpha_linear_secant_per_MK` 应接近 `10`，`submitted` 应为 `false`。等效长度只能描述整体变化，不能用来判断各晶轴的膨胀差异。
 
-## 仓库内容
+## 接入自己的研究项目
 
-主程序与两个同仓包位于 `packages/`；JSON Schema 位于 `schemas/`；`examples/` 含脱敏配置示例；`tests/` 含纯合成夹具；科研操作文档与科研技能分别位于 `docs/operations/` 和 `.agents/skills/llm-materials-research/`。个人配置、凭证、研究数据、运行状态、模型、轨迹、日志、缓存、虚拟环境和 Git 历史不属于发行归档。
+1. **准备本地配置。** 按[安装指南](docs/operations/llm-assisted-onboarding.md)检查已有环境，用 `config status` 确认配置状态。凭证只保存在本机受保护的位置。
+2. **按需启用共研。** 由负责人读取宿主最新可用的模型和推理强度，再运行 `llm-materials recommend-models --catalog models.json`。推荐只覆盖兼容的模型，用户确认后再绑定。已有任务继续保留原绑定。见[模型选择](docs/operations/model-recommendations.md)。
+3. **核对执行环境。** 准备获授权的服务器账号、软件、势函数和类型映射。优先复用已验证的运行配置，检查[资源估算](docs/operations/execution-resource-estimates.md)与[执行包](docs/operations/prepared-execution-package.md)。
+4. **按批准范围执行。** 默认使用普通 Slurm 作业，数组任务须另行授权。若连接中断且提交结果未知，先核对调度器与本地台账，避免重复提交。见[分析与续算](docs/operations/transport-analysis-and-restart.md)。
 
-集成 LLM-MatGen 的 MIT 许可证随包保存在 `packages/llm_matgen/LICENSE`，来源声明和摘要一并保留。主程序与 `scientific-reasoning` 当前没有许可证文件，本次不替权利人选择开源许可证；向其他研究者提供使用权限时，由权利人明确适用范围。详细文件边界与已知限制见[归档内容说明](docs/operations/archive-contents.md)。
+<details>
+<summary><strong>复制给本机 Agent 的安装提示词</strong></summary>
+
+> 请阅读仓库根目录的 AGENTS.md、README.md 和 docs/operations/llm-assisted-onboarding.md。先检查并复用已有配置，不覆盖私人文件。按指南安装，在独立临时目录运行合成热膨胀示例，报告结果、单位、输入位置和仍未验证的依赖。不要读取或输出凭证，不调用付费模型，不连接服务器，不提交计算。
+
+</details>
+
+## 使用范围与许可
+
+科研协作入口以 Codex 为主。其他能读写本地文件和运行命令的 Agent 可根据指南协助安装，完整的角色派发与回收需单独验证。离线示例只核对计算步骤，真实材料的模型适用性、采样充分性和结论仍需研究者判断。
+
+[程序包](packages/) · [配置示例](examples/) · [测试](tests/) · [科研技能](.agents/skills/llm-materials-research/) · [归档内容与边界](docs/operations/archive-contents.md)
+
+LLM-MatGen 保留[原 MIT 许可证](packages/llm_matgen/LICENSE)。主程序与 scientific-reasoning 未单独声明开源许可证，使用和再分发前请向权利人确认授权范围。
