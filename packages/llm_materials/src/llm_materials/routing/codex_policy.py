@@ -5,6 +5,8 @@ from __future__ import annotations
 from enum import StrEnum
 from typing import Literal
 
+from pydantic import model_validator
+
 from ..config.models import CodexConfig, ModelRoute, ReasoningEffort
 from ..contracts.common import NonEmptyStr, StrictContract
 
@@ -35,6 +37,42 @@ class ScientificRole(StrEnum):
     NEXT_STEP_DECISION = "next_step_decision"
     REVIEW = "review"
 
+    INTENT_CLARIFICATION = "intent_clarification"
+    EVIDENCE_RETRIEVAL = "evidence_retrieval"
+    PROGRAM_OPTIMIZATION = "program_optimization"
+    RSI_COORDINATION = "rsi_coordination"
+    KNOWLEDGE_VERIFICATION = "knowledge_verification"
+    INDEPENDENT_EVALUATION = "independent_evaluation"
+
+
+class Persona(StrEnum):
+    INTENT_CLARIFICATION = "intent_clarification"
+    EVIDENCE_RETRIEVAL = "evidence_retrieval"
+    PEER_1 = "peer-1"
+    PEER_2 = "peer-2"
+    ADJUDICATOR = "adjudicator"
+    ENGINEER = "engineer"
+    LEAD = "lead"
+    PROGRAM_OPTIMIZATION = "program_optimization"
+    RSI_COORDINATION = "rsi_coordination"
+    KNOWLEDGE_VERIFICATION = "knowledge_verification"
+    INDEPENDENT_EVALUATION = "independent_evaluation"
+
+
+PERSONA_TIERS = {
+    Persona.INTENT_CLARIFICATION: frozenset({ModelTier.STANDARD}),
+    Persona.EVIDENCE_RETRIEVAL: frozenset({ModelTier.STANDARD}),
+    Persona.PEER_1: frozenset({ModelTier.EXPERT}),
+    Persona.PEER_2: frozenset({ModelTier.EXPERT}),
+    Persona.ADJUDICATOR: frozenset({ModelTier.REVIEW}),
+    Persona.ENGINEER: frozenset({ModelTier.STANDARD, ModelTier.EXPERT}),
+    Persona.LEAD: frozenset({ModelTier.CRITICAL}),
+    Persona.PROGRAM_OPTIMIZATION: frozenset({ModelTier.EXPERT}),
+    Persona.RSI_COORDINATION: frozenset({ModelTier.STANDARD}),
+    Persona.KNOWLEDGE_VERIFICATION: frozenset({ModelTier.STANDARD}),
+    Persona.INDEPENDENT_EVALUATION: frozenset({ModelTier.REVIEW}),
+}
+
 
 _ROLE_TIER = {
     ScientificRole.ROOT_ORCHESTRATION: ModelTier.ROOT,
@@ -53,6 +91,67 @@ _ROLE_TIER = {
     ScientificRole.NEXT_STEP_DECISION: ModelTier.CRITICAL,
     ScientificRole.REVIEW: ModelTier.REVIEW,
 }
+_NEW_ROLE_TIER = {
+    ScientificRole.INTENT_CLARIFICATION: ModelTier.STANDARD,
+    ScientificRole.EVIDENCE_RETRIEVAL: ModelTier.STANDARD,
+    ScientificRole.PROGRAM_OPTIMIZATION: ModelTier.EXPERT,
+    ScientificRole.RSI_COORDINATION: ModelTier.STANDARD,
+    ScientificRole.KNOWLEDGE_VERIFICATION: ModelTier.STANDARD,
+    ScientificRole.INDEPENDENT_EVALUATION: ModelTier.REVIEW,
+}
+
+
+def task_tier(role: ScientificRole) -> ModelTier:
+    return _ROLE_TIER[role] if role in _ROLE_TIER else _NEW_ROLE_TIER[role]
+
+
+def needs_model_binding(role: ScientificRole) -> bool:
+    return role in _NEW_ROLE_TIER
+
+
+def validate_persona_table() -> None:
+    if set(PERSONA_TIERS) != set(Persona) or any(
+        not tiers or any(not isinstance(tier, ModelTier) for tier in tiers)
+        for tiers in PERSONA_TIERS.values()
+    ):
+        raise ValueError("incomplete or invalid persona tier mapping")
+
+
+class ExecutionNode(StrictContract):
+    """Frozen system work. StrictContract rejects every model-binding field."""
+
+    execution_kind: Literal["deterministic"]
+    node_id: NonEmptyStr
+    permissions_ref: NonEmptyStr
+    artifact_refs: tuple[NonEmptyStr, ...] = ()
+
+
+class ModelDelegation(StrictContract):
+    persona: Persona
+    tier: ModelTier
+    role: ScientificRole
+    permissions_ref: NonEmptyStr
+
+    @model_validator(mode="after")
+    def validate_task_contract(self) -> ModelDelegation:
+        if self.tier not in PERSONA_TIERS[self.persona] or self.tier != task_tier(self.role):
+            raise ValueError("persona or task incompatible with selected tier")
+        if self.role in _NEW_ROLE_TIER and self.persona.value != self.role.value:
+            raise ValueError("specialist task requires its registered persona")
+        if self.persona.value in _NEW_ROLE_TIER and self.persona.value != self.role.value:
+            raise ValueError("specialist persona requires its registered task")
+        if (
+            self.persona in (Persona.PEER_1, Persona.PEER_2)
+            and self.role
+            != {
+                Persona.PEER_1: ScientificRole.MODELING_DECISION,
+                Persona.PEER_2: ScientificRole.RESEARCH_PLANNING,
+            }[self.persona]
+        ):
+            raise ValueError("peer task contract mismatch")
+        return self
+
+
 _ALLOWED_MODELS = {
     "gpt-5.6-luna",
     "gpt-5.6-terra",
@@ -61,6 +160,10 @@ _ALLOWED_MODELS = {
     "gpt-6.1-sol",
     "gpt-6-sol",
     "gpt-6-luna",
+    "gpt-6.2-astra",
+    "gpt-6.3-astra",
+    "gpt-6.2-sol",
+    "claude-opus-5-5",
 }
 
 
@@ -91,6 +194,7 @@ class CodexModelPolicy:
         *,
         available_models: set[str] | None = None,
     ) -> None:
+        validate_persona_table()
         routes = (config.root, *config.model_policy.values())
         if any(route.model not in _ALLOWED_MODELS for route in routes):
             raise ModelPolicyError("MODEL_NOT_ALLOWED")
@@ -105,7 +209,7 @@ class CodexModelPolicy:
         requested_effort: ReasoningEffort | None = None,
         primary_model: str | None = None,
     ) -> ResolvedModelRoute:
-        tier = _ROLE_TIER[role]
+        tier = task_tier(role)
         configured = self._configured(tier)
         desired_model = configured.model
         independence: Literal[
@@ -148,6 +252,22 @@ class CodexModelPolicy:
             review_independence=independence,
             approved_by_policy=not changed,
             approval_required=changed,
+        )
+
+    def resolve_delegation(
+        self,
+        delegation: ModelDelegation,
+        *,
+        requested_model: str | None = None,
+        requested_effort: ReasoningEffort | None = None,
+        primary_model: str | None = None,
+    ) -> ResolvedModelRoute:
+        validated = ModelDelegation.model_validate(delegation.model_dump())
+        return self.resolve(
+            validated.role,
+            requested_model=requested_model,
+            requested_effort=requested_effort,
+            primary_model=primary_model,
         )
 
     def _configured(self, tier: ModelTier) -> ModelRoute:

@@ -1,5 +1,13 @@
 # LLM-Materials Computation（LLM-MC）
 
+## 科研计算 Agent · 计算方法和模型选择
+
+方法目录收录 14 项，含 4 项计算配方、1 项分析入口、3 项离线处理和 6 项指导。新增热膨胀、DeepMD 训练与两相、三相共存的准备示例。准备输入不会提交远端作业。
+
+先用 `llm-materials methods --query MSD` 检索，再用 `llm-materials methods --show 方法ID` 核对输入、单位和适用条件。方法参考 docs/operations/computation-methods.md。
+新委托或明确要求换模型时，先刷新当前宿主可选模型和推理强度，用 `llm-materials recommend-models --catalog models.json` 生成建议，见 docs/operations/model-recommendations.md。确认后再通过原绑定流程登记。不得静默替换在途模型，不把建议当成真实派发回执。
+
+
 LLM-MC 是面向材料计算研究的本地科研编排与执行程序。它运行在研究者自己的 Windows 电脑上，通过 SSH 和调度器连接研究者获授权使用的计算服务器。程序提供配置、已有能力调用、输入输出与来源记录、任务准备、提交边界、监控、结果收集和恢复机制；研究问题讨论、方法选择、项目脚本和结果解释由研究者与 LLM 协作完成。
 
 ## 能力与边界
